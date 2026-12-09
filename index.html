@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BotaniMarket · Catálogo multitienda de plantas y viveros</title>
+  <meta name="description" content="Explora plantas de varios viveros, compara precios y arma una reserva multivivero.">
+  <link rel="icon" href="assets/img/plant-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <h1 class="marca">🌿 BotaniMarket <span class="marca__sub">Catálogo multitienda de plantas y viveros</span></h1>
+      <nav class="nav" aria-label="Secciones principales">
+        <button type="button" class="nav__btn" id="nav-catalogo" aria-current="page">Catálogo</button>
+        <button type="button" class="nav__btn" id="nav-admin">Gestión Vivero (Demo)</button>
+      </nav>
+      <button type="button" class="btn btn--carrito" id="btn-carrito" aria-haspopup="dialog" aria-controls="carrito">
+        <span aria-hidden="true">🛒</span> Carrito
+        <span class="contador" id="contador-carrito" aria-label="0 unidades en el carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app">
+    <main id="contenido" tabindex="-1">
+      <section id="vista-catalogo" aria-labelledby="t-catalogo">
+        <h2 id="t-catalogo">Catálogo de plantas</h2>
+
+        <form class="filtros" id="filtros" role="search" aria-label="Buscar y filtrar plantas" novalidate>
+          <div class="campo campo--buscar">
+            <label for="f-texto">Buscar por nombre o vivero</label>
+            <input type="search" id="f-texto" name="texto" autocomplete="off" placeholder="Ej.: orquidea, lavanda, Verde Altiplano">
+          </div>
+          <div class="campo">
+            <label for="f-vivero">Vivero</label>
+            <select id="f-vivero" name="vivero"><option value="">Todos los viveros</option></select>
+          </div>
+          <div class="campo">
+            <label for="f-categoria">Categoría</label>
+            <select id="f-categoria" name="categoria"><option value="">Todas las categorías</option></select>
+          </div>
+          <div class="campo campo--check">
+            <input type="checkbox" id="f-stock" name="soloStock">
+            <label for="f-stock">Solo disponibles</label>
+          </div>
+        </form>
+
+        <p id="resumen" class="resumen" role="status" aria-live="polite"></p>
+        <div id="avisos" class="avisos"></div>
+        <div id="catalogo" class="grid-plantas" aria-busy="true"></div>
+        <div id="estado" class="estado"></div>
+      </section>
+
+      <section id="vista-admin" aria-labelledby="t-admin" hidden>
+        <h2 id="t-admin">Gestión de vivero (demostración)</h2>
+        <p class="nota">Las plantas que registres aquí se guardan solo en este navegador (<code>localStorage</code>) y se fusionan con el catálogo base. No modifican los archivos JSON.</p>
+        <form id="form-admin" class="formulario" novalidate>
+          <div class="campo"><label for="a-vivero">Vivero</label><select id="a-vivero" name="vivero_id" required></select><p class="error" id="a-vivero-err"></p></div>
+          <div class="campo"><label for="a-nombre">Nombre común</label><input id="a-nombre" name="nombre_comun" type="text" maxlength="80" required><p class="error" id="a-nombre-err"></p></div>
+          <div class="campo"><label for="a-cientifico">Nombre científico (opcional)</label><input id="a-cientifico" name="nombre_cientifico" type="text" maxlength="80"></div>
+          <div class="campo"><label for="a-categoria">Categoría</label><select id="a-categoria" name="categoria" required></select><p class="error" id="a-categoria-err"></p></div>
+          <div class="campo"><label for="a-precio">Precio (Bs.)</label><input id="a-precio" name="precio" type="number" step="0.01" min="0.01" inputmode="decimal" required><p class="error" id="a-precio-err"></p></div>
+          <div class="campo"><label for="a-stock">Stock</label><input id="a-stock" name="stock" type="number" step="1" min="0" inputmode="numeric" required><p class="error" id="a-stock-err"></p></div>
+          <div class="campo"><label for="a-luz">Luz</label><input id="a-luz" name="luz" type="text" maxlength="80" required><p class="error" id="a-luz-err"></p></div>
+          <div class="campo"><label for="a-riego">Riego</label><input id="a-riego" name="riego" type="text" maxlength="80" required><p class="error" id="a-riego-err"></p></div>
+          <div class="campo campo--ancho"><label for="a-desc">Descripción</label><textarea id="a-desc" name="descripcion" rows="3" maxlength="300"></textarea></div>
+          <div class="campo campo--check"><input type="checkbox" id="a-pet" name="pet_friendly"><label for="a-pet">Apta para mascotas</label></div>
+          <div class="acciones campo--ancho">
+            <button type="submit" class="btn btn--primario">Registrar planta</button>
+            <button type="button" class="btn" id="btn-borrar-custom">Borrar plantas de demostración</button>
+          </div>
+        </form>
+        <p id="admin-msg" class="resumen" role="status" aria-live="polite"></p>
+        <h3>Plantas registradas localmente</h3>
+        <ul id="lista-custom" class="lista-simple"></ul>
+      </section>
+    </main>
+
+    <aside id="carrito" class="carrito" aria-labelledby="carrito-titulo">
+      <div class="carrito__cab">
+        <h2 id="carrito-titulo" tabindex="-1">Tu reserva</h2>
+        <button type="button" class="btn btn--icono" id="cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div id="carrito-cuerpo" class="carrito__cuerpo"></div>
+      <div id="carrito-pie" class="carrito__pie"></div>
+    </aside>
+  </div>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <footer class="pie">
+    <p><strong>Privacidad:</strong> esta aplicación funciona solo en tu navegador. Tus datos de contacto y tu carrito se guardan en este equipo (<code>localStorage</code>) y nunca se envían a ningún servidor. Se trata de una reserva simulada, sin pago real.</p>
+    <p>Proyecto académico · Módulo 1 · HTML5 + CSS3 + JavaScript ES6+</p>
+  </footer>
+
+  <!-- Modal genérico: detalle / checkout / comprobante -->
+  <div id="modal-overlay" class="modal" hidden>
+    <div id="modal" class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button type="button" class="btn btn--icono modal__cerrar" id="modal-cerrar" aria-label="Cerrar">✕</button>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div id="anuncios" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="aviso-noscript">Esta aplicación necesita JavaScript habilitado.</p></noscript>
+</body>
+</html>
