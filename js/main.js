@@ -37,6 +37,13 @@ function reconstruirCatalogo() {
   poblarFiltros();
   Admin.poblarSelects(viveros);
   Admin.renderLista($('lista-custom'), Array.isArray(custom) ? custom : [], state.viverosPorId);
+  const activos = viveros.filter((v) => v.activo).length;
+  const infoViveros = $('nosotros-viveros');
+  if (infoViveros) {
+    infoViveros.textContent = activos === 1
+      ? 'Actualmente conectamos 1 vivero aliado activo en nuestra red.'
+      : `Actualmente conectamos ${activos} viveros aliados activos en nuestra red.`;
+  }
   if (avisos.length) { avisos.forEach((a) => UI.mostrarAviso($('avisos'), a)); persistirCarrito(); }
 }
 
@@ -94,6 +101,12 @@ function agregarAlCarrito(p) {
     return;
   }
   aplicarCarrito(r.items);
+  const cont = $('contador-carrito');
+  if (cont) {
+    cont.classList.remove('contador--brote');
+    void cont.offsetWidth;
+    cont.classList.add('contador--brote');
+  }
   anunciar(`${p.nombre_comun} agregada al carrito.`);
 }
 
@@ -249,6 +262,14 @@ function iniciar() {
   $('modal-cerrar').addEventListener('click', () => Modal.cerrar());
   $('modal-overlay').addEventListener('click', (e) => { if (e.target === $('modal-overlay')) Modal.cerrar(); });
   $('nav-catalogo').addEventListener('click', () => irA('catalogo'));
+  $('nav-nosotros')?.addEventListener('click', () => {
+    if ($('vista-catalogo').hidden) {
+      $('vista-catalogo').hidden = false;
+      $('vista-admin').hidden = true;
+      $('nav-admin').removeAttribute('aria-current');
+      $('nav-catalogo').setAttribute('aria-current', 'page');
+    }
+  });
   $('nav-admin').addEventListener('click', () => irA('admin'));
   $('form-admin').addEventListener('submit', enviarAdmin);
   $('btn-borrar-custom').addEventListener('click', () => {
