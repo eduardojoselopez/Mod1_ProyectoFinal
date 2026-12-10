@@ -1,0 +1,22 @@
+@page { size: A4 portrait; margin: 14mm; }
+
+@media print {
+  body.imprimiendo-reserva { margin: 0; background: #fff; color: #1c2420; font-size: 10pt; }
+  body.imprimiendo-reserva > :not(#impresion-reserva) { display: none !important; }
+  body.imprimiendo-reserva #impresion-reserva { display: block; }
+  #impresion-reserva .comprobante { border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
+  #impresion-reserva .reserva-cabecera {
+    padding: 0 0 4mm; margin: 0 0 4mm; border-bottom: 1pt solid #37453b; background: #fff; break-inside: avoid;
+  }
+  #impresion-reserva .reserva-cabecera h2 { font-size: 21pt; }
+  #impresion-reserva :is(.reserva-cliente, .reserva-sucursales, .reserva-nota) { margin: 4mm 0; }
+  #impresion-reserva .reserva-cliente { break-inside: avoid; }
+  #impresion-reserva .reserva-sucursal-cab { break-inside: avoid; break-after: avoid; }
+  #impresion-reserva .reserva-tabla { font-size: 9pt; }
+  #impresion-reserva .reserva-tabla thead { display: table-header-group; }
+  #impresion-reserva .reserva-tabla tr { break-inside: avoid; }
+  #impresion-reserva .reserva-tabla :is(td, th) { padding: 1.6mm 1mm; border-color: #b4bab6; }
+  #impresion-reserva .reserva-tabla :is(td, th):not(:first-child) { white-space: nowrap; }
+  #impresion-reserva .reserva-total { margin: 4mm 0 0 auto; border: 1px solid #b4bab6; break-inside: avoid; }
+  #impresion-reserva :is(.etiqueta, .reserva-total, thead, .reserva-subtotal) { background: #fff; color: #1c2420; }
+}

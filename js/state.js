@@ -1,10 +1,12 @@
 // Estado en memoria con patrón setState → render
 export const state = {
   viveros: [],
+  categorias: [],
   plantas: [],
   viverosPorId: new Map(),
   plantasPorId: new Map(),
   filtros: { texto: '', viveroId: '', categoria: '', soloStock: false },
+  paginaCatalogo: 1,
   carrito: [],
   cargando: true,
   error: null,

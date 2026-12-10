@@ -5,6 +5,7 @@ export const CLAVES = {
   custom: 'bm_plantas_custom_v1',
   reserva: 'bm_reserva_ultima_v1',
   pedidos: 'bm_pedidos_v1',
+  directorio: 'bm_directorio_v1',
 };
 
 export function leer(clave, porDefecto) {

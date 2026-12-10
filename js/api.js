@@ -1,13 +1,38 @@
 // Única capa que conoce el origen de los datos (RNF-009).
 // En la v2 basta con cambiar estas URLs por '/api/viveros' y '/api/plantas'.
+import { construirDirectorio, directorioVacio } from './directorio.js';
 const URL_VIVEROS = 'data/viveros.json';
 const URL_PLANTAS = 'data/plantas.json';
 
-const CATEGORIAS_PLANTAS = ['Interior', 'Exterior', 'Suculentas', 'Aromáticas', 'Frutales'];
-export const CATEGORIAS = [...CATEGORIAS_PLANTAS, 'Adornos', 'Macetas', 'Herramientas', 'Fertilizantes', 'Sustratos'];
-export const esPlanta = (categoria) => CATEGORIAS_PLANTAS.includes(categoria);
 export const estadoStock = (stock) => stock === 0 ? 'agotado' : stock <= 4 ? 'bajo' : 'disponible';
-const RE_VIVERO = /^VIV-\d{3}$/;
+export const normalizarCodigo = (valor) => String(valor ?? '').trim().toUpperCase();
+export const codigoValido = (codigo) => /^(?=.*[A-Z0-9])[A-Z0-9-]{3,25}$/.test(codigo);
+
+function asignarCodigos(productos) {
+  const usados = new Set();
+  const asignados = new Map();
+  for (const p of productos) {
+    const codigo = normalizarCodigo(p.codigo);
+    const id = normalizarCodigo(p.planta_id);
+    const preferido = codigoValido(codigo) ? codigo : codigoValido(id) && !id.startsWith('PLT-L-') ? id : '';
+    if (!preferido || usados.has(preferido)) continue;
+    usados.add(preferido);
+    asignados.set(p.planta_id, preferido);
+  }
+  return productos.map(p => {
+    let codigo = asignados.get(p.planta_id);
+    if (!codigo) {
+      let hash = 2166136261;
+      for (const c of p.planta_id) hash = Math.imul(hash ^ c.codePointAt(0), 16777619);
+      const prefijo = 'LEG-' + (hash >>> 0).toString(36).toUpperCase().padStart(7, '0');
+      codigo = prefijo;
+      for (let i = 2; usados.has(codigo); i++) codigo = prefijo + '-' + i;
+      usados.add(codigo);
+    }
+    return { ...p, codigo };
+  });
+}
+const RE_VIVERO = /^VIV-(?:\d{3}|[a-f\d-]{36})$/;
 
 async function pedirJSON(url) {
   const resp = await fetch(url, { cache: 'no-cache' });
@@ -25,35 +50,47 @@ export function validarVivero(v) {
 }
 
 /** Valida una planta contra el contrato (7.2-B). Devuelve el motivo del descarte o null. */
-export function motivoInvalida(p, idsViveros) {
+export function motivoInvalida(p, idsViveros, categoriasPorId) {
   if (!p || typeof p !== 'object') return 'registro no es un objeto';
   if (!esTexto(p.planta_id)) return 'planta_id ausente';
-  if (!esTexto(p.vivero_id) || !idsViveros.has(p.vivero_id)) return 'vivero_id inexistente o inactivo (RN-001)';
+  if (!esTexto(p.vivero_id) || !idsViveros.has(p.vivero_id)) return 'vivero_id inexistente (RN-001)';
   if (!esTexto(p.nombre_comun)) return 'nombre_comun ausente';
-  if (!CATEGORIAS.includes(p.categoria)) return 'categoría inválida';
+  const categoria = categoriasPorId.get(p.categoria);
+  if (!categoria) return 'categoría inválida';
   if (typeof p.precio !== 'number' || !Number.isFinite(p.precio) || p.precio <= 0) return 'precio inválido (RN-002)';
   if (!Number.isSafeInteger(p.stock) || p.stock < 0) return 'stock inválido';
-  if (esPlanta(p.categoria) && (!esTexto(p.luz) || !esTexto(p.riego))) return 'luz/riego ausentes';
+  if (categoria.tipo === 'planta' && (!esTexto(p.luz) || !esTexto(p.riego))) return 'luz/riego ausentes';
   return null;
 }
 
 /** Fusiona base + locales (gana el ID base, RN-008) y valida todo con las mismas reglas. */
-export function construirCatalogo(viverosCrudos, plantasBase, plantasCustom = []) {
-  const viveros = viverosCrudos.filter(validarVivero);
-  const activos = new Set(viveros.filter((v) => v.activo).map((v) => v.vivero_id));
+export function construirCatalogo(viverosCrudos, plantasBase, plantasCustom = [], cambios = directorioVacio()) {
+  const directorio = construirDirectorio(viverosCrudos, cambios);
+  const viveros = directorio.viveros.filter(validarVivero);
+  const categorias = directorio.categorias;
+  const categoriasPorId = new Map(categorias.map(c => [c.id, c]));
+  const ids = new Set(viveros.map(v => v.vivero_id));
   const descartes = [];
   const vistos = new Set();
   const plantas = [];
-  const candidatas = [...plantasBase, ...adaptarProductosLocales(plantasCustom)];
+  const candidatas = productosRelacionados(plantasBase, plantasCustom, cambios);
   for (const p of candidatas) {
-    const motivo = motivoInvalida(p, activos);
+    const motivo = motivoInvalida(p, ids, categoriasPorId);
     if (motivo) { descartes.push({ id: p?.planta_id, motivo }); continue; }
     if (vistos.has(p.planta_id)) { descartes.push({ id: p.planta_id, motivo: 'ID duplicado' }); continue; }
     vistos.add(p.planta_id);
-    plantas.push(p);
+    const categoria = categoriasPorId.get(p.categoria);
+    plantas.push({ ...p, categoriaNombre: categoria.nombre, esPlanta: categoria.tipo === 'planta' });
   }
   if (descartes.length) console.warn('[api] Registros descartados:', descartes);
-  return { viveros, plantas, descartes };
+  return { viveros, categorias, plantas: asignarCodigos(plantas), descartes };
+}
+
+export function productosRelacionados(base, custom, cambios) {
+  return [...base, ...adaptarProductosLocales(custom)].map(p => {
+    if (p && Object.hasOwn(cambios.asignaciones, p.planta_id)) return { ...p, categoria: cambios.asignaciones[p.planta_id] };
+    return p;
+  });
 }
 
 // Las altas anteriores se adaptan en memoria. Los registros y sus IDs siguen guardados.

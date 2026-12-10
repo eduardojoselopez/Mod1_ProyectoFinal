@@ -4,13 +4,13 @@ Proyecto académico de Fundamentos del Desarrollo Web Full Stack con Inteligenci
 
 ## Problema y usuario
 
-La aplicación permite explorar 112 productos de catálogo base, filtrar por sucursal y categoría, armar un carrito y simular una reserva. Gestión Vivero (Demo) e Historial de pedidos requieren el perfil administrador.
+La aplicación permite explorar 112 productos de catálogo base, filtrar por sucursal y categoría, armar un carrito y simular una reserva. Gestión Vivero e Historial de pedidos requieren el perfil administrador.
 
 ## Ejecutar
 
 1. Descomprimir el ZIP y abrir la carpeta que contiene `index.html` en Visual Studio Code.
 2. Con la extensión Live Server, abrir `index.html` mediante **Open with Live Server**. Alternativamente, desde la raíz ejecutar `python -m http.server 8000` y abrir `http://localhost:8000`.
-3. Pulsar **Iniciar sesión** para usar un perfil demo o seleccionar **Crear cuenta de cliente**. El registro usa Web Crypto y requiere `localhost`, `127.0.0.1` o HTTPS. Abrir siempre mediante el servidor para cargar los módulos y los JSON.
+3. Pulsar **Iniciar sesión** e introducir las credenciales de prueba manualmente, o seleccionar **Crear cuenta**. El registro usa Web Crypto y requiere `localhost`, `127.0.0.1` o HTTPS. Abrir siempre mediante el servidor para cargar los módulos y los JSON.
 
 | Perfil | Correo de demostración | Clave pública |
 |---|---|---|
@@ -62,9 +62,38 @@ La última reserva del formato anterior se migra si sigue disponible en el mismo
 - [Avance 2: historial y cuentas](docs/AVANCE_PEDIDOS.md).
 - `node --experimental-default-type=module tests/test_orders.mjs` (Node 22+): lógica de historial, cancelación, filtros, envío y fallos de escritura.
 - `node tests/test_auth.mjs`: pruebas unitarias con un DOM simulado (Node 18+).
-- `node tests/test_multitienda_browser.mjs` (Node 22+ y Chrome/Chromium): casos PF-01 a PF-30, migración, consulta y cancelación. Si el navegador tiene otra ruta, define `CHROMIUM_PATH`.
+- `node tests/test_multitienda_browser.mjs` (Node 22+ y Chrome/Chromium): regresión PF-01 a PF-30, acceso, notificaciones, reservas, descarga TXT e impresión A4. Si el navegador tiene otra ruta, define `CHROMIUM_PATH`. Para guardar las capturas de la etapa actual, define `BOTANIMARKET_CAPTURAS=1`.
 - `python tests/test_login.py` y `python tests/test_orders_browser.py`: suites de Playwright. Instala Playwright y Chromium antes de ejecutarlas.
 
 ## Pendientes del equipo
 
 El catálogo base utiliza ilustraciones y recursos provisionales. El reemplazo por fotografías definitivas y el selector global de modo claro y oscuro corresponden a una etapa posterior.
+
+## Recursos del acceso y los comprobantes
+
+- SweetAlert2 11.26.26 se carga desde `assets/vendor/sweetalert2-11.26.26/`, con su licencia MIT. Live Server puede servir los recursos sin CDN. [Distribución oficial en npm](https://www.npmjs.com/package/sweetalert2/v/11.26.26).
+- `assets/img/login-botanico.webp` es una imagen original generada con ImageGen para BotaniMarket, optimizada a 800 × 1200 px. La escena solicitada fue una fotografía editorial vertical de una monstera y helechos de interior, con luz natural suave y sin texto ni logotipos.
+- `assets/img/ui-icons.svg` contiene los iconos lineales originales utilizados en el acceso y la reserva.
+- La acción **Imprimir** crea una copia temporal del comprobante en A4 a partir de la reserva registrada. En el diálogo del navegador se puede seleccionar una impresora o **Guardar como PDF**.
+
+## Código comercial en Gestión Vivero
+
+El campo **Código del producto** es obligatorio para las altas nuevas. Admite de 3 a 25 letras, números o guiones, elimina espacios exteriores y normaliza a mayúsculas antes de comparar duplicados. **Sugerir** genera un código editable. La tabla y el formulario de existencias muestran el código comercial y el buscador acepta el código o el nombre.
+
+Los productos base reutilizan sus códigos breves y las altas anteriores reciben un código derivado de su identificador interno al cargar el catálogo. El sistema resuelve las colisiones en memoria y guarda los códigos de las nuevas altas junto al producto. La relación del producto con el carrito, el stock y los pedidos históricos continúa usando su ID interno.
+
+## Presentación del catálogo y acceso
+
+El catálogo muestra hasta cuatro filas por página. La cuadrícula define cuántas columnas caben y el paginador usa ese mismo valor. Buscar o cambiar un filtro lleva a la primera página de los resultados filtrados. Las cuentas de prueba se pueden usar introduciendo sus credenciales en el login.
+
+El registro valida nombre, formato y unicidad del correo, contraseña de al menos ocho caracteres con una letra y un número, y confirmación exacta. Los mensajes se muestran junto al campo que necesita corrección.
+
+## Sucursales y categorías
+
+**Gestión Vivero** permite crear y editar sucursales y categorías. Un cierre o mantenimiento mantiene el catálogo visible, publica un comunicado y bloquea agregar, aumentar cantidades y confirmar reservas de esa sucursal. Los productos ya agregados pueden retirarse por separado. La inactivación oculta la sucursal al público y la conserva en administración. La reapertura es manual y las fechas se introducen en hora de Bolivia.
+
+El almacenamiento `bm_directorio_v1` guarda solo los cambios sobre las 14 sucursales iniciales y sobre las categorías originales. Los productos antiguos conservan sus identificadores de categoría. Las eliminaciones permitidas se guardan como marcas de baja, y las reasignaciones compatibles se guardan por ID de producto. Una categoría inactiva conserva los productos ya registrados. Una sucursal con productos o reservas y una categoría con productos asociados conservan su registro.
+
+Las reservas guardan la instantánea original. El historial muestra una advertencia si una sucursal de una reserva activa entra en cierre temporal o mantenimiento. Los cambios del directorio se sincronizan entre pestañas del mismo navegador y origen. Cada navegador conserva su propio directorio.
+
+Con `BOTANIMARKET_CAPTURAS=1`, la suite Chromium guarda las evidencias de sucursales, estados, comunicados y categorías en `docs/etapa-6/`.

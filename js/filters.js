@@ -19,7 +19,7 @@ export function filtrar(plantas, f, viverosPorId) {
     const vivero = viverosPorId.get(p.vivero_id);
     if (f.region && vivero?.region !== f.region) return false;
     if (!q) return true;
-    const pajar = normalizar(`${p.nombre_comun} ${p.nombre_cientifico ?? ''} ${vivero ? vivero.nombre : ''}`);
+    const pajar = normalizar(`${p.nombre_comun} ${p.nombre_cientifico ?? ''} ${vivero ? vivero.nombre : ''} ${p.categoriaNombre ?? ''} ${f.codigo ? p.codigo : ''}`);
     return pajar.includes(q);
   });
 }
