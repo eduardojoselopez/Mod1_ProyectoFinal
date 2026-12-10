@@ -96,4 +96,12 @@ El almacenamiento `bm_directorio_v1` guarda solo los cambios sobre las 14 sucurs
 
 Las reservas guardan la instantánea original. El historial muestra una advertencia si una sucursal de una reserva activa entra en cierre temporal o mantenimiento. Los cambios del directorio se sincronizan entre pestañas del mismo navegador y origen. Cada navegador conserva su propio directorio.
 
-Con `BOTANIMARKET_CAPTURAS=1`, la suite Chromium guarda las evidencias de sucursales, estados, comunicados y categorías en `docs/etapa-6/`.
+## Ventas presenciales
+
+En **Gestión Vivero → Registro de ventas en local**, el administrador selecciona una sucursal abierta, arma la venta y registra el método de pago. El nombre y el contacto son opcionales. Si el nombre está vacío, el comprobante queda a nombre de **Cliente presencial**. Los códigos de venta comienzan por `VTA-`.
+
+**Historial de pedidos y ventas** distingue las reservas web de clientes y visitantes de las ventas locales. El importe vendido cuenta únicamente las ventas realizadas. El administrador puede anular una venta indicando un motivo y confirmando la restitución del stock. La venta anulada permanece en el historial con su comprobante y motivo.
+
+El registro de venta y las existencias actualizadas se guardan en una sola escritura en el almacenamiento local de inventario. El formato anterior de stock se adapta al cargar, conservando las cantidades. Las reservas mantienen su almacenamiento y su regla de no descontar existencias. El comprobante de venta es académico y puede descargarse en TXT o imprimirse en A4.
+
+`node tests/test_ventas.mjs` comprueba stock anterior, importes, permisos, duplicados y fallos de guardado. Con `BOTANIMARKET_CAPTURAS=1`, la suite Chromium guarda las capturas y el comprobante PDF de la etapa 7 en `docs/etapa-7/`.

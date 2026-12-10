@@ -60,7 +60,7 @@
 #inventario-tabla td code { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .admin-numero { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .admin-accion { padding-inline: .55rem; white-space: nowrap; }
-#pedidos-tabla th:nth-child(7), #pedidos-tabla td:nth-child(7) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#pedidos-tabla th:nth-child(9), #pedidos-tabla td:nth-child(9) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #pedidos-tabla .pedido-cancelar { padding-inline: .65rem; }
 .pedido-identidad { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: space-between; align-items: center; overflow-wrap: anywhere; }
 .pedido-identidad p { margin: 0; }
@@ -103,3 +103,21 @@
 .tabla-directorio tbody th { background: transparent; white-space: normal; }
 .directorio-form p.nota { margin: 0; }
 .pedido-suspension { color: var(--aviso); background: var(--ambar-suave); border-radius: .4rem; padding: .3rem .45rem; }
+
+.venta-form { display: grid; gap: .8rem; max-width: 68rem; }
+.venta-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+.venta-resultados { max-height: 14.75rem; overflow: auto; border: 1px solid var(--borde); border-radius: var(--radio); }
+.venta-resultado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .55rem .75rem; }
+.venta-resultado:nth-child(odd) { background: var(--verde-50); }
+.venta-resultado p, #v-resultados-resumen { margin: 0; font-size: var(--t-sm); }
+#v-lineas table { min-width: 34rem; }
+#v-lineas th[scope="row"] { background: inherit; white-space: normal; }
+#v-lineas small { display: block; color: var(--tinta-suave); }
+#v-lineas input { width: 5rem; padding: .25rem .35rem; border: 1px solid var(--borde); border-radius: .4rem; min-height: 2.35rem; }
+.venta-pago { margin: 0; min-width: 0; border-width: 1px; }
+.venta-pago .checkout-opciones { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.venta-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .7rem .9rem; border-radius: var(--radio); background: var(--verde-50); color: var(--verde-900); }
+.venta-total output { font-size: var(--t-lg); font-weight: 750; font-variant-numeric: tabular-nums; }
+@media (min-width: 1280px) {
+  #gestion-ventas { scroll-margin-top: 7rem; }
+}

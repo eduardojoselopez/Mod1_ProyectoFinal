@@ -2,7 +2,7 @@
 import { estadoStock } from './api.js';
 import { ESTADOS, aceptaReservas, tieneComunicado, mostrarHoraBolivia } from './directorio.js';
 import { formatear } from './cart.js';
-import { costoEnvio } from './checkout.js';
+import { costoEnvio, esVenta, PAGOS, NOTA_VENTA } from './checkout.js';
 
 const PLACEHOLDER = 'assets/img/plant-placeholder.svg';
 
@@ -297,32 +297,38 @@ function parDetalle(titulo, valor) {
 
 export function crearComprobante(c) {
   const fecha = new Intl.DateTimeFormat('es-BO', { timeZone: 'America/La_Paz', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(c.fecha));
+  const venta = esVenta(c);
   const modalidad = c.cliente.modalidad === 'retiro' ? 'Retiro en vivero' : 'Envío a domicilio';
   return h('article', { class: 'comprobante' },
     h('header', { class: 'reserva-cabecera' },
       h('div', {},
         h('p', { class: 'reserva-marca' }, icono('leaf'), 'BotaniMarket'),
-        h('h2', { texto: 'Comprobante de reserva' })),
-      h('span', { class: 'etiqueta' }, icono('check'), 'Reserva registrada'),
-      h('dl', { class: 'reserva-meta' }, parDetalle('Código de reserva', c.codigo), parDetalle('Fecha y hora de Bolivia', fecha))),
+        h('h2', { texto: venta ? 'Comprobante de venta' : 'Comprobante de reserva' })),
+      h('span', { class: c.estado === 'anulada' ? 'etiqueta etiqueta--agotado' : 'etiqueta' },
+        icono(c.estado === 'anulada' ? 'warning' : 'check'), venta ? (c.estado === 'anulada' ? 'Venta anulada' : 'Venta realizada') : 'Reserva registrada'),
+      h('dl', { class: 'reserva-meta' }, parDetalle(venta ? 'Código de venta' : 'Código de reserva', c.codigo), parDetalle('Fecha y hora de Bolivia', fecha))),
     h('section', { class: 'reserva-cliente' },
       h('h3', { texto: 'Datos del cliente' }),
       h('dl', { class: 'reserva-meta' },
-        parDetalle('Nombre completo', c.cliente.nombre), parDetalle('Contacto', c.cliente.contacto), parDetalle('Modalidad', modalidad))),
+        parDetalle('Nombre completo', c.cliente.nombre),
+        c.cliente.contacto || !venta ? parDetalle('Contacto', c.cliente.contacto) : null,
+        venta ? parDetalle('Método de pago', PAGOS[c.pago]) : parDetalle('Modalidad', modalidad))),
+    c.anulacion ? h('section', { class: 'reserva-cliente' },
+      h('h3', { texto: 'Motivo de anulación' }), h('p', { texto: c.anulacion.motivo })) : null,
     h('div', { class: 'reserva-sucursales' }, c.grupos.map(detalleSucursal)),
     h('dl', { class: 'reserva-total' },
       parDetalle('Subtotal de productos', formatear(c.subtotalCent ?? c.totalCent)),
-      parDetalle('Envío', formatear(c.envioCent ?? 0)),
-      parDetalle('Total de la reserva', formatear(c.totalCent))),
-    h('p', { class: 'nota reserva-nota', texto: 'Reserva simulada: no se realizó ningún pago ni se descontó stock.' }));
+      venta ? null : parDetalle('Envío', formatear(c.envioCent ?? 0)),
+      parDetalle(venta ? 'Total de la venta' : 'Total de la reserva', formatear(c.totalCent))),
+    h('p', { class: 'nota reserva-nota', texto: venta ? NOTA_VENTA : 'Reserva simulada: no se realizó ningún pago ni se descontó stock.' }));
 }
 
 export function renderComprobante(cont, c, { alDescargar, alImprimir, alCerrar }) {
   cont.replaceChildren(
-    h('h2', { id: 'modal-titulo', class: 'sr-only', tabindex: '-1', texto: '¡Reserva registrada!' }),
+    h('h2', { id: 'modal-titulo', class: 'sr-only', tabindex: '-1', texto: esVenta(c) ? 'Comprobante de venta' : '¡Reserva registrada!' }),
     crearComprobante(c),
     h('div', { class: 'acciones reserva-acciones' },
       h('button', { type: 'button', class: 'btn', onclick: alDescargar }, icono('download'), 'Descargar (.txt)'),
       h('button', { type: 'button', class: 'btn', onclick: alImprimir }, icono('print'), 'Imprimir'),
-      h('button', { type: 'button', class: 'btn btn--primario', onclick: alCerrar }, icono('arrow'), 'Seguir comprando')));
+      h('button', { type: 'button', class: 'btn btn--primario', onclick: alCerrar }, icono('arrow'), esVenta(c) ? 'Cerrar comprobante' : 'Seguir comprando')));
 }

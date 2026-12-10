@@ -14,11 +14,14 @@ import * as Orders from './orders.js';
 import * as OrdersUI from './orders-ui.js';
 import { iniciarAuth, esAdmin, usuarioActual } from './auth.js';
 import * as Notificaciones from './notifications.js';
+import * as Ventas from './ventas.js';
+import { iniciarVentas } from './ventas-ui.js';
 
 const $ = (id) => document.getElementById(id);
 let base = { viveros: [], plantas: [] };
 let avisoPersistenciaMostrado = false;
 let gestionDirectorio;
+let gestionVentas;
 const escritorio = window.matchMedia('(min-width: 1024px)');
 
 // ---------- Carga ----------
@@ -34,14 +37,23 @@ async function cargar() {
   }
 }
 
-function reconstruirCatalogo() {
+function catalogoConStock(stock, cambios) {
   const custom = leer(CLAVES.custom, []);
-  const { viveros, plantas, categorias } = construirCatalogo(base.viveros, base.plantas, custom, leerDirectorio() ?? directorioVacio());
-  const stock = leer(CLAVES.stock, {}) ?? {};
+  const { viveros, plantas, categorias } = construirCatalogo(base.viveros, base.plantas, custom, cambios);
   for (let i = 0; i < plantas.length; i++) {
     const cantidad = stock[plantas[i].planta_id];
     if (Number.isSafeInteger(cantidad) && cantidad >= 0) plantas[i] = { ...plantas[i], stock: cantidad };
   }
+  return { viveros, plantas, categorias };
+}
+
+function catalogoParaVenta(stock) {
+  const cambios = leerDirectorio();
+  return cambios && catalogoConStock(stock, cambios);
+}
+
+function reconstruirCatalogo() {
+  const { viveros, plantas, categorias } = catalogoConStock(Ventas.leerControl()?.existencias ?? {}, leerDirectorio() ?? directorioVacio());
   const guardado = leer(CLAVES.carrito, null);
   const crudos = guardado && Array.isArray(guardado.items) ? guardado.items : [];
   const { items, avisos } = Cart.reconciliar(crudos, new Map(plantas.map((p) => [p.planta_id, p])), new Map(viveros.map(v => [v.vivero_id, v])));
@@ -368,27 +380,46 @@ function render() {
 // ---------- Navegación ----------
 function refrescarPedidos() {
   if(!esAdmin() || $('vista-pedidos').hidden) return;
-  OrdersUI.renderHistorial(Orders.historial(), {ver:verPedido,cancelar:cancelarPedido,viveros:state.viverosPorId});
+  OrdersUI.renderHistorial(Orders.historial(), Ventas.historialVentas(),
+    {ver:verPedido,cancelar:cancelarPedido,viveros:state.viverosPorId});
 }
 function verPedido(p,trigger) {
   if(!esAdmin())return;
+  if (Checkout.esVenta(p)) { verComprobanteVenta(p, trigger); return; }
   OrdersUI.renderDetalle($('modal-contenido'),p,{cerrar:()=>Modal.cerrar(),viveros:state.viverosPorId});abrirModal(trigger);
 }
+
+function verComprobanteVenta(venta, trigger) {
+  if (!esAdmin()) return;
+  UI.renderComprobante($('modal-contenido'), venta, {
+    alDescargar: () => descargar(venta), alImprimir: () => imprimir(venta), alCerrar: () => Modal.cerrar(),
+  });
+  abrirModal(trigger);
+}
+
 function cancelarPedido(p,trigger) {
   if(!esAdmin())return;
+  const venta = Checkout.esVenta(p);
   const admin = usuarioActual();
   OrdersUI.renderCancelar($('modal-contenido'),p,{cerrar:()=>Modal.cerrar(),confirmar:async motivo=>{
     if (!esAdmin() || usuarioActual() !== admin || Modal.dialogoActivo() !== $('modal')) return;
-    if (!motivo.trim()) { $('cancel-error').textContent = 'Indica el motivo de cancelación.'; $('cancel-motivo').focus(); return; }
+    if (!motivo.trim()) { $('cancel-error').textContent = venta ? 'Indica el motivo de anulación.' : 'Indica el motivo de cancelación.'; $('cancel-motivo').focus(); return; }
     Modal.cerrar({ restaurarFoco: false });
-    const decision = await Notificaciones.confirmar('¿Cancelar esta reserva?', { texto: p.codigo, etiqueta: 'Cancelar reserva', peligro: true, foco: null });
+    const decision = await Notificaciones.confirmar(venta ? '¿Anular esta venta?' : '¿Cancelar esta reserva?', {
+      texto: venta ? `${p.codigo}. Se restituirán las unidades vendidas a la sucursal.` : p.codigo,
+      etiqueta: venta ? 'Anular venta' : 'Cancelar reserva', peligro: true, foco: null,
+    });
     if (usuarioActual() !== admin || $('vista-pedidos').hidden) return;
     if (!decision.isConfirmed) { abrirModal(trigger); $('cancel-motivo').focus(); return; }
-    const r=Orders.cancelar(p.codigo,motivo);
+    const r = venta ? await Ventas.anular(p.codigo, motivo, catalogoParaVenta) : Orders.cancelar(p.codigo, motivo);
+    if (usuarioActual() !== admin || $('vista-pedidos').hidden) return;
     if(!r.ok){abrirModal(trigger);$('cancel-error').textContent=r.error;$('cancel-motivo').focus();return;}
-    refrescarPedidos();$('t-pedidos').setAttribute('tabindex','-1');$('t-pedidos').focus();
-    $('pedidos-msg').textContent += ` · Pedido ${p.codigo} cancelado.`;
-    if (Notificaciones.disponible()) await Notificaciones.exito('Reserva cancelada', { texto: p.codigo });
+    if (venta) reconstruirCatalogo();
+    else refrescarPedidos();
+    $('t-pedidos').setAttribute('tabindex','-1');$('t-pedidos').focus();
+    const mensaje = venta ? 'Venta anulada. Stock restituido.' : 'Reserva cancelada';
+    $('pedidos-msg').textContent += ` · ${mensaje}`;
+    if (Notificaciones.disponible()) await Notificaciones.exito(mensaje, { texto: p.codigo });
   }});abrirModal(trigger);
 }
 function irA(vista) {
@@ -406,7 +437,7 @@ function irA(vista) {
   else {UI.vaciar($('pedidos-tabla'));UI.vaciar($('pedidos-indicadores'));}
   if (vista === 'admin') refrescarGestion();
   $('contenido').focus();
-  anunciar(vista==='pedidos'?'Historial de pedidos':adm?'Gestión de vivero, demostración':'Catálogo de productos');
+  anunciar(vista==='pedidos'?'Historial de pedidos y ventas':adm?'Gestión de vivero, demostración':'Catálogo de productos');
 }
 
 // ---------- Admin ----------
@@ -427,6 +458,7 @@ function refrescarGestion() {
   Admin.renderAlertas(state.plantas, viveros, state.viverosPorId, abrirStock);
   mostrarStockElegido();
   gestionDirectorio?.listar();
+  gestionVentas?.refrescar();
 }
 
 async function enviarAdmin(e) {
@@ -530,14 +562,16 @@ async function enviarStock(e) {
   boton.disabled = true;
   const guardarCambio = () => {
     if (usuarioActual() !== admin || productoStock !== producto.planta_id || $('vista-admin').hidden || !state.plantasPorId.has(productoStock)) return;
-    const ajustes = leer(CLAVES.stock, {}) ?? {};
-    const stockGuardado = ajustes[producto.planta_id];
+    const control = Ventas.leerControl();
+    if (!control) { msg.textContent = 'No se pudo verificar el inventario guardado.'; return false; }
+    const stockGuardado = control.existencias[producto.planta_id];
     if (Number.isSafeInteger(stockGuardado) && stockGuardado >= 0 && stockGuardado !== producto.stock) {
       reconstruirCatalogo();
       msg.textContent = 'Otra pestaña cambió el stock. Revisa la cantidad resultante y vuelve a confirmar.';
       return;
     }
-    const r = guardar(CLAVES.stock, { ...ajustes, [producto.planta_id]: cantidad });
+    control.existencias[producto.planta_id] = cantidad;
+    const r = guardar(CLAVES.stock, control);
     if (!r.ok) { msg.textContent = 'No se pudo guardar el ajuste de stock.'; return false; }
     $('stock-cantidad').value = '';
     reconstruirCatalogo();
@@ -556,6 +590,7 @@ async function enviarStock(e) {
 // ---------- Arranque ----------
 function iniciar() {
   gestionDirectorio = iniciarDirectorio({ state, obtenerBase: () => base, reconstruir: reconstruirCatalogo, abrirModal, cerrarModal: Modal.cerrar });
+  gestionVentas = iniciarVentas({ state, obtenerCatalogo: catalogoParaVenta, actualizar: reconstruirCatalogo, verComprobante: verComprobanteVenta });
   suscribir(render);
   iniciarAuth({ anunciar, notificaciones: Notificaciones, alEntrarAdmin: () => irA('admin'), alCambiar: (user) => {
     $('nav-admin').hidden = user?.rol !== 'admin';
@@ -568,6 +603,7 @@ function iniciar() {
       Admin.mostrarErrores({});
       $('admin-msg').textContent = '';
       $('stock-msg').textContent = '';
+      gestionVentas.limpiar();
     }
     if (user?.rol !== 'admin' && (!$('vista-admin').hidden || !$('vista-pedidos').hidden)) {Modal.cerrar({restaurarFoco:false});irA('catalogo');}
     render();
@@ -590,7 +626,7 @@ function iniciar() {
   $('nav-pedidos').addEventListener('click',()=>irA('pedidos'));
   $('pedidos-filtros').addEventListener('submit',e=>e.preventDefault());
   $('p-texto').addEventListener('input',refrescarPedidos);
-  for(const id of ['p-fecha','p-vivero','p-estado'])$(id).addEventListener('change',refrescarPedidos);
+  for(const id of ['p-fecha','p-vivero','p-estado','p-tipo'])$(id).addEventListener('change',refrescarPedidos);
   $('pedidos-filtros').addEventListener('reset',()=>setTimeout(refrescarPedidos,0));
   $('form-admin').addEventListener('submit', enviarAdmin);
   $('a-sugerir').addEventListener('click', () => { if (esAdmin()) Admin.sugerirCodigo(state.plantas); });
@@ -610,11 +646,21 @@ function iniciar() {
     const decision = await Notificaciones.confirmar('¿Borrar productos de demostración?', {
       texto: 'Se eliminarán los productos registrados en este navegador.', etiqueta: 'Borrar productos', peligro: true,
     });
-    const borrar = () => usuarioActual() === admin && !$('vista-admin').hidden && guardar(CLAVES.custom, []);
+    const borrar = () => {
+      if (usuarioActual() !== admin || $('vista-admin').hidden) return;
+      const productos = leer(CLAVES.custom, []);
+      if (!Array.isArray(productos)) return { ok: false, error: 'No se pudieron verificar los productos locales.' };
+      const idsLocales = new Set(productos.map(p => p?.planta_id));
+      const { ok, ventas } = Ventas.historialVentas();
+      if (!ok || ventas.some(v => v.estado === 'realizada' && v.grupos.some(g => g.lineas.some(l => idsLocales.has(l.id))))) {
+        return { ok: false, error: 'Conserva los productos locales de ventas realizadas para poder restituir el stock si se anulan.' };
+      }
+      return guardar(CLAVES.custom, []);
+    };
     if (!decision.isConfirmed) return;
     const resultado = navigator.locks ? await navigator.locks.request(CLAVES.directorio, borrar) : borrar();
     if (!resultado) return;
-    if (!resultado.ok) { $('admin-msg').textContent = 'No se pudieron borrar los productos locales.'; return; }
+    if (!resultado.ok) { $('admin-msg').textContent = resultado.error || 'No se pudieron borrar los productos locales.'; return; }
     reconstruirCatalogo();
     $('admin-msg').textContent = 'Productos de demostración eliminados.';
     if (Notificaciones.disponible()) await Notificaciones.exito('Productos de demostración eliminados');

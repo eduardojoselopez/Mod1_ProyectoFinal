@@ -32,7 +32,7 @@ const deadline = setTimeout(() => {
   browser.kill();
   console.error('Tiempo agotado al ejecutar las pruebas en Chromium.');
   process.exit(1);
-}, 115000);
+}, 135000);
 let ws;
 try {
   const portFile = join(profile, 'DevToolsActivePort');
@@ -63,7 +63,7 @@ try {
     return response.result?.value;
   };
   await command('Runtime.enable');
-  const artefactos = process.env.BOTANIMARKET_CAPTURAS === '1' ? join('docs', 'etapa-6') : null;
+  const artefactos = process.env.BOTANIMARKET_CAPTURAS === '1' ? join('docs', 'etapa-7') : null;
   if (artefactos) await mkdir(artefactos, { recursive: true });
   async function viewport(width, height) {
     await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
@@ -464,8 +464,8 @@ try {
     check($('cancel-motivo').value === 'Prueba de cancelación' && JSON.parse(localStorage.getItem('bm_pedidos_v1'))[1].estado === 'reservado', 'Cancelar confirmación conserva el pedido');
     $('modal-contenido').querySelector('button[type=submit]').click();
     await cerrarAviso();
-    await wait(() => $('pedidos-tabla').textContent.includes('Cancelado'), 'Confirmar cancelación');
-    check($('pedidos-tabla').textContent.includes('Cancelado'), 'Cancelación de reserva');
+    await wait(() => $('pedidos-tabla').textContent.includes('Reserva cancelada'), 'Confirmar cancelación');
+    check($('pedidos-tabla').textContent.includes('Reserva cancelada'), 'Cancelación de reserva');
     await cerrarAviso();
     click('btn-logout');
     await cerrarAviso();
@@ -726,7 +726,6 @@ try {
     window.etapa6 = { $, click, check, wait, fill, submit, confirmacion, exito, fila, accion, datos, seleccionar, panel, categoria, nueva, vacia };
   });
   await evaluate(() => window.scrollTo(0, 0));
-  await captura('gestion-sucursales');
   await evaluate(async () => {
     const { $, click, check, wait, fill, submit, confirmacion, exito, fila, accion, datos, seleccionar, panel, categoria, nueva } = window.etapa6;
     panel('gestion-categorias');
@@ -774,7 +773,6 @@ try {
     check(datos().categorias[plantas] === null, 'Eliminar categoría tras reasignación');
   });
   await evaluate(() => window.scrollTo(0, 0));
-  await captura('gestion-categorias');
   await evaluate(async () => {
     const { $, click, check, wait, fill, submit, confirmacion, exito, accion, datos, seleccionar, panel, nueva } = window.etapa6;
     panel('gestion-sucursales');
@@ -820,7 +818,6 @@ try {
     fill('dir-reapertura', '2026-01-03T09:30');
     check(!$('dir-reapertura-error').textContent, 'Al corregir la fecha se retira el mensaje de error');
   });
-  await captura('cambio-estado');
   await evaluate(async () => {
     const { $, click, check, fill, submit, confirmacion, exito, pedidos } = window.etapa6;
     submit(); await confirmacion(); await exito();
@@ -840,7 +837,6 @@ try {
     click('nav-catalogo');
   });
   await evaluate(() => window.scrollTo(0, 0));
-  await captura('comunicado-cierre');
   const etapa6 = await evaluate(() => {
     const { nueva, vacia, complementos } = window.etapa6;
     return { nueva, vacia, complementos };
@@ -870,6 +866,165 @@ try {
     if (!$('nav-admin').hidden || !$('vista-admin').hidden || !$('modal-overlay').hidden) throw Error('Etapa 6: accesos administrativos protegidos');
   }, etapa6);
   await evaluate(async () => {
+    const $ = id => document.getElementById(id);
+    const click = id => $(id).click();
+    const check = (ok, mensaje) => { if (!ok) throw Error('Etapa 7: ' + mensaje); };
+    const wait = async (f, mensaje) => {
+      for (let i = 0; i < 100; i++) {
+        if (f()) return;
+        await new Promise(resolve => setTimeout(resolve, 35));
+      }
+      throw Error('Etapa 7: ' + mensaje);
+    };
+    const confirmar = async () => {
+      await wait(() => Swal.isVisible(), 'aviso centrado');
+      const popup = Swal.getPopup();
+      Swal.clickConfirm();
+      await wait(() => Swal.getPopup() !== popup || !Swal.isVisible(), 'cierre del aviso');
+      await new Promise(resolve => setTimeout(resolve, 45));
+    };
+    const fill = (id, valor, evento = 'change') => {
+      $(id).value = valor; $(id).dispatchEvent(new Event(evento, { bubbles: true }));
+    };
+    const control = () => JSON.parse(localStorage.getItem('bm_stock_demo_v1'));
+    const buscar = (texto, nombre) => {
+      fill('v-buscar', texto, 'input');
+      const boton = [...$('v-resultados').querySelectorAll('button')].find(b => b.getAttribute('aria-label') === `Agregar ${nombre} a la venta`);
+      check(!!boton, 'Búsqueda por código o nombre');
+      boton.click();
+    };
+    const cantidad = (id, n) => {
+      const input = $('v-lineas').querySelector(`[data-producto="${id}"] input`);
+      input.value = n; input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const pago = metodo => $('v-pagos').querySelector(`[value="${metodo}"]`).click();
+    const enviar = () => $('form-venta').requestSubmit();
+    const antes = control();
+    const pedidos = localStorage.getItem('bm_pedidos_v1');
+    const cuentas = localStorage.getItem('bm_usuarios_demo_v1');
+    check($('vista-admin').hidden && !$('gestion-ventas').getClientRects().length, 'Acceso cliente sin formulario de venta');
+    click('btn-logout'); await confirmar();
+    $('form-venta').requestSubmit();
+    check(control().ventas.length === 0 && $('vista-admin').hidden, 'Visitante no puede registrar una venta');
+    click('btn-login'); click('demo-admin'); $('login-form').requestSubmit(); await confirmar();
+    click('nav-admin');
+    for (const d of document.querySelectorAll('#vista-admin > details')) d.open = d.id === 'gestion-ventas';
+    fill('v-sucursal', 'VIV-101');
+    buscar('PLT-001', 'Monstera Deliciosa');
+    buscar('Echeveria', 'Echeveria');
+    enviar(); check($('v-error').textContent.includes('método de pago'), 'Exigir pago');
+    pago('qr');
+    cantidad('PLT-001', antes.existencias['PLT-001'] + 1);
+    enviar(); check($('v-error').textContent.includes('Stock insuficiente'), 'Exigir existencias suficientes');
+    cantidad('PLT-001', antes.existencias['PLT-001'] - 4);
+    cantidad('PLT-003', 2);
+    const total1 = (antes.existencias['PLT-001'] - 4) * 8500 + 2 * 2500;
+    check($('v-total').value === `Bs. ${(total1 / 100).toFixed(2)}`, 'Total de múltiples productos');
+    window.etapa7 = { $, click, check, wait, confirmar, fill, control, buscar, cantidad, pago, enviar, antes, pedidos, cuentas, total1 };
+  });
+  await viewport(390, 844);
+  await evaluate(() => {
+    if (document.documentElement.scrollWidth > innerWidth + 1) throw Error('Etapa 7: desborde horizontal del registro de venta');
+  });
+  await viewport(1440, 1024);
+  await sleep(300);
+  await evaluate(() => document.getElementById('gestion-ventas').scrollIntoView({ block: 'start' }));
+  await captura('registro-venta');
+  await evaluate(async () => {
+    const { $, click, check, wait, confirmar, control, antes, pedidos, cuentas, total1 } = window.etapa7;
+    click('v-confirmar'); click('v-confirmar');
+    await wait(() => Swal.getTitle()?.textContent === '¿Confirmar venta en local?', 'Confirmación previa');
+    check(Swal.getHtmlContainer().textContent.includes('BotaniMarket América') &&
+      Swal.getHtmlContainer().textContent.includes('QR'), 'Resumen de confirmación');
+    await confirmar();
+    await wait(() => Swal.getTitle()?.textContent === 'Venta registrada', 'Aviso de venta registrada');
+    await confirmar();
+    await wait(() => $('modal-contenido').querySelector('.comprobante'), 'Comprobante de venta visible');
+    const datos = control();
+    check(datos.ventas.length === 1 && datos.ventas[0].codigo.startsWith('VTA-'), 'Pulsación repetida registra una sola venta');
+    const venta1 = datos.ventas[0];
+    window.etapa7.venta1 = venta1;
+    check(venta1.cliente.nombre === 'Cliente presencial' && venta1.totalCent === total1 && venta1.grupos[0].lineas.length === 2, 'Venta sin cuenta y con dos productos');
+    check(datos.existencias['PLT-001'] === 4 && datos.existencias['PLT-003'] === 18, 'Descuento en la sucursal');
+    check(localStorage.getItem('bm_pedidos_v1') === pedidos && localStorage.getItem('bm_usuarios_demo_v1') === cuentas, 'Reservas y cuentas intactas');
+    check($('lista-stock').textContent.includes('Monstera Deliciosa') && $('lista-stock').textContent.includes('4 unidades'), 'Alerta de stock tras venta');
+    check($('modal-contenido').textContent.includes('Comprobante de venta') && $('modal-contenido').textContent.includes('Venta realizada') &&
+      $('modal-contenido').textContent.includes('No es una factura fiscal'), 'Comprobante académico');
+    let descarga;
+    const original = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () { descarga = { nombre: this.download, contenido: fetch(this.href).then(r => r.text()) }; };
+    try { $('modal-contenido').querySelector('.reserva-acciones button').click(); }
+    finally { HTMLAnchorElement.prototype.click = original; }
+    check(descarga.nombre === venta1.codigo + '.txt' && (await descarga.contenido).includes('Método de pago: QR'), 'Descarga comprobante de venta');
+  });
+  await captura('comprobante-venta');
+  await evaluate(() => {
+    window.print = () => {};
+    document.querySelectorAll('.reserva-acciones button')[1].click();
+    if (!document.getElementById('impresion-reserva').textContent.includes('Comprobante de venta')) throw Error('Plantilla de impresión de venta');
+  });
+  const pdfVenta = await command('Page.printToPDF', { preferCSSPageSize: true, displayHeaderFooter: false, printBackground: false });
+  assert.ok(pdfVenta.data, 'Impresión PDF de la venta');
+  const datosPdf = Buffer.from(pdfVenta.data, 'base64');
+  assert.equal(datosPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1);
+  if (artefactos) await writeFile(join(artefactos, 'comprobante-venta-a4.pdf'), datosPdf);
+  await evaluate(async () => {
+    const { $, click, check, wait, confirmar, fill, control, buscar, pago, enviar, cuentas, total1 } = window.etapa7;
+    click('modal-cerrar');
+    fill('v-sucursal', 'VIV-101');
+    buscar('PLT-003', 'Echeveria');
+    fill('v-nombre', 'Nora Mendoza'); fill('v-contacto', '70001234');
+    pago('transferencia'); enviar(); await confirmar();
+    await wait(() => Swal.getTitle()?.textContent === 'Venta registrada', 'Venta con nombre');
+    await confirmar();
+    await wait(() => $('modal-contenido').querySelector('.comprobante'), 'Segundo comprobante');
+    check($('modal-contenido').textContent.includes('Nora Mendoza') && $('modal-contenido').textContent.includes('Transferencia bancaria'), 'Datos opcionales y método de pago');
+    check(localStorage.getItem('bm_usuarios_demo_v1') === cuentas, 'Venta con nombre no crea cuenta');
+    click('modal-cerrar'); click('nav-pedidos'); window.scrollTo(0, 0);
+    check($('t-pedidos').textContent === 'Historial de pedidos y ventas', 'Encabezado de operaciones');
+    check($('pedidos-tabla').textContent.includes('Reserva web · cliente') && $('pedidos-tabla').textContent.includes('Venta local'), 'Historial mixto');
+    const indicador = titulo => [...$('pedidos-indicadores').children].find(e => e.querySelector('span').textContent === titulo)?.querySelector('strong').textContent;
+    check(indicador('Ventas realizadas') === '2' && indicador('Importe vendido') === `Bs. ${((total1 + 2500) / 100).toFixed(2)}`, 'Importes reservados y vendidos separados');
+    window.etapa7.indicador = indicador;
+    window.etapa7.venta2 = control().ventas[1];
+  });
+  await captura('historial-pedidos-y-ventas');
+  await evaluate(async () => {
+    const { $, check, wait, confirmar, fill, control, venta1, indicador, antes } = window.etapa7;
+    fill('p-tipo', 'venta-local');
+    check($('pedidos-tabla').querySelectorAll('tbody tr').length === 2, 'Filtrar solo ventas');
+    const fila = () => [...$('pedidos-tabla').querySelectorAll('tbody tr')].find(r => r.textContent.includes(venta1.codigo));
+    fila().querySelector('.pedido-cancelar').click();
+    $('modal-contenido').querySelector('form').requestSubmit();
+    check($('cancel-error').textContent.includes('motivo'), 'Anulación requiere motivo');
+    fill('cancel-motivo', 'Error de registro');
+    $('modal-contenido').querySelector('form').requestSubmit();
+    Swal.clickCancel();
+    await wait(() => !$('modal-overlay').hidden, 'Cancelar la confirmación de anulación');
+    check(control().ventas[0].estado === 'realizada' && control().existencias['PLT-001'] === 4, 'Cancelar no devuelve existencias');
+    $('modal-contenido').querySelector('form').requestSubmit(); await confirmar();
+    await wait(() => fila().textContent.includes('Venta anulada'), 'Mostrar venta anulada');
+    await confirmar();
+    check(control().existencias['PLT-001'] === antes.existencias['PLT-001'] && control().existencias['PLT-003'] === 19, 'Restituir solo unidades anuladas');
+    check(!fila().querySelector('.pedido-cancelar') && indicador('Ventas realizadas') === '1' &&
+      indicador('Importe vendido') === 'Bs. 25.00', 'Excluir anulada y conservar el historial');
+    fila().querySelector('.pedido-link').click();
+    check($('modal-contenido').textContent.includes('Error de registro'), 'Motivo visible en el comprobante histórico');
+    $('modal-cerrar').click();
+  });
+  const etapa7 = await evaluate(() => ({ pedidos: window.etapa7.pedidos, codigo: window.etapa7.venta1.codigo }));
+  await command('Page.reload');
+  await sleep(550);
+  await evaluate(({ pedidos, codigo }) => {
+    const $ = id => document.getElementById(id);
+    $('nav-pedidos').click();
+    const control = JSON.parse(localStorage.getItem('bm_stock_demo_v1'));
+    if (control.ventas.length !== 2 || control.ventas[0].codigo !== codigo || control.ventas[0].estado !== 'anulada' ||
+        localStorage.getItem('bm_pedidos_v1') !== pedidos || !$('pedidos-tabla').textContent.includes('Nora Mendoza')) {
+      throw Error('Etapa 7: persistencia de ventas y conservación de reservas');
+    }
+  }, etapa7);
+  await evaluate(async () => {
     document.getElementById('btn-logout').click();
     Swal.close();
     const biblioteca = window.Swal;
@@ -882,7 +1037,7 @@ try {
     } finally { window.Swal = biblioteca; }
   });
   assert.deepEqual(errors, []);
-  console.log('OK: regresión de acceso, inventario, checkout, TXT e impresión A4. Etapa 6: altas, edición, estados, comunicados, bloqueos, categorías, integridad, persistencia y permisos.');
+  console.log('OK: regresión de acceso, inventario, reservas, comprobantes y directorio. Etapa 7: venta, stock, métodos, duplicados, historial, anulación, permisos y persistencia.');
 } finally {
   clearTimeout(deadline);
   ws?.close();

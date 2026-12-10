@@ -5,6 +5,7 @@ import { REGIONES, ESTADOS, TIPOS, construirDirectorio, leerDirectorio, horaLoca
 import { esAdmin, usuarioActual } from './auth.js';
 import { CLAVES, guardar } from './storage.js';
 import { historial } from './orders.js';
+import { historialVentas } from './ventas.js';
 import * as Avisos from './notifications.js';
 import { anunciar } from './a11y.js';
 
@@ -46,11 +47,13 @@ export function iniciarDirectorio({ state, obtenerBase, reconstruir, abrirModal,
   function relaciones(grupo, id, datos, custom) {
     const productos = productosRelacionados(obtenerBase().plantas, custom, datos).filter(p =>
       grupo === 'viveros' ? p?.vivero_id === id : p?.categoria === id);
-    if (grupo === 'categorias') return { productos, pedidos: 0, verificable: true };
+    if (grupo === 'categorias') return { productos, pedidos: 0, ventas: 0, verificable: true };
     const h = historial();
+    const ventas = historialVentas();
     const nombre = normalizar(buscar(grupo, id)?.nombre);
     return { productos, pedidos: h.pedidos.filter(p => p.grupos.some(g =>
-      g.vivero.id === id || (nombre && !g.vivero.id && normalizar(g.vivero.nombre) === nombre))).length, verificable: h.ok };
+      g.vivero.id === id || (nombre && !g.vivero.id && normalizar(g.vivero.nombre) === nombre))).length,
+      ventas: ventas.ventas.filter(v => v.grupos.some(g => g.vivero.id === id)).length, verificable: h.ok && ventas.ok };
   }
 
   const error = texto => ({ error: texto });
@@ -273,7 +276,7 @@ export function iniciarDirectorio({ state, obtenerBase, reconstruir, abrirModal,
           const locales = leerProductosLocales();
           const r = relaciones(grupo, id, leerDirectorio() ?? { asignaciones: {} }, locales);
           const efecto = estado.estado === 'abierta' ? 'Aceptará nuevas reservas.' : 'No aceptará nuevas reservas.';
-          const texto = `${efecto} Productos relacionados: ${r.productos.length}. Reservas relacionadas: ${r.verificable ? r.pedidos : 'sin verificar'}.`;
+          const texto = `${efecto} Productos: ${r.productos.length}. Reservas y ventas: ${r.verificable ? r.pedidos + ' reservas y ' + r.ventas + ' ventas' : 'sin verificar'}.`;
           if (!await confirmar(`${ESTADOS[estado.estado]} · ${e?.nombre ?? cambios.nombre}`, texto)) {
             if (adminActivo()) abrirModal(trigger);
             return;
@@ -322,9 +325,9 @@ export function iniciarDirectorio({ state, obtenerBase, reconstruir, abrirModal,
     const comprobar = (datos, custom) => {
       if (!custom) return 'No se pudieron verificar los productos locales.';
       const r = relaciones(grupo, id, datos, custom);
-      if (!r.verificable) return 'No se pudo verificar el historial de reservas.';
-      if (!r.productos.length && !r.pedidos) return '';
-      return `Productos: ${r.productos.length}. Reservas: ${r.pedidos}. ${grupo === 'viveros' ? 'Puedes desactivar la sucursal.' : 'Puedes desactivar la categoría o reasignar sus productos.'}`;
+      if (!r.verificable) return 'No se pudo verificar el historial de operaciones.';
+      if (!r.productos.length && !r.pedidos && !r.ventas) return '';
+      return `Productos: ${r.productos.length}. ${grupo === 'viveros' ? `Reservas: ${r.pedidos}. Ventas: ${r.ventas}. Puedes desactivar la sucursal.` : 'Puedes desactivar la categoría o reasignar sus productos.'}`;
     };
     const datos = leerDirectorio();
     const impedimento = datos ? comprobar(datos, leerProductosLocales()) : 'No se pudo leer el directorio.';

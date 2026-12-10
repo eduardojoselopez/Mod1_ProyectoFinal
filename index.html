@@ -28,7 +28,7 @@
       <nav class="nav" aria-label="Secciones principales">
         <button type="button" class="nav__btn" id="nav-catalogo" aria-current="page">Catálogo</button>
         <button type="button" class="nav__btn" id="nav-admin" hidden>Gestión Vivero</button>
-        <button type="button" class="nav__btn" id="nav-pedidos" hidden>Historial de pedidos</button>
+        <button type="button" class="nav__btn" id="nav-pedidos" hidden>Historial de pedidos y ventas</button>
       </nav>
       <div class="cuenta"><span id="cuenta-estado" hidden></span><button class="btn" id="btn-login" type="button" aria-haspopup="dialog">Iniciar sesión</button><button class="btn" id="btn-logout" type="button" hidden>Cerrar sesión</button></div>
       <button type="button" class="btn btn--carrito" id="btn-carrito" aria-haspopup="dialog" aria-controls="carrito">
@@ -146,15 +146,34 @@
           </div>
           <div id="cat-tabla" class="pedidos-tabla" tabindex="0" role="region" aria-label="Listado de categorías"></div>
         </details>
+        <details class="gestion-panel" id="gestion-ventas">
+          <summary><span class="gestion-seccion-icono"><svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#bolsa"></use></svg></span>Registro de ventas en local<svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#chevron"></use></svg></summary>
+          <form id="form-venta" class="venta-form" novalidate>
+            <div class="venta-datos">
+              <div class="campo"><label for="v-sucursal">Sucursal</label><select id="v-sucursal" required></select></div>
+              <div class="campo"><label for="v-nombre">Cliente (opcional)</label><input id="v-nombre" type="text" maxlength="80" placeholder="Cliente presencial"></div>
+              <div class="campo"><label for="v-contacto">Contacto (opcional)</label><input id="v-contacto" type="text" maxlength="80"></div>
+            </div>
+            <div class="campo"><label for="v-buscar">Buscar producto por código o nombre</label><input id="v-buscar" type="search" autocomplete="off"></div>
+            <p id="v-resultados-resumen" class="nota" role="status"></p>
+            <div id="v-resultados" class="venta-resultados" tabindex="0" role="region" aria-label="Productos disponibles"></div>
+            <div id="v-lineas" class="pedidos-tabla" tabindex="0" role="region" aria-label="Productos de la venta"></div>
+            <fieldset class="venta-pago"><legend>Método de pago</legend><div id="v-pagos" class="checkout-opciones"></div></fieldset>
+            <div class="venta-total"><strong>Total de la venta</strong><output id="v-total" aria-live="polite">Bs. 0.00</output></div>
+            <p id="v-error" class="error" role="alert"></p>
+            <button type="submit" class="btn btn--primario" id="v-confirmar">Confirmar venta</button>
+          </form>
+        </details>
       </section>
       <section id="vista-pedidos" aria-labelledby="t-pedidos" hidden>
-        <header class="admin-cabecera"><span class="admin-emblema"><svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#orders"></use></svg></span><div><h2 id="t-pedidos">Historial de pedidos</h2><p class="nota">Consulta clientes, importes y estados de las reservas.</p></div><span class="admin-perfil"><svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#shield"></use></svg> Administrador</span></header>
+        <header class="admin-cabecera"><span class="admin-emblema"><svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#orders"></use></svg></span><div><h2 id="t-pedidos">Historial de pedidos y ventas</h2><p class="nota">Consulta y filtra las reservas web y las ventas registradas en sucursal.</p></div><span class="admin-perfil"><svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#shield"></use></svg> Administrador</span></header>
         <div id="pedidos-indicadores" class="pedidos-indicadores"></div>
         <form id="pedidos-filtros" class="pedidos-filtros" role="search" aria-label="Filtrar pedidos">
           <div class="campo"><label for="p-texto">Buscar pedido o cliente</label><input id="p-texto" type="search" placeholder="Código, nombre, correo o teléfono"></div>
           <div class="campo"><label for="p-fecha">Fecha</label><input id="p-fecha" type="date"></div>
           <div class="campo"><label for="p-vivero">Sucursal</label><select id="p-vivero"><option value="">Todas</option></select></div>
-          <div class="campo"><label for="p-estado">Estado</label><select id="p-estado"><option value="">Todos</option><option value="reservado">Reservado</option><option value="cancelado">Cancelado</option></select></div>
+          <div class="campo"><label for="p-tipo">Tipo de operación</label><select id="p-tipo"><option value="">Todos</option><option value="reserva-web">Reserva web</option><option value="venta-local">Venta local</option></select></div>
+          <div class="campo"><label for="p-estado">Estado</label><select id="p-estado"><option value="">Todos</option><option value="reservado">Reservado</option><option value="cancelado">Reserva cancelada</option><option value="realizada">Venta realizada</option><option value="anulada">Venta anulada</option></select></div>
           <button type="reset" class="btn">Limpiar filtros</button>
         </form>
         <p id="pedidos-msg" role="status" aria-live="polite" class="resumen"></p>
