@@ -10,7 +10,7 @@
     "luz": "Luz indirecta brillante",
     "riego": "Moderado (1 vez por semana)",
     "pet_friendly": false,
-    "imagen_url": "assets/img/plt-001.svg",
+    "imagen_url": "assets/img/productos/plt-001.webp",
     "descripcion": "Planta tropical de hojas fenestradas ideal para interiores iluminados."
   },
   {
@@ -24,7 +24,7 @@
     "luz": "Luz indirecta suave",
     "riego": "Bajo (cada 7-10 días, sin encharcar)",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-002.svg",
+    "imagen_url": "assets/img/productos/plt-002.webp",
     "descripcion": "Orquídea de floración duradera, perfecta para escritorios y salas."
   },
   {
@@ -38,7 +38,7 @@
     "luz": "Sol directo o luz muy brillante",
     "riego": "Mínimo (cada 2 semanas)",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-003.svg",
+    "imagen_url": "assets/img/productos/plt-003.webp",
     "descripcion": "Roseta compacta de hojas carnosas azul verdosas."
   },
   {
@@ -52,7 +52,7 @@
     "luz": "Pleno sol",
     "riego": "Moderado",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-004.svg",
+    "imagen_url": "assets/img/productos/plt-004.webp",
     "descripcion": "Aromática perfumada que atrae polinizadores."
   },
   {
@@ -66,7 +66,7 @@
     "luz": "Pleno sol",
     "riego": "Frecuente (2-3 veces por semana)",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-005.svg",
+    "imagen_url": "assets/img/productos/plt-005.webp",
     "descripcion": "Árbol frutal compacto apto para maceta grande."
   },
   {
@@ -80,7 +80,7 @@
     "luz": "Luz indirecta brillante",
     "riego": "Moderado (1 vez por semana)",
     "pet_friendly": false,
-    "imagen_url": "assets/img/plt-006.svg",
+    "imagen_url": "assets/img/productos/plt-001.webp",
     "descripcion": "Ejemplar joven con hojas ya perforadas, maceta de 20 cm."
   },
   {
@@ -94,7 +94,7 @@
     "luz": "Luz baja a media",
     "riego": "Bajo (cuando el sustrato esté seco)",
     "pet_friendly": false,
-    "imagen_url": "assets/img/plt-007.svg",
+    "imagen_url": "assets/img/productos/plt-007.webp",
     "descripcion": "Trepadora resistente, ideal para principiantes."
   },
   {
@@ -108,7 +108,7 @@
     "luz": "Luz brillante",
     "riego": "Mínimo (cada 2 semanas)",
     "pet_friendly": false,
-    "imagen_url": "assets/img/plt-008.svg",
+    "imagen_url": "assets/img/productos/plt-008.webp",
     "descripcion": "Suculenta medicinal de fácil mantenimiento."
   },
   {
@@ -122,7 +122,7 @@
     "luz": "Pleno sol",
     "riego": "Bajo",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-009.svg",
+    "imagen_url": "assets/img/productos/plt-009.webp",
     "descripcion": "Aromática culinaria de aroma intenso."
   },
   {
@@ -136,22 +136,8 @@
     "luz": "Sombra parcial",
     "riego": "Frecuente, mantener húmedo",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-010.svg",
+    "imagen_url": "assets/img/productos/plt-010.webp",
     "descripcion": "Frondoso helecho colgante, seguro para mascotas."
-  },
-  {
-    "planta_id": "PLT-011",
-    "vivero_id": "VIV-106",
-    "nombre_comun": "Geranio",
-    "nombre_cientifico": "Pelargonium hortorum",
-    "categoria": "Exterior",
-    "precio": 28,
-    "stock": 12,
-    "luz": "Pleno sol",
-    "riego": "Moderado",
-    "pet_friendly": false,
-    "imagen_url": "assets/img/plt-011.svg",
-    "descripcion": "Floración continua en tonos rojos y rosados."
   },
   {
     "planta_id": "PLT-012",
@@ -164,7 +150,7 @@
     "luz": "Pleno sol",
     "riego": "Bajo una vez establecida",
     "pet_friendly": false,
-    "imagen_url": "assets/img/plt-012.svg",
+    "imagen_url": "assets/img/productos/plt-012.webp",
     "descripcion": "Trepadora de brácteas magenta para muros y pérgolas."
   },
   {
@@ -178,7 +164,7 @@
     "luz": "Pleno sol",
     "riego": "Moderado",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-013.svg",
+    "imagen_url": "assets/img/productos/plt-004.webp",
     "descripcion": "Lavanda en maceta de 14 cm."
   },
   {
@@ -192,7 +178,7 @@
     "luz": "Sol parcial",
     "riego": "Frecuente",
     "pet_friendly": true,
-    "imagen_url": "assets/img/no-existe.webp",
+    "imagen_url": "assets/img/productos/plt-014.webp",
     "descripcion": "Planta de fresa productiva, ideal para macetas colgantes."
   },
   {
@@ -206,7 +192,7 @@
     "luz": "Pleno sol",
     "riego": "Mínimo (cada 3 semanas)",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-015.svg",
+    "imagen_url": "assets/img/productos/plt-015.webp",
     "descripcion": "Cactus globular de largas espinas doradas."
   },
   {
@@ -220,7 +206,7 @@
     "luz": "Sol parcial",
     "riego": "Frecuente",
     "pet_friendly": true,
-    "imagen_url": "assets/img/plt-016.svg",
+    "imagen_url": "assets/img/productos/plt-016.webp",
     "descripcion": "Aromática de crecimiento rápido para infusiones."
   },
   {
@@ -233,7 +219,7 @@
     "luz": "Luz indirecta brillante",
     "riego": "Cuando se seque la superficie",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-101-01.webp",
     "descripcion": "Sansevieria de la selección de BotaniMarket América."
   },
   {
@@ -246,7 +232,7 @@
     "luz": "Luz brillante",
     "riego": "Dejar secar entre riegos",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-101-02.webp",
     "descripcion": "Haworthia cebra de la selección de BotaniMarket América."
   },
   {
@@ -256,54 +242,8 @@
     "categoria": "Macetas",
     "precio": 42,
     "stock": 10,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-101-03.webp",
     "descripcion": "Maceta minimalista blanca de la selección de BotaniMarket América."
-  },
-  {
-    "planta_id": "PRD-101-04",
-    "vivero_id": "VIV-101",
-    "nombre_comun": "Maceta cilíndrica gris",
-    "categoria": "Macetas",
-    "precio": 55,
-    "stock": 15,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Maceta cilíndrica gris de la selección de BotaniMarket América."
-  },
-  {
-    "planta_id": "PRD-101-05",
-    "vivero_id": "VIV-101",
-    "nombre_comun": "Soporte de madera para maceta",
-    "categoria": "Adornos",
-    "precio": 68,
-    "stock": 1,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Soporte de madera para maceta de la selección de BotaniMarket América."
-  },
-  {
-    "planta_id": "PRD-102-01",
-    "vivero_id": "VIV-102",
-    "nombre_comun": "Clavel de corte",
-    "categoria": "Exterior",
-    "precio": 43,
-    "stock": 3,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Clavel de corte de la selección de BotaniMarket El Prado."
-  },
-  {
-    "planta_id": "PRD-102-02",
-    "vivero_id": "VIV-102",
-    "nombre_comun": "Crisantemo de floristería",
-    "categoria": "Exterior",
-    "precio": 56,
-    "stock": 8,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Crisantemo de floristería de la selección de BotaniMarket El Prado."
   },
   {
     "planta_id": "PRD-102-03",
@@ -315,7 +255,7 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-102-03.webp",
     "descripcion": "Rosa de corte de la selección de BotaniMarket El Prado."
   },
   {
@@ -325,7 +265,7 @@
     "categoria": "Adornos",
     "precio": 66,
     "stock": 18,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-102-04.webp",
     "descripcion": "Terrario de regalo de la selección de BotaniMarket El Prado."
   },
   {
@@ -335,7 +275,7 @@
     "categoria": "Adornos",
     "precio": 79,
     "stock": 4,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-102-05.webp",
     "descripcion": "Arreglo floral de temporada de la selección de BotaniMarket El Prado."
   },
   {
@@ -345,7 +285,7 @@
     "categoria": "Macetas",
     "precio": 92,
     "stock": 9,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-102-06.webp",
     "descripcion": "Maceta esmaltada de regalo de la selección de BotaniMarket El Prado."
   },
   {
@@ -355,31 +295,8 @@
     "categoria": "Fertilizantes",
     "precio": 20,
     "stock": 14,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-102-07.webp",
     "descripcion": "Abono para flores de corte de la selección de BotaniMarket El Prado."
-  },
-  {
-    "planta_id": "PRD-102-08",
-    "vivero_id": "VIV-102",
-    "nombre_comun": "Tarjeta botánica de regalo",
-    "categoria": "Adornos",
-    "precio": 33,
-    "stock": 0,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Tarjeta botánica de regalo de la selección de BotaniMarket El Prado."
-  },
-  {
-    "planta_id": "PRD-103-01",
-    "vivero_id": "VIV-103",
-    "nombre_comun": "Palmera de salón",
-    "categoria": "Interior",
-    "precio": 54,
-    "stock": 6,
-    "luz": "Luz indirecta brillante",
-    "riego": "Cuando se seque la superficie",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Palmera de salón de la selección de BotaniMarket Cala Cala."
   },
   {
     "planta_id": "PRD-103-02",
@@ -391,7 +308,7 @@
     "luz": "Luz indirecta brillante",
     "riego": "Cuando se seque la superficie",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-103-02.webp",
     "descripcion": "Kentia de la selección de BotaniMarket Cala Cala."
   },
   {
@@ -404,7 +321,7 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-103-03.webp",
     "descripcion": "Agapanto para jardín de la selección de BotaniMarket Cala Cala."
   },
   {
@@ -414,7 +331,7 @@
     "categoria": "Macetas",
     "precio": 77,
     "stock": 2,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-103-04.webp",
     "descripcion": "Maceta grande de fibra de la selección de BotaniMarket Cala Cala."
   },
   {
@@ -424,7 +341,7 @@
     "categoria": "Macetas",
     "precio": 90,
     "stock": 7,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-103-05.webp",
     "descripcion": "Contenedor cerámico XL de la selección de BotaniMarket Cala Cala."
   },
   {
@@ -434,31 +351,8 @@
     "categoria": "Adornos",
     "precio": 18,
     "stock": 12,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-103-06.webp",
     "descripcion": "Estaca decorativa de jardín de la selección de BotaniMarket Cala Cala."
-  },
-  {
-    "planta_id": "PRD-103-07",
-    "vivero_id": "VIV-103",
-    "nombre_comun": "Piedra ornamental para senderos",
-    "categoria": "Adornos",
-    "precio": 31,
-    "stock": 17,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Piedra ornamental para senderos de la selección de BotaniMarket Cala Cala."
-  },
-  {
-    "planta_id": "PRD-104-01",
-    "vivero_id": "VIV-104",
-    "nombre_comun": "Plantín de lechuga",
-    "categoria": "Exterior",
-    "precio": 65,
-    "stock": 9,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Plantín de lechuga de la selección de BotaniMarket Zona Sur."
   },
   {
     "planta_id": "PRD-104-02",
@@ -470,7 +364,7 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-104-02.webp",
     "descripcion": "Plantín de tomate de la selección de BotaniMarket Zona Sur."
   },
   {
@@ -480,18 +374,8 @@
     "categoria": "Adornos",
     "precio": 28,
     "stock": 9,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-104-03.webp",
     "descripcion": "Juego de seis marcadores para identificar los cultivos del huerto."
-  },
-  {
-    "planta_id": "PRD-104-04",
-    "vivero_id": "VIV-104",
-    "nombre_comun": "Tierra vegetal por saco",
-    "categoria": "Sustratos",
-    "precio": 88,
-    "stock": 5,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Tierra vegetal por saco de la selección de BotaniMarket Zona Sur."
   },
   {
     "planta_id": "PRD-104-05",
@@ -500,7 +384,7 @@
     "categoria": "Sustratos",
     "precio": 16,
     "stock": 10,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-104-05.webp",
     "descripcion": "Sustrato para huerto de la selección de BotaniMarket Zona Sur."
   },
   {
@@ -510,7 +394,7 @@
     "categoria": "Macetas",
     "precio": 29,
     "stock": 15,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-104-06.webp",
     "descripcion": "Maceta profunda para frutales de la selección de BotaniMarket Zona Sur."
   },
   {
@@ -523,21 +407,8 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-105-01.webp",
     "descripcion": "Césped en tepes de la selección de BotaniMarket Colcapirhua."
-  },
-  {
-    "planta_id": "PRD-105-02",
-    "vivero_id": "VIV-105",
-    "nombre_comun": "Festuca para jardín",
-    "categoria": "Exterior",
-    "precio": 89,
-    "stock": 17,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Festuca para jardín de la selección de BotaniMarket Colcapirhua."
   },
   {
     "planta_id": "PRD-105-03",
@@ -546,7 +417,7 @@
     "categoria": "Herramientas",
     "precio": 86,
     "stock": 3,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-105-03.webp",
     "descripcion": "Manguera para riego de la selección de BotaniMarket Colcapirhua."
   },
   {
@@ -556,7 +427,7 @@
     "categoria": "Herramientas",
     "precio": 99,
     "stock": 8,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-105-04.webp",
     "descripcion": "Regadera de 5 litros de la selección de BotaniMarket Colcapirhua."
   },
   {
@@ -566,7 +437,7 @@
     "categoria": "Herramientas",
     "precio": 27,
     "stock": 13,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-105-05.webp",
     "descripcion": "Rastrillo de jardín de la selección de BotaniMarket Colcapirhua."
   },
   {
@@ -576,18 +447,8 @@
     "categoria": "Macetas",
     "precio": 40,
     "stock": 18,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-105-06.webp",
     "descripcion": "Maceta de producción de la selección de BotaniMarket Colcapirhua."
-  },
-  {
-    "planta_id": "PRD-105-07",
-    "vivero_id": "VIV-105",
-    "nombre_comun": "Borde decorativo para césped",
-    "categoria": "Adornos",
-    "precio": 53,
-    "stock": 4,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Borde decorativo para césped de la selección de BotaniMarket Colcapirhua."
   },
   {
     "planta_id": "PRD-105-08",
@@ -596,7 +457,7 @@
     "categoria": "Fertilizantes",
     "precio": 66,
     "stock": 9,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-105-08.webp",
     "descripcion": "Fertilizante para césped de la selección de BotaniMarket Colcapirhua."
   },
   {
@@ -609,34 +470,8 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-106-01.webp",
     "descripcion": "Rosal trepador de la selección de BotaniMarket Quillacollo."
-  },
-  {
-    "planta_id": "PRD-106-02",
-    "vivero_id": "VIV-106",
-    "nombre_comun": "Ligustro para cerco vivo",
-    "categoria": "Exterior",
-    "precio": 100,
-    "stock": 1,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Ligustro para cerco vivo de la selección de BotaniMarket Quillacollo."
-  },
-  {
-    "planta_id": "PRD-106-03",
-    "vivero_id": "VIV-106",
-    "nombre_comun": "Fotinia de exterior",
-    "categoria": "Exterior",
-    "precio": 113,
-    "stock": 6,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Fotinia de exterior de la selección de BotaniMarket Quillacollo."
   },
   {
     "planta_id": "PRD-106-04",
@@ -645,7 +480,7 @@
     "categoria": "Macetas",
     "precio": 25,
     "stock": 11,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-106-04.webp",
     "descripcion": "Maceta de barro porosa de la selección de BotaniMarket Quillacollo."
   },
   {
@@ -655,7 +490,7 @@
     "categoria": "Adornos",
     "precio": 38,
     "stock": 16,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-106-05.webp",
     "descripcion": "Celosía para trepadoras de la selección de BotaniMarket Quillacollo."
   },
   {
@@ -665,7 +500,7 @@
     "categoria": "Fertilizantes",
     "precio": 51,
     "stock": 2,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-106-06.webp",
     "descripcion": "Abono para rosales de la selección de BotaniMarket Quillacollo."
   },
   {
@@ -678,34 +513,8 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-107-01.webp",
     "descripcion": "Jacarandá joven de la selección de BotaniMarket Sacaba."
-  },
-  {
-    "planta_id": "PRD-107-02",
-    "vivero_id": "VIV-107",
-    "nombre_comun": "Molles ornamentales",
-    "categoria": "Exterior",
-    "precio": 111,
-    "stock": 4,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Molles ornamentales de la selección de BotaniMarket Sacaba."
-  },
-  {
-    "planta_id": "PRD-107-03",
-    "vivero_id": "VIV-107",
-    "nombre_comun": "Pitosporo para cerco",
-    "categoria": "Exterior",
-    "precio": 39,
-    "stock": 9,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Pitosporo para cerco de la selección de BotaniMarket Sacaba."
   },
   {
     "planta_id": "PRD-107-04",
@@ -717,28 +526,8 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-107-04.webp",
     "descripcion": "Duranta dorada de la selección de BotaniMarket Sacaba."
-  },
-  {
-    "planta_id": "PRD-107-05",
-    "vivero_id": "VIV-107",
-    "nombre_comun": "Macetón para arbusto",
-    "categoria": "Macetas",
-    "precio": 49,
-    "stock": 0,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Macetón para arbusto de la selección de BotaniMarket Sacaba."
-  },
-  {
-    "planta_id": "PRD-107-06",
-    "vivero_id": "VIV-107",
-    "nombre_comun": "Tutor de bambú decorativo",
-    "categoria": "Adornos",
-    "precio": 62,
-    "stock": 5,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Tutor de bambú decorativo de la selección de BotaniMarket Sacaba."
   },
   {
     "planta_id": "PRD-107-07",
@@ -747,7 +536,7 @@
     "categoria": "Fertilizantes",
     "precio": 75,
     "stock": 10,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-107-07.webp",
     "descripcion": "Fertilizante para árboles de la selección de BotaniMarket Sacaba."
   },
   {
@@ -757,7 +546,7 @@
     "categoria": "Herramientas",
     "precio": 88,
     "stock": 15,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-107-08.webp",
     "descripcion": "Tijera para arbustos de la selección de BotaniMarket Sacaba."
   },
   {
@@ -770,34 +559,8 @@
     "luz": "Luz indirecta brillante",
     "riego": "Cuando se seque la superficie",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-108-01.webp",
     "descripcion": "Orquídea Dendrobium de la selección de BotaniMarket Tiquipaya."
-  },
-  {
-    "planta_id": "PRD-108-02",
-    "vivero_id": "VIV-108",
-    "nombre_comun": "Bulbos de gladiolo",
-    "categoria": "Exterior",
-    "precio": 37,
-    "stock": 7,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Bulbos de gladiolo de la selección de BotaniMarket Tiquipaya."
-  },
-  {
-    "planta_id": "PRD-108-03",
-    "vivero_id": "VIV-108",
-    "nombre_comun": "Lirio de jardín",
-    "categoria": "Exterior",
-    "precio": 50,
-    "stock": 12,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Lirio de jardín de la selección de BotaniMarket Tiquipaya."
   },
   {
     "planta_id": "PRD-108-04",
@@ -809,7 +572,7 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-108-04.webp",
     "descripcion": "Dalia ornamental de la selección de BotaniMarket Tiquipaya."
   },
   {
@@ -819,18 +582,8 @@
     "categoria": "Macetas",
     "precio": 60,
     "stock": 3,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-108-05.webp",
     "descripcion": "Maceta ventilada para orquídea de la selección de BotaniMarket Tiquipaya."
-  },
-  {
-    "planta_id": "PRD-108-06",
-    "vivero_id": "VIV-108",
-    "nombre_comun": "Soporte para orquídea",
-    "categoria": "Adornos",
-    "precio": 73,
-    "stock": 8,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Soporte para orquídea de la selección de BotaniMarket Tiquipaya."
   },
   {
     "planta_id": "PRD-108-07",
@@ -839,7 +592,7 @@
     "categoria": "Sustratos",
     "precio": 86,
     "stock": 13,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-108-07.webp",
     "descripcion": "Sustrato de corteza de la selección de BotaniMarket Tiquipaya."
   },
   {
@@ -852,7 +605,7 @@
     "luz": "Sol directo",
     "riego": "Riego regular según temporada",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-109-01.webp",
     "descripcion": "Duraznero injertado de la selección de BotaniMarket Punata."
   },
   {
@@ -865,7 +618,7 @@
     "luz": "Sol directo",
     "riego": "Riego regular según temporada",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-109-02.webp",
     "descripcion": "Manzano injertado de la selección de BotaniMarket Punata."
   },
   {
@@ -878,7 +631,7 @@
     "luz": "Sol directo",
     "riego": "Riego regular según temporada",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-109-03.webp",
     "descripcion": "Vid de mesa de la selección de BotaniMarket Punata."
   },
   {
@@ -891,28 +644,8 @@
     "luz": "Sol directo",
     "riego": "Riego regular según temporada",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-109-04.webp",
     "descripcion": "Peral injertado de la selección de BotaniMarket Punata."
-  },
-  {
-    "planta_id": "PRD-109-05",
-    "vivero_id": "VIV-109",
-    "nombre_comun": "Maceta de vivero para injerto",
-    "categoria": "Macetas",
-    "precio": 71,
-    "stock": 6,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Maceta de vivero para injerto de la selección de BotaniMarket Punata."
-  },
-  {
-    "planta_id": "PRD-109-06",
-    "vivero_id": "VIV-109",
-    "nombre_comun": "Identificador decorativo para frutal",
-    "categoria": "Adornos",
-    "precio": 84,
-    "stock": 11,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Identificador decorativo para frutal de la selección de BotaniMarket Punata."
   },
   {
     "planta_id": "PRD-109-07",
@@ -921,7 +654,7 @@
     "categoria": "Herramientas",
     "precio": 97,
     "stock": 16,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-109-07.webp",
     "descripcion": "Tijera de poda de la selección de BotaniMarket Punata."
   },
   {
@@ -931,7 +664,7 @@
     "categoria": "Fertilizantes",
     "precio": 25,
     "stock": 2,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-109-08.webp",
     "descripcion": "Abono para frutales de la selección de BotaniMarket Punata."
   },
   {
@@ -944,7 +677,7 @@
     "luz": "Sol suave o semisombra",
     "riego": "Mantener humedad moderada",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-110-01.webp",
     "descripcion": "Semillas de albahaca para huerto doméstico o maceta."
   },
   {
@@ -954,7 +687,7 @@
     "categoria": "Adornos",
     "precio": 24,
     "stock": 13,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-110-02.webp",
     "descripcion": "Pieza de cerámica para colocar entre macetas de aromáticas."
   },
   {
@@ -964,18 +697,8 @@
     "categoria": "Fertilizantes",
     "precio": 56,
     "stock": 18,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-110-03.webp",
     "descripcion": "Humus de lombriz de la selección de BotaniMarket Cliza."
-  },
-  {
-    "planta_id": "PRD-110-04",
-    "vivero_id": "VIV-110",
-    "nombre_comun": "Maceta para aromáticas",
-    "categoria": "Macetas",
-    "precio": 69,
-    "stock": 4,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Maceta para aromáticas de la selección de BotaniMarket Cliza."
   },
   {
     "planta_id": "PRD-111-01",
@@ -987,7 +710,7 @@
     "luz": "Luz brillante",
     "riego": "Dejar secar entre riegos",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-111-01.webp",
     "descripcion": "Mammillaria de la selección de BotaniMarket Tarata."
   },
   {
@@ -1000,7 +723,7 @@
     "luz": "Luz brillante",
     "riego": "Dejar secar entre riegos",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-111-02.webp",
     "descripcion": "Cactus órgano de la selección de BotaniMarket Tarata."
   },
   {
@@ -1013,7 +736,7 @@
     "luz": "Luz brillante",
     "riego": "Dejar secar entre riegos",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-111-03.webp",
     "descripcion": "Opuntia ornamental de la selección de BotaniMarket Tarata."
   },
   {
@@ -1023,18 +746,8 @@
     "categoria": "Macetas",
     "precio": 80,
     "stock": 7,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-111-04.webp",
     "descripcion": "Maceta artesanal de arcilla de la selección de BotaniMarket Tarata."
-  },
-  {
-    "planta_id": "PRD-111-05",
-    "vivero_id": "VIV-111",
-    "nombre_comun": "Cuenco de greda",
-    "categoria": "Macetas",
-    "precio": 93,
-    "stock": 12,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Cuenco de greda de la selección de BotaniMarket Tarata."
   },
   {
     "planta_id": "PRD-111-06",
@@ -1043,18 +756,8 @@
     "categoria": "Adornos",
     "precio": 21,
     "stock": 17,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-111-06.webp",
     "descripcion": "Figura de arcilla para jardín de la selección de BotaniMarket Tarata."
-  },
-  {
-    "planta_id": "PRD-111-07",
-    "vivero_id": "VIV-111",
-    "nombre_comun": "Mezcla mineral para cactus",
-    "categoria": "Sustratos",
-    "precio": 34,
-    "stock": 3,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Mezcla mineral para cactus de la selección de BotaniMarket Tarata."
   },
   {
     "planta_id": "PRD-112-01",
@@ -1066,21 +769,8 @@
     "luz": "Luz indirecta brillante",
     "riego": "Cuando se seque la superficie",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-112-01.webp",
     "descripcion": "Anturio rojo de la selección de BotaniMarket Villa Tunari."
-  },
-  {
-    "planta_id": "PRD-112-02",
-    "vivero_id": "VIV-112",
-    "nombre_comun": "Helecho arborescente",
-    "categoria": "Interior",
-    "precio": 81,
-    "stock": 0,
-    "luz": "Luz indirecta brillante",
-    "riego": "Cuando se seque la superficie",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Helecho arborescente de la selección de BotaniMarket Villa Tunari."
   },
   {
     "planta_id": "PRD-112-03",
@@ -1092,7 +782,7 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-112-03.webp",
     "descripcion": "Heliconia tropical de la selección de BotaniMarket Villa Tunari."
   },
   {
@@ -1105,7 +795,7 @@
     "luz": "Sol directo",
     "riego": "Riego regular según temporada",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-112-04.webp",
     "descripcion": "Lima tropical de la selección de BotaniMarket Villa Tunari."
   },
   {
@@ -1115,18 +805,8 @@
     "categoria": "Macetas",
     "precio": 19,
     "stock": 15,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-112-05.webp",
     "descripcion": "Maceta drenante tropical de la selección de BotaniMarket Villa Tunari."
-  },
-  {
-    "planta_id": "PRD-112-06",
-    "vivero_id": "VIV-112",
-    "nombre_comun": "Adorno de jardín tropical",
-    "categoria": "Adornos",
-    "precio": 32,
-    "stock": 1,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Adorno de jardín tropical de la selección de BotaniMarket Villa Tunari."
   },
   {
     "planta_id": "PRD-112-07",
@@ -1135,21 +815,8 @@
     "categoria": "Sustratos",
     "precio": 45,
     "stock": 6,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-112-07.webp",
     "descripcion": "Sustrato para helechos de la selección de BotaniMarket Villa Tunari."
-  },
-  {
-    "planta_id": "PRD-113-01",
-    "vivero_id": "VIV-113",
-    "nombre_comun": "Palmera areca",
-    "categoria": "Exterior",
-    "precio": 79,
-    "stock": 17,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Palmera areca de la selección de BotaniMarket Chimoré."
   },
   {
     "planta_id": "PRD-113-02",
@@ -1161,21 +828,8 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-113-02.webp",
     "descripcion": "Palmera abanico de la selección de BotaniMarket Chimoré."
-  },
-  {
-    "planta_id": "PRD-113-03",
-    "vivero_id": "VIV-113",
-    "nombre_comun": "Ixora roja",
-    "categoria": "Exterior",
-    "precio": 105,
-    "stock": 8,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Ixora roja de la selección de BotaniMarket Chimoré."
   },
   {
     "planta_id": "PRD-113-04",
@@ -1187,7 +841,7 @@
     "luz": "Luz natural de exterior",
     "riego": "Según humedad del sustrato",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-113-04.webp",
     "descripcion": "Crotón tropical de la selección de BotaniMarket Chimoré."
   },
   {
@@ -1197,18 +851,8 @@
     "categoria": "Macetas",
     "precio": 30,
     "stock": 18,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-113-05.webp",
     "descripcion": "Maceta para palmera de la selección de BotaniMarket Chimoré."
-  },
-  {
-    "planta_id": "PRD-113-06",
-    "vivero_id": "VIV-113",
-    "nombre_comun": "Decoración de fibra vegetal",
-    "categoria": "Adornos",
-    "precio": 43,
-    "stock": 4,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Decoración de fibra vegetal de la selección de BotaniMarket Chimoré."
   },
   {
     "planta_id": "PRD-113-07",
@@ -1217,7 +861,7 @@
     "categoria": "Herramientas",
     "precio": 56,
     "stock": 9,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-113-07.webp",
     "descripcion": "Trampa cromática para monitoreo de la selección de BotaniMarket Chimoré."
   },
   {
@@ -1227,7 +871,7 @@
     "categoria": "Sustratos",
     "precio": 69,
     "stock": 14,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-113-08.webp",
     "descripcion": "Sustrato para clima cálido de la selección de BotaniMarket Chimoré."
   },
   {
@@ -1240,47 +884,8 @@
     "luz": "Luz brillante",
     "riego": "Dejar secar entre riegos",
     "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-114-01.webp",
     "descripcion": "Agave azul de la selección de BotaniMarket Aiquile."
-  },
-  {
-    "planta_id": "PRD-114-02",
-    "vivero_id": "VIV-114",
-    "nombre_comun": "Echeveria",
-    "categoria": "Suculentas",
-    "precio": 103,
-    "stock": 6,
-    "luz": "Luz brillante",
-    "riego": "Dejar secar entre riegos",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Echeveria de la selección de BotaniMarket Aiquile."
-  },
-  {
-    "planta_id": "PRD-114-03",
-    "vivero_id": "VIV-114",
-    "nombre_comun": "Tara joven",
-    "categoria": "Exterior",
-    "precio": 116,
-    "stock": 11,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Tara joven de la selección de BotaniMarket Aiquile."
-  },
-  {
-    "planta_id": "PRD-114-04",
-    "vivero_id": "VIV-114",
-    "nombre_comun": "Algarrobo joven",
-    "categoria": "Exterior",
-    "precio": 44,
-    "stock": 16,
-    "luz": "Luz natural de exterior",
-    "riego": "Según humedad del sustrato",
-    "pet_friendly": null,
-    "imagen_url": "assets/img/plant-placeholder.svg",
-    "descripcion": "Algarrobo joven de la selección de BotaniMarket Aiquile."
   },
   {
     "planta_id": "PRD-114-05",
@@ -1289,7 +894,7 @@
     "categoria": "Macetas",
     "precio": 41,
     "stock": 2,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-114-05.webp",
     "descripcion": "Maceta drenante para agave de la selección de BotaniMarket Aiquile."
   },
   {
@@ -1299,7 +904,7 @@
     "categoria": "Adornos",
     "precio": 54,
     "stock": 7,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-114-06.webp",
     "descripcion": "Piedra decorativa mineral de la selección de BotaniMarket Aiquile."
   },
   {
@@ -1309,7 +914,22 @@
     "categoria": "Sustratos",
     "precio": 67,
     "stock": 12,
-    "imagen_url": "assets/img/plant-placeholder.svg",
+    "imagen_url": "assets/img/productos/prd-114-07.webp",
     "descripcion": "Sustrato mineral para suculentas de la selección de BotaniMarket Aiquile."
+  },
+  {
+    "planta_id": "PRD-114-08",
+    "codigo": "FERT-DEMO-01",
+    "vivero_id": "VIV-114",
+    "nombre_comun": "Fertilizante líquido para suculentas",
+    "categoria": "Fertilizantes",
+    "precio": 39,
+    "stock": 8,
+    "luz": "No aplica",
+    "riego": "No aplica",
+    "pet_friendly": null,
+    "imagen_url": "assets/img/productos/fert-demo-01.webp",
+    "descripcion": "Producto de demostración. Fertilizante líquido concentrado para cactus y suculentas, en frasco de 250 ml.",
+    "demostracion": true
   }
 ]

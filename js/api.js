@@ -3,6 +3,7 @@
 import { construirDirectorio, directorioVacio } from './directorio.js';
 const URL_VIVEROS = 'data/viveros.json';
 const URL_PLANTAS = 'data/plantas.json';
+const URL_PLANTAS_RETIRADAS = 'data/plantas-retiradas.json';
 
 export const estadoStock = (stock) => stock === 0 ? 'agotado' : stock <= 4 ? 'bajo' : 'disponible';
 export const normalizarCodigo = (valor) => String(valor ?? '').trim().toUpperCase();
@@ -105,6 +106,8 @@ function adaptarProductosLocales(productos) {
 }
 
 export async function cargarDatosBase() {
-  const [viveros, plantas] = await Promise.all([pedirJSON(URL_VIVEROS), pedirJSON(URL_PLANTAS)]);
-  return { viveros, plantas };
+  const [viveros, plantas, retiradas] = await Promise.all([
+    pedirJSON(URL_VIVEROS), pedirJSON(URL_PLANTAS), pedirJSON(URL_PLANTAS_RETIRADAS),
+  ]);
+  return { viveros, plantas, retiradas };
 }

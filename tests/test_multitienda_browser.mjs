@@ -64,15 +64,17 @@ try {
   };
   await command('Runtime.enable');
   const artefactos = process.env.BOTANIMARKET_CAPTURAS === '1' ? join('docs', 'etapa-7') : null;
+  const capturasCatalogo = process.env.BOTANIMARKET_CAPTURAS === '8' ? join('docs', 'etapa-8') : null;
   if (artefactos) await mkdir(artefactos, { recursive: true });
+  if (capturasCatalogo) await mkdir(capturasCatalogo, { recursive: true });
   async function viewport(width, height) {
     await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
     await evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   }
-  async function captura(nombre, clip) {
-    if (!artefactos) return;
+  async function captura(nombre, clip, carpeta = artefactos) {
+    if (!carpeta) return;
     const png = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, clip });
-    await writeFile(join(artefactos, nombre + '.png'), Buffer.from(png.data, 'base64'));
+    await writeFile(join(carpeta, nombre + '.png'), Buffer.from(png.data, 'base64'));
   }
   async function tecla(key, codigo) {
     const opciones = { key, code: key, windowsVirtualKeyCode: codigo };
@@ -83,6 +85,53 @@ try {
     for (let i = 0; i < 100 && !document.querySelector('.tarjeta'); i++) await new Promise(resolve => setTimeout(resolve, 40));
     if (Swal.version !== '11.26.26') throw Error('Versión local inesperada de SweetAlert2');
   });
+  await viewport(1440, 1024);
+  await evaluate(async () => {
+    const { plantas, retiradas } = await (await import('/js/api.js')).cargarDatosBase();
+    const ids = new Set([...plantas, ...retiradas].map(p => p.planta_id));
+    const cuotas = {
+      Interior: 9, Exterior: 12, Suculentas: 8, 'Aromáticas': 5, Frutales: 7,
+      Adornos: 8, Macetas: 12, Herramientas: 6, Fertilizantes: 7, Sustratos: 5,
+    };
+    if (plantas.length !== 79 || retiradas.length !== 34 || ids.size !== 113 || retiradas.some(p => !p.fuera_catalogo)) {
+      throw Error('Etapa 8: selección y referencias retiradas');
+    }
+    for (const [categoria, cantidad] of Object.entries(cuotas)) {
+      if (plantas.filter(p => p.categoria === categoria).length !== cantidad) throw Error('Cupo de ' + categoria);
+    }
+    const fotos = new Set(plantas.map(p => p.imagen_url));
+    if (fotos.size !== 77) throw Error('Etapa 8: cantidad de fotografías únicas');
+    await Promise.all([...fotos].map(async src => {
+      if (!/^assets\/img\/productos\/[a-z0-9-]+\.webp$/.test(src)) throw Error('Ruta de producto: ' + src);
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      if (img.naturalWidth !== 800 || img.naturalHeight !== 800) throw Error('Dimensiones: ' + src);
+    }));
+    const [primera] = plantas;
+    const img = document.querySelector('.tarjeta img');
+    await img.decode();
+    if (img.alt !== primera.nombre_comun || img.loading !== 'lazy' || img.getAttribute('src') !== primera.imagen_url) {
+      throw Error('Etapa 8: imagen, accesibilidad y carga diferida de la tarjeta');
+    }
+  });
+  await captura('catalogo-escritorio', undefined, capturasCatalogo);
+  await viewport(390, 844);
+  await evaluate(() => {
+    const img = document.querySelector('.tarjeta img');
+    if (img.getBoundingClientRect().right > innerWidth || img.naturalWidth !== 800) throw Error('Etapa 8: foto en móvil');
+  });
+  await captura('catalogo-movil', undefined, capturasCatalogo);
+  await evaluate(async () => {
+    document.querySelector('.tarjeta button[data-accion="ver"]').click();
+    const imagen = document.querySelector('.ficha img');
+    await imagen.decode();
+    if (imagen.naturalWidth !== 800 || !imagen.alt.includes('Monstera') || imagen.getBoundingClientRect().right > innerWidth) {
+      throw Error('Etapa 8: foto en la ficha móvil');
+    }
+  });
+  await captura('detalle-movil', undefined, capturasCatalogo);
+  await tecla('Escape', 27);
   await viewport(1440, 1024);
   await evaluate(() => {
     if (document.querySelectorAll('.tarjeta').length !== 16) throw Error('Cuatro filas de cuatro productos a 1440 px');
@@ -185,32 +234,31 @@ try {
     const { viveros, plantas } = await cargarDatosBase();
     const catalogo = construirCatalogo(viveros, plantas);
     check(viveros.length === 14 && $('f-vivero').options.length === 15, 'PF-01: sucursales');
-    check(!catalogo.descartes.length && plantas.length === 112, 'PF-03: productos base válidos');
+    check(!catalogo.descartes.length && plantas.length === 79, 'PF-03: productos base válidos');
     const pagina = $('catalogo-pagina-actual');
     const primeras = [...$('catalogo').children].map(p => p.getAttribute('aria-labelledby'));
-    check(primeras.length === 12 && pagina.textContent === 'Página 1 de 10' && $('catalogo-anterior').disabled, 'Máximo de cuatro filas a 1366 px');
+    check(primeras.length === 12 && pagina.textContent === 'Página 1 de 7' && $('catalogo-anterior').disabled, 'Máximo de cuatro filas a 1366 px');
     click('catalogo-siguiente');
-    check(pagina.textContent === 'Página 2 de 10' && primeras.every(id => !$(id)), 'Siguiente muestra otra página');
+    check(pagina.textContent === 'Página 2 de 7' && primeras.every(id => !$(id)), 'Siguiente muestra otra página');
     click('catalogo-anterior');
-    check(pagina.textContent === 'Página 1 de 10' && primeras.every(id => !!$(id)), 'Anterior restaura los productos de la página');
+    check(pagina.textContent === 'Página 1 de 7' && primeras.every(id => !!$(id)), 'Anterior restaura los productos de la página');
     click('catalogo-siguiente');
-    fill('f-categoria', 'Macetas', 'change');
+    click('f-stock');
     check(pagina.textContent.startsWith('Página 1 de ') && !$('catalogo-paginas').hidden, 'Cambiar filtro vuelve a la primera página');
     click('catalogo-siguiente');
     check([...$('catalogo').children].every(p => {
       const id = p.getAttribute('aria-labelledby').slice(2);
-      return plantas.find(producto => producto.planta_id === id)?.categoria === 'Macetas';
+      return plantas.find(producto => producto.planta_id === id)?.stock > 0;
     }), 'Se mantiene el filtro entre páginas');
-    fill('f-categoria', '', 'change');
+    click('f-stock');
     const firmas = new Set();
     for (const v of viveros) {
       fill('f-vivero', v.vivero_id, 'change');
       const productos = [...document.querySelectorAll('.tarjeta')];
-      check(productos.length === 8 && productos.every(p => p.querySelector('.tarjeta__vivero').textContent.includes(v.nombre)), 'PF-02: filtro de ' + v.nombre);
+      const deSucursal = plantas.filter(p => p.vivero_id === v.vivero_id);
+      check(productos.length === deSucursal.length && productos.every(p => p.querySelector('.tarjeta__vivero').textContent.includes(v.nombre)), 'PF-02: filtro de ' + v.nombre);
       check($('catalogo-paginas').hidden, 'Los resultados de una página no necesitan controles');
-      const categorias = plantas.filter(p => p.vivero_id === v.vivero_id).map(p => p.categoria);
-      check(catalogo.plantas.some(p => p.vivero_id === v.vivero_id && p.esPlanta) &&
-        categorias.includes('Adornos') && categorias.includes('Macetas'), 'PF-03: variedad para ' + v.nombre);
+      check(deSucursal.some(p => p.stock > 0) && new Set(deSucursal.map(p => p.categoria)).size > 1, 'PF-03: oferta disponible y variada para ' + v.nombre);
       firmas.add(productos.map(p => p.querySelector('h3').textContent).sort().join('|'));
     }
     check(firmas.size === 14, 'PF-03: catálogos diferenciados');
@@ -298,7 +346,9 @@ try {
     const pedidoAnterior = {
       codigo: 'RES-ANTERIOR', fecha: '2025-01-01T12:30:00Z', estado: 'reservado',
       cliente: { nombre: 'Cliente anterior', modalidad: 'retiro' },
-      grupos: [{ vivero: { id: 'VIV-001', nombre: 'Vivero Jardín del Valle', zona: 'Achumani, La Paz' }, lineas: [], subtotalCent: 10000 }],
+      grupos: [{ vivero: { id: 'VIV-001', nombre: 'Vivero Jardín del Valle', zona: 'Achumani, La Paz' },
+        lineas: [{ id: 'PRD-106-02', nombre: 'Ligustro para cerco vivo', cantidad: 1, precioCent: 10000, subtotalCent: 10000 }],
+        subtotalCent: 10000 }],
       subtotalCent: 10000, envioCent: 0, totalCent: 10000,
     };
     const productoAnterior = { ...plantas[0], planta_id: 'PLT-L-anterior', nombre_comun: 'Producto anterior', vivero_id: 'VIV-001' };
@@ -309,6 +359,11 @@ try {
     check($('nav-admin').textContent === 'Gestión Vivero' && $('cuenta-estado').textContent === 'Administrador', 'Etiquetas institucionales del administrador');
     click('nav-admin');
     await wait(() => $('inventario-tabla').querySelector('tbody tr'), 'PF-11: acceso administrador');
+    await buscarInventario('PRD-106-02', 'Ligustro para cerco vivo');
+    check($('inventario-tabla').textContent.includes('Fuera del catálogo público'), 'Etapa 8: referencia retirada disponible en inventario');
+    check(!tarjeta('PRD-106-02'), 'Etapa 8: referencia retirada ausente del catálogo');
+    check(localStorage.getItem('bm_pedidos_v1') === JSON.stringify([pedidoAnterior]), 'Etapa 8: reserva anterior intacta');
+    fill('i-texto', '');
     check($('a-vivero').querySelectorAll('optgroup option').length === 14, 'PF-11: sucursales en administración');
     $('gestion-registro').open = true;
     fill('a-vivero', 'VIV-101', 'change'); fill('a-categoria', 'Interior', 'change');
@@ -650,7 +705,7 @@ try {
     $('nav-admin').click();
     $('btn-borrar-custom').click();
     Swal.clickConfirm(); await new Promise(resolve => setTimeout(resolve, 300));
-    if (JSON.parse(localStorage.getItem('bm_plantas_custom_v1')).length || !$('resumen').textContent.startsWith('112 ')) {
+    if (JSON.parse(localStorage.getItem('bm_plantas_custom_v1')).length || !$('resumen').textContent.startsWith('79 ')) {
       throw Error('El borrado confirmado debe afectar solo las altas locales');
     }
     Swal.clickConfirm(); await new Promise(resolve => setTimeout(resolve, 240));
@@ -1017,6 +1072,8 @@ try {
   await sleep(550);
   await evaluate(({ pedidos, codigo }) => {
     const $ = id => document.getElementById(id);
+    const foto = document.querySelector('#t-PLT-001')?.closest('.tarjeta').querySelector('img');
+    if (foto?.getAttribute('src') !== 'assets/img/productos/plt-001.webp') throw Error('Etapa 8: imagen después de recargar');
     $('nav-pedidos').click();
     const control = JSON.parse(localStorage.getItem('bm_stock_demo_v1'));
     if (control.ventas.length !== 2 || control.ventas[0].codigo !== codigo || control.ventas[0].estado !== 'anulada' ||
@@ -1024,6 +1081,41 @@ try {
       throw Error('Etapa 7: persistencia de ventas y conservación de reservas');
     }
   }, etapa7);
+  await evaluate(async () => {
+    const $ = id => document.getElementById(id);
+    const { viveros, retiradas } = await (await import('/js/api.js')).cargarDatosBase();
+    const producto = retiradas.find(p => p.planta_id === 'PRD-106-02');
+    const vivero = viveros.find(v => v.vivero_id === producto.vivero_id);
+    const clave = 'bm_stock_demo_v1';
+    const control = () => JSON.parse(localStorage.getItem(clave));
+    const datos = control();
+    const codigo = 'VTA-2025-ANTERIOR';
+    const precioCent = Math.round(producto.precio * 100);
+    const linea = { id: producto.planta_id, nombre: producto.nombre_comun, cantidad: 1, precioCent, subtotalCent: precioCent };
+    datos.existencias[producto.planta_id] = 0;
+    datos.ventas.push({
+      ...datos.ventas[1], codigo, fecha: '2025-01-01T12:30:00Z', subtotalCent: precioCent, totalCent: precioCent,
+      grupos: [{ vivero: { id: vivero.vivero_id, nombre: vivero.nombre }, lineas: [linea], subtotalCent: precioCent }],
+    });
+    localStorage.setItem(clave, JSON.stringify(datos));
+    const reservas = localStorage.getItem('bm_pedidos_v1');
+    $('nav-catalogo').click();
+    $('nav-pedidos').click();
+    const fila = [...$('pedidos-tabla').querySelectorAll('tbody tr')].find(tr => tr.textContent.includes(codigo));
+    fila.querySelector('.pedido-cancelar').click();
+    $('cancel-motivo').value = 'Prueba de anulación histórica';
+    $('modal-contenido').querySelector('form').requestSubmit();
+    Swal.clickConfirm();
+    for (let i = 0; i < 100 && control().ventas.at(-1).estado !== 'anulada'; i++) {
+      await new Promise(resolve => setTimeout(resolve, 40));
+    }
+    const despues = control();
+    const historica = despues.ventas.at(-1);
+    if (historica.estado !== 'anulada' || despues.existencias[producto.planta_id] !== 1 ||
+        JSON.stringify(historica.grupos[0].lineas[0]) !== JSON.stringify(linea) ||
+        localStorage.getItem('bm_pedidos_v1') !== reservas) throw Error('Etapa 8: anulación histórica y reposición de producto retirado');
+    Swal.close();
+  });
   await evaluate(async () => {
     document.getElementById('btn-logout').click();
     Swal.close();
@@ -1037,7 +1129,7 @@ try {
     } finally { window.Swal = biblioteca; }
   });
   assert.deepEqual(errors, []);
-  console.log('OK: regresión de acceso, inventario, reservas, comprobantes y directorio. Etapa 7: venta, stock, métodos, duplicados, historial, anulación, permisos y persistencia.');
+  console.log('OK: acceso, inventario, reservas, comprobantes, directorio, ventas, historial, anulación y persistencia. Etapa 8: 79 productos, 77 WebP, escritorio, móvil y referencias anteriores.');
 } finally {
   clearTimeout(deadline);
   ws?.close();

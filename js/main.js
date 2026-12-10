@@ -28,7 +28,9 @@ const escritorio = window.matchMedia('(min-width: 1024px)');
 async function cargar() {
   setState({ cargando: true, error: null });
   try {
-    base = await cargarDatosBase();
+    const { viveros, plantas, retiradas } = await cargarDatosBase();
+    // Inventario y operaciones existentes conservan las referencias retiradas de la exhibición.
+    base = { viveros, plantas: [...plantas, ...retiradas] };
     reconstruirCatalogo();
     setState({ cargando: false });
   } catch (err) {
@@ -62,7 +64,7 @@ function reconstruirCatalogo() {
   const filtros = { ...state.filtros };
   if (!viveros.some(v => v.vivero_id === filtros.viveroId && v.activo)) filtros.viveroId = '';
   const idsPublicos = new Set(viveros.filter(v => v.activo).map(v => v.vivero_id));
-  if (!categorias.some(c => c.id === filtros.categoria && (c.activa || plantas.some(p => p.categoria === c.id && idsPublicos.has(p.vivero_id))))) filtros.categoria = '';
+  if (!categorias.some(c => c.id === filtros.categoria && (c.activa || plantas.some(p => !p.fuera_catalogo && p.categoria === c.id && idsPublicos.has(p.vivero_id))))) filtros.categoria = '';
   const cambioFiltro = filtros.categoria !== state.filtros.categoria || filtros.viveroId !== state.filtros.viveroId;
   setState({ viveros, plantas, categorias, carrito: items, filtros, paginaCatalogo: cambioFiltro ? 1 : state.paginaCatalogo });
   poblarFiltros();
@@ -94,7 +96,7 @@ function poblarFiltros() {
   UI.vaciar(sv); UI.vaciar(sc);
   sv.append(UI.h('option', { value: '', texto: 'Todas las sucursales' }), ...state.viveros.filter(v => v.activo).map((v) => UI.h('option', { value: v.vivero_id, texto: v.nombre })));
   sc.append(UI.h('option', { value: '', texto: 'Todas las categorías' }), ...state.categorias
-    .filter(c => c.activa || state.plantas.some(p => p.categoria === c.id && state.viverosPorId.get(p.vivero_id)?.activo))
+    .filter(c => c.activa || state.plantas.some(p => !p.fuera_catalogo && p.categoria === c.id && state.viverosPorId.get(p.vivero_id)?.activo))
     .map(c => UI.h('option', { value: c.id, texto: c.nombre })));
   sv.value = vv; sc.value = vc;
 }
@@ -343,7 +345,7 @@ function render() {
   else if (state.error) { UI.renderError(estado, state.error, cargar); UI.vaciar(cat); $('resumen').textContent = ''; }
   else {
     const t0 = performance.now();
-    const lista = filtrar(state.plantas.filter(p => state.viverosPorId.get(p.vivero_id)?.activo), state.filtros, state.viverosPorId);
+    const lista = filtrar(state.plantas.filter(p => !p.fuera_catalogo && state.viverosPorId.get(p.vivero_id)?.activo), state.filtros, state.viverosPorId);
     UI.renderComunicados($('comunicados'), state.viveros, state.filtros.viveroId);
     columnasCatalogo = leerColumnasCatalogo();
     const cupo = FILAS_CATALOGO * columnasCatalogo;

@@ -4,7 +4,7 @@ Proyecto académico de Fundamentos del Desarrollo Web Full Stack con Inteligenci
 
 ## Problema y usuario
 
-La aplicación permite explorar 112 productos de catálogo base, filtrar por sucursal y categoría, armar un carrito y simular una reserva. Gestión Vivero e Historial de pedidos requieren el perfil administrador.
+La aplicación permite explorar 79 productos de catálogo base, las altas locales del administrador, filtrar por sucursal y categoría, armar un carrito y simular una reserva. Gestión Vivero e Historial de pedidos requieren el perfil administrador.
 
 ## Ejecutar
 
@@ -60,7 +60,7 @@ La última reserva del formato anterior se migra si sigue disponible en el mismo
 
 - [Detalle del aporte, verificación y propuesta de commits](docs/AVANCE_LOGIN.md).
 - [Avance 2: historial y cuentas](docs/AVANCE_PEDIDOS.md).
-- `node --experimental-default-type=module tests/test_orders.mjs` (Node 22+): lógica de historial, cancelación, filtros, envío y fallos de escritura.
+- `node tests/test_orders.mjs` (Node 22+): lógica de historial, cancelación, filtros, envío y fallos de escritura.
 - `node tests/test_auth.mjs`: pruebas unitarias con un DOM simulado (Node 18+).
 - `node tests/test_multitienda_browser.mjs` (Node 22+ y Chrome/Chromium): regresión PF-01 a PF-30, acceso, notificaciones, reservas, descarga TXT e impresión A4. Si el navegador tiene otra ruta, define `CHROMIUM_PATH`. Para guardar las capturas de la etapa actual, define `BOTANIMARKET_CAPTURAS=1`.
 - `python tests/test_login.py` y `python tests/test_orders_browser.py`: suites de Playwright. Instala Playwright y Chromium antes de ejecutarlas.
@@ -105,3 +105,9 @@ En **Gestión Vivero → Registro de ventas en local**, el administrador selecci
 El registro de venta y las existencias actualizadas se guardan en una sola escritura en el almacenamiento local de inventario. El formato anterior de stock se adapta al cargar, conservando las cantidades. Las reservas mantienen su almacenamiento y su regla de no descontar existencias. El comprobante de venta es académico y puede descargarse en TXT o imprimirse en A4.
 
 `node tests/test_ventas.mjs` comprueba stock anterior, importes, permisos, duplicados y fallos de guardado. Con `BOTANIMARKET_CAPTURAS=1`, la suite Chromium guarda las capturas y el comprobante PDF de la etapa 7 en `docs/etapa-7/`.
+
+## Fotografías del catálogo
+
+Los 79 registros públicos de `data/plantas.json` apuntan a fotografías WebP locales. El inventario también carga los registros de `data/plantas-retiradas.json` para conservar sus existencias y las referencias de las operaciones. Las imágenes adjuntas por el administrador siguen guardadas con cada alta en el navegador.
+
+La [documentación de la etapa 8](docs/etapa-8/README.md) incluye la selección definitiva, los lotes de fotografía y las capturas en escritorio y móvil.

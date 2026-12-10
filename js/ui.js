@@ -88,6 +88,7 @@ export function tarjeta(p, vivero, { alVer, alAgregar, actualizarStock }) {
     h('div', { class: 'tarjeta__media' }, imagen(p.imagen_url, p.nombre_comun, 'tarjeta__img')),
     h('div', { class: 'tarjeta__cuerpo' },
       h('h3', { class: 'tarjeta__titulo', id: idT, texto: p.nombre_comun }),
+      p.demostracion ? h('small', { texto: 'Producto de demostración' }) : null,
       p.nombre_cientifico ? h('p', { class: 'tarjeta__cient', texto: p.nombre_cientifico }) : null,
       h('p', { class: 'tarjeta__vivero' }, icono('store'), vivero?.nombre ?? 'Vivero'),
       suspendido ? indicadorEstado(vivero) : null,

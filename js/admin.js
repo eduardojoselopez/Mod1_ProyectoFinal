@@ -174,7 +174,7 @@ export function renderInventario(plantas, viveros, viverosPorId, categorias, act
   const filas = lista.map(p => h('tr', {},
     h('td', {}, imagen(p.imagen_url, '', 'inventario-imagen')),
     h('td', {}, h('code', { texto: p.codigo })),
-    h('th', { scope: 'row', texto: p.nombre_comun }),
+    h('th', { scope: 'row' }, p.nombre_comun, p.fuera_catalogo ? h('small', { texto: ' · Fuera del catálogo público' }) : null),
     h('td', { texto: viverosPorId.get(p.vivero_id).nombre }),
     h('td', { texto: p.categoriaNombre }),
     h('td', { class: 'admin-numero', texto: formatear(aCentavos(p.precio)) }),

@@ -55,7 +55,7 @@ legend { font-weight: 600; padding: 0 var(--e2); }
 }
 .tarjeta__img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; background: var(--verde-100); }
 .tarjeta__media { overflow: hidden; border-radius: .62rem; }
-.tarjeta__media .tarjeta__img { height: auto; transition: transform .26s ease; }
+.tarjeta__media .tarjeta__img { aspect-ratio: 1; height: auto; object-fit: contain; transition: transform .26s ease; }
 .tarjeta__cuerpo { padding: .8rem .4rem .35rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 0; }
 .tarjeta__titulo { font-size: 1.12rem; margin: 0; color: var(--verde-900); overflow-wrap: anywhere; }
 .tarjeta__cient { font-style: italic; color: var(--tinta-suave); font-size: var(--t-sm); margin: 0; }
@@ -141,6 +141,10 @@ legend { font-weight: 600; padding: 0 var(--e2); }
 .modal h2 { padding-right: 3rem; }
 .modal h2:focus { outline: none; }
 .ficha { display: grid; gap: var(--e4); }
+.ficha .tarjeta__img[src^="assets/img/productos/"] {
+  aspect-ratio: 1; width: min(100%, 48vh); height: auto; justify-self: center; object-fit: contain;
+  border-radius: .62rem;
+}
 .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: var(--e1) var(--e3); margin: 0; }
 .ficha dt { font-weight: 700; }
 .ficha dd { margin: 0; }
