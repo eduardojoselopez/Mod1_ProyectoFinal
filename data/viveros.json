@@ -1,33 +1,82 @@
 [
   {
     "vivero_id": "VIV-001",
-    "nombre": "Vivero Jardín del Valle",
-    "zona": "Achumani, La Paz",
-    "telefono": "+591 71234567",
-    "horario": "Lun-Sáb 08:30 - 18:30",
+    "nombre": "BotaniMarket Plaza 14 de Septiembre",
+    "zona": "Centro, Cochabamba",
+    "telefono": "+591 44250001",
+    "horario": "Lun-Sáb 09:00 - 19:00",
     "activo": true
   },
   {
     "vivero_id": "VIV-002",
-    "nombre": "Verde Altiplano",
-    "zona": "Calacoto, La Paz",
-    "telefono": "+591 72345678",
-    "horario": "Lun-Vie 09:00 - 17:00",
+    "nombre": "BotaniMarket Cala Cala",
+    "zona": "Cala Cala, Cochabamba",
+    "telefono": "+591 44250002",
+    "horario": "Lun-Sáb 08:30 - 18:30",
     "activo": true
   },
   {
     "vivero_id": "VIV-003",
-    "nombre": "Raíces del Sur",
-    "zona": "Obrajes, La Paz",
-    "telefono": "+591 73456789",
+    "nombre": "BotaniMarket Queru Queru",
+    "zona": "Queru Queru, Cochabamba",
+    "telefono": "+591 44250003",
+    "horario": "Lun-Vie 09:00 - 18:00",
     "activo": true
   },
   {
     "vivero_id": "VIV-004",
-    "nombre": "Vivero Cerrado Temporal",
-    "zona": "Sopocachi, La Paz",
-    "telefono": "+591 74567890",
-    "horario": "Cerrado",
-    "activo": false
+    "nombre": "BotaniMarket Sarco",
+    "zona": "Sarco, Cochabamba",
+    "telefono": "+591 44250004",
+    "horario": "Lun-Sáb 09:00 - 18:30",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-005",
+    "nombre": "BotaniMarket Muyurina",
+    "zona": "Muyurina, Cochabamba",
+    "telefono": "+591 44250005",
+    "horario": "Lun-Sáb 08:30 - 18:00",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-006",
+    "nombre": "BotaniMarket Tiquipaya",
+    "zona": "Tiquipaya",
+    "telefono": "+591 44250006",
+    "horario": "Lun-Dom 08:00 - 17:00",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-007",
+    "nombre": "BotaniMarket Quillacollo",
+    "zona": "Quillacollo",
+    "telefono": "+591 44250007",
+    "horario": "Lun-Sáb 08:30 - 18:30",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-008",
+    "nombre": "BotaniMarket Sacaba",
+    "zona": "Sacaba",
+    "telefono": "+591 44250008",
+    "horario": "Lun-Sáb 09:00 - 18:00",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-009",
+    "nombre": "BotaniMarket Blanco Galindo",
+    "zona": "Zona oeste, Cochabamba",
+    "telefono": "+591 44250009",
+    "horario": "Lun-Sáb 08:30 - 19:00",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-010",
+    "nombre": "BotaniMarket Av. Petrolera",
+    "zona": "Zona sur, Cochabamba",
+    "telefono": "+591 44250010",
+    "horario": "Lun-Vie 09:00 - 17:30",
+    "activo": true
   }
 ]

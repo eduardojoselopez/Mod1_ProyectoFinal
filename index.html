@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BotaniMarket · Catálogo multitienda de plantas y viveros</title>
-  <meta name="description" content="Explora plantas de varios viveros, compara precios y arma una reserva multivivero.">
+  <title>BotaniMarket · Catálogo multitienda de plantas y sucursales</title>
+  <meta name="description" content="Explora plantas de varias sucursales, compara precios y arma una reserva multisucursal.">
   <link rel="icon" href="assets/img/plant-placeholder.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -17,10 +17,10 @@
 
   <header class="cabecera">
     <div class="cabecera__fila">
-      <h1 class="marca">🌿 BotaniMarket <span class="marca__sub">Catálogo multitienda de plantas y viveros</span></h1>
+      <h1 class="marca">🌿 BotaniMarket <span class="marca__sub">Catálogo multitienda de plantas y sucursales</span></h1>
       <nav class="nav" aria-label="Secciones principales">
         <button type="button" class="nav__btn" id="nav-catalogo" aria-current="page">Catálogo</button>
-        <button type="button" class="nav__btn" id="nav-admin">Gestión Vivero (Demo)</button>
+        <button type="button" class="nav__btn" id="nav-admin">Gestión Sucursal (Demo)</button>
       </nav>
       <button type="button" class="btn btn--carrito" id="btn-carrito" aria-haspopup="dialog" aria-controls="carrito">
         <span aria-hidden="true">🛒</span> Carrito
@@ -36,12 +36,12 @@
 
         <form class="filtros" id="filtros" role="search" aria-label="Buscar y filtrar plantas" novalidate>
           <div class="campo campo--buscar">
-            <label for="f-texto">Buscar por nombre o vivero</label>
+            <label for="f-texto">Buscar por nombre o sucursal</label>
             <input type="search" id="f-texto" name="texto" autocomplete="off" placeholder="Ej.: orquidea, lavanda, Verde Altiplano">
           </div>
           <div class="campo">
-            <label for="f-vivero">Vivero</label>
-            <select id="f-vivero" name="vivero"><option value="">Todos los viveros</option></select>
+            <label for="f-vivero">Sucursal</label>
+            <select id="f-vivero" name="vivero"><option value="">Todas las sucursales</option></select>
           </div>
           <div class="campo">
             <label for="f-categoria">Categoría</label>
@@ -60,10 +60,10 @@
       </section>
 
       <section id="vista-admin" aria-labelledby="t-admin" hidden>
-        <h2 id="t-admin">Gestión de vivero (demostración)</h2>
+        <h2 id="t-admin">Gestión de sucursal (demostración)</h2>
         <p class="nota">Las plantas que registres aquí se guardan solo en este navegador (<code>localStorage</code>) y se fusionan con el catálogo base. No modifican los archivos JSON.</p>
         <form id="form-admin" class="formulario" novalidate>
-          <div class="campo"><label for="a-vivero">Vivero</label><select id="a-vivero" name="vivero_id" required></select><p class="error" id="a-vivero-err"></p></div>
+          <div class="campo"><label for="a-vivero">Sucursal</label><select id="a-vivero" name="vivero_id" required></select><p class="error" id="a-vivero-err"></p></div>
           <div class="campo"><label for="a-nombre">Nombre común</label><input id="a-nombre" name="nombre_comun" type="text" maxlength="80" required><p class="error" id="a-nombre-err"></p></div>
           <div class="campo"><label for="a-cientifico">Nombre científico (opcional)</label><input id="a-cientifico" name="nombre_cientifico" type="text" maxlength="80"></div>
           <div class="campo"><label for="a-categoria">Categoría</label><select id="a-categoria" name="categoria" required></select><p class="error" id="a-categoria-err"></p></div>

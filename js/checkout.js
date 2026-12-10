@@ -51,7 +51,7 @@ export function comprobanteATexto(c, formatear) {
     `Fecha: ${new Date(c.fecha).toLocaleString('es-BO')}`,
     `Cliente: ${c.cliente.nombre}`,
     `Contacto: ${c.cliente.contacto}`,
-    `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en vivero' : 'Envío a domicilio'}`,
+    `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en sucursal' : 'Envío a domicilio'}`,
     '',
   ];
   for (const g of c.grupos) {

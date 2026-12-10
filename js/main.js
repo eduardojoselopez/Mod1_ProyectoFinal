@@ -56,7 +56,7 @@ function poblarFiltros() {
   const sv = $('f-vivero'), sc = $('f-categoria');
   const vv = sv.value, vc = sc.value;
   UI.vaciar(sv); UI.vaciar(sc);
-  sv.append(UI.h('option', { value: '', texto: 'Todos los viveros' }), ...state.viveros.filter((v) => v.activo).map((v) => UI.h('option', { value: v.vivero_id, texto: v.nombre })));
+  sv.append(UI.h('option', { value: '', texto: 'Todas las sucursales' }), ...state.viveros.filter((v) => v.activo).map((v) => UI.h('option', { value: v.vivero_id, texto: v.nombre })));
   sc.append(UI.h('option', { value: '', texto: 'Todas las categorías' }), ...CATEGORIAS.map((c) => UI.h('option', { value: c, texto: c })));
   sv.value = vv; sc.value = vc;
 }
@@ -212,7 +212,7 @@ function irA(vista) {
   $('nav-admin').removeAttribute('aria-current');
   (adm ? $('nav-admin') : $('nav-catalogo')).setAttribute('aria-current', 'page');
   $('contenido').focus();
-  anunciar(adm ? 'Gestión de vivero, demostración' : 'Catálogo de plantas');
+  anunciar(adm ? 'Gestión de sucursal, demostración' : 'Catálogo de plantas');
 }
 
 // ---------- Admin ----------

@@ -15,7 +15,7 @@
   },
   {
     "planta_id": "PLT-002",
-    "vivero_id": "VIV-001",
+    "vivero_id": "VIV-002",
     "nombre_comun": "Orquídea Phalaenopsis",
     "nombre_cientifico": "Phalaenopsis amabilis",
     "categoria": "Interior",
@@ -29,7 +29,7 @@
   },
   {
     "planta_id": "PLT-003",
-    "vivero_id": "VIV-001",
+    "vivero_id": "VIV-003",
     "nombre_comun": "Echeveria",
     "nombre_cientifico": "Echeveria elegans",
     "categoria": "Suculentas",
@@ -43,7 +43,7 @@
   },
   {
     "planta_id": "PLT-004",
-    "vivero_id": "VIV-001",
+    "vivero_id": "VIV-004",
     "nombre_comun": "Lavanda",
     "nombre_cientifico": "Lavandula angustifolia",
     "categoria": "Aromáticas",
@@ -57,7 +57,7 @@
   },
   {
     "planta_id": "PLT-005",
-    "vivero_id": "VIV-001",
+    "vivero_id": "VIV-005",
     "nombre_comun": "Limonero enano",
     "nombre_cientifico": "Citrus limon",
     "categoria": "Frutales",
@@ -71,7 +71,7 @@
   },
   {
     "planta_id": "PLT-006",
-    "vivero_id": "VIV-002",
+    "vivero_id": "VIV-006",
     "nombre_comun": "Monstera Deliciosa",
     "nombre_cientifico": "Monstera deliciosa",
     "categoria": "Interior",
@@ -85,7 +85,7 @@
   },
   {
     "planta_id": "PLT-007",
-    "vivero_id": "VIV-002",
+    "vivero_id": "VIV-007",
     "nombre_comun": "Potus",
     "nombre_cientifico": "Epipremnum aureum",
     "categoria": "Interior",
@@ -99,7 +99,7 @@
   },
   {
     "planta_id": "PLT-008",
-    "vivero_id": "VIV-002",
+    "vivero_id": "VIV-008",
     "nombre_comun": "Aloe Vera",
     "nombre_cientifico": "Aloe barbadensis miller",
     "categoria": "Suculentas",
@@ -113,7 +113,7 @@
   },
   {
     "planta_id": "PLT-009",
-    "vivero_id": "VIV-002",
+    "vivero_id": "VIV-009",
     "nombre_comun": "Romero",
     "nombre_cientifico": "Salvia rosmarinus",
     "categoria": "Aromáticas",
@@ -127,7 +127,7 @@
   },
   {
     "planta_id": "PLT-010",
-    "vivero_id": "VIV-002",
+    "vivero_id": "VIV-010",
     "nombre_comun": "Helecho Boston",
     "nombre_cientifico": "Nephrolepis exaltata",
     "categoria": "Interior",
@@ -141,7 +141,7 @@
   },
   {
     "planta_id": "PLT-011",
-    "vivero_id": "VIV-003",
+    "vivero_id": "VIV-001",
     "nombre_comun": "Geranio",
     "nombre_cientifico": "Pelargonium hortorum",
     "categoria": "Exterior",
@@ -155,7 +155,7 @@
   },
   {
     "planta_id": "PLT-012",
-    "vivero_id": "VIV-003",
+    "vivero_id": "VIV-002",
     "nombre_comun": "Buganvilla",
     "nombre_cientifico": "Bougainvillea glabra",
     "categoria": "Exterior",
@@ -183,7 +183,7 @@
   },
   {
     "planta_id": "PLT-014",
-    "vivero_id": "VIV-003",
+    "vivero_id": "VIV-004",
     "nombre_comun": "Fresa",
     "nombre_cientifico": "Fragaria × ananassa",
     "categoria": "Frutales",
@@ -197,7 +197,7 @@
   },
   {
     "planta_id": "PLT-015",
-    "vivero_id": "VIV-003",
+    "vivero_id": "VIV-005",
     "nombre_comun": "Cactus Barril",
     "nombre_cientifico": "Echinocactus grusonii",
     "categoria": "Suculentas",
@@ -211,7 +211,7 @@
   },
   {
     "planta_id": "PLT-016",
-    "vivero_id": "VIV-001",
+    "vivero_id": "VIV-006",
     "nombre_comun": "Menta",
     "nombre_cientifico": "Mentha spicata",
     "categoria": "Aromáticas",
@@ -225,7 +225,7 @@
   },
   {
     "planta_id": "PLT-017",
-    "vivero_id": "VIV-004",
+    "vivero_id": "VIV-011",
     "nombre_comun": "Ficus Lyrata",
     "nombre_cientifico": "Ficus lyrata",
     "categoria": "Interior",
@@ -235,7 +235,7 @@
     "riego": "Moderado",
     "pet_friendly": false,
     "imagen_url": "assets/img/plt-017.svg",
-    "descripcion": "Pertenece a un vivero inactivo: no debe mostrarse."
+    "descripcion": "Pertenece a una sucursal inactiva o inexistente: no debe mostrarse."
   },
   {
     "planta_id": "PLT-018",
@@ -249,7 +249,7 @@
     "riego": "Bajo",
     "pet_friendly": true,
     "imagen_url": "assets/img/plt-018.svg",
-    "descripcion": "Registro de prueba con precio 0: se descarta (RN-002)."
+    "descripcion": "Registro de prueba con sucursal inexistente: se descarta (RN-001)."
   },
   {
     "planta_id": "PLT-019",
@@ -263,6 +263,6 @@
     "riego": "Bajo",
     "pet_friendly": true,
     "imagen_url": "assets/img/plt-019.svg",
-    "descripcion": "Registro de prueba con vivero inexistente: se descarta (RN-001)."
+    "descripcion": "Registro de prueba con sucursal inexistente: se descarta (RN-001)."
   }
 ]

@@ -41,7 +41,7 @@ export function tarjeta(p, vivero, { alVer, alAgregar }) {
     h('div', { class: 'tarjeta__cuerpo' },
       h('h3', { class: 'tarjeta__titulo', id: idT, texto: p.nombre_comun }),
       p.nombre_cientifico ? h('p', { class: 'tarjeta__cient', texto: p.nombre_cientifico }) : null,
-      h('p', { class: 'tarjeta__vivero', texto: `🏡 ${vivero ? vivero.nombre : 'Vivero'}` }),
+      h('p', { class: 'tarjeta__vivero', texto: `🏡 ${vivero ? vivero.nombre : 'Sucursal'}` }),
       etiquetaStock(p),
       h('p', { class: 'tarjeta__precio', texto: formatear(Math.round(p.precio * 100)) }),
       h('div', { class: 'tarjeta__acciones' },
@@ -92,7 +92,7 @@ export function renderCarrito(cuerpo, pie, totales, hs) {
     return;
   }
   for (const g of totales.grupos) {
-    const nombre = g.vivero?.nombre ?? 'Vivero';
+    const nombre = g.vivero?.nombre ?? 'Sucursal';
     const sec = h('section', { class: 'grupo', 'aria-label': `Pedido a ${nombre}` }, h('h3', { class: 'grupo__titulo', texto: nombre }));
     for (const l of g.lineas) {
       const p = l.planta;
@@ -134,7 +134,7 @@ export function renderFicha(cont, p, v, { alAgregar }) {
       h('dt', { texto: 'Mascotas' }), h('dd', { texto: p.pet_friendly === true ? 'Apta para mascotas' : p.pet_friendly === false ? 'Tóxica para mascotas' : 'Sin información' }),
       h('dt', { texto: 'Precio' }), h('dd', { texto: formatear(Math.round(p.precio * 100)) }),
       h('dt', { texto: 'Stock' }), h('dd', { texto: agotado ? 'Agotado' : `${p.stock} unidades` })),
-    h('h3', { texto: 'Vivero' }),
+    h('h3', { texto: 'Sucursal' }),
     v ? h('dl', {},
       h('dt', { texto: 'Nombre' }), h('dd', { texto: v.nombre }),
       h('dt', { texto: 'Zona' }), h('dd', { texto: v.zona }),
@@ -159,7 +159,7 @@ export function renderCheckout(cont, totales, { alEnviar }) {
     campoTexto('c-contacto', 'Teléfono o correo electrónico', { autocomplete: 'off', required: true }),
     h('fieldset', { 'aria-describedby': 'c-modalidad-err' },
       h('legend', { texto: 'Modalidad de entrega' }),
-      h('label', { class: 'radio' }, h('input', { type: 'radio', name: 'modalidad', value: 'retiro' }), ' Retiro en vivero'),
+      h('label', { class: 'radio' }, h('input', { type: 'radio', name: 'modalidad', value: 'retiro' }), ' Retiro en sucursal'),
       h('label', { class: 'radio' }, h('input', { type: 'radio', name: 'modalidad', value: 'envio' }), ' Envío a domicilio'),
       h('p', { class: 'error', id: 'c-modalidad-err' })),
     h('p', { class: 'nota', texto: `Total a reservar: ${formatear(totales.totalCent)} (sin pago real).` }),
@@ -192,7 +192,7 @@ export function renderComprobante(cont, c, { alDescargar, alImprimir, alCerrar }
       h('p', { texto: `Fecha: ${new Date(c.fecha).toLocaleString('es-BO')}` }),
       h('p', { texto: `Cliente: ${c.cliente.nombre}` }),
       h('p', { texto: `Contacto: ${c.cliente.contacto}` }),
-      h('p', { texto: `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en vivero' : 'Envío a domicilio'}` }),
+      h('p', { texto: `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en sucursal' : 'Envío a domicilio'}` }),
       c.grupos.map((g) => h('section', { class: 'grupo', 'aria-label': g.vivero.nombre },
         h('h3', { class: 'grupo__titulo', texto: `${g.vivero.nombre} · ${g.vivero.zona}` }),
         h('p', { class: 'linea__det', texto: `Tel. ${g.vivero.telefono}` }),
