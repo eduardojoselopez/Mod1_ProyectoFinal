@@ -1,0 +1,26 @@
+/* Administración de reservas: tabla accesible y adaptable. */
+.demo-admin-btn { grid-column:1/-1; }
+.app.app--admin { display:block; }
+.pedidos-indicadores { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.75rem; margin:1rem 0; }
+.pedidos-indicador { padding:1rem; border:1px solid var(--borde); background:#fff; border-radius:var(--radio); }
+.pedidos-indicador span { display:block; color:var(--tinta-suave); font-size:.875rem; }
+.pedidos-indicador strong { font-size:1.7rem; font-variant-numeric:tabular-nums; color:var(--verde-800); }
+.pedidos-filtros { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; padding:1rem; background:#fff; border:1px solid var(--borde); border-radius:var(--radio); }
+.pedidos-filtros .campo { flex:1 1 9rem; min-width:0; }
+.pedidos-filtros .campo:first-child { flex:2 1 14rem; }
+.pedidos-tabla { max-width:100%; overflow:auto; border:1px solid var(--borde); background:white; border-radius:var(--radio); }
+.pedidos-tabla table { border-collapse:collapse; width:100%; min-width:880px; font-size:.875rem; }
+.pedidos-tabla th,.pedidos-tabla td { text-align:left; padding:.75rem; vertical-align:top; border-bottom:1px solid var(--borde); }
+.pedidos-tabla th { background:var(--verde-100); color:var(--verde-900); white-space:nowrap; }
+.pedidos-tabla tr:last-child td { border-bottom:0; }
+.pedidos-tabla td small { display:block; color:var(--tinta-suave); overflow-wrap:anywhere; }
+.pedido-link { border:0; background:none; color:var(--verde-800); font-weight:700; cursor:pointer; text-decoration:underline; text-align:left; padding:.25rem 0; overflow-wrap:anywhere; min-height:44px; }
+.pedido-estado { display:inline-block; border-radius:1rem; padding:.25rem .65rem; font-weight:700; background:var(--ok-fondo); color:var(--verde-900); }
+.pedido-estado.cancelado { background:var(--error-fondo); color:var(--error); }
+.pedido-cancelar { color:var(--error); border-color:var(--error); white-space:nowrap; }
+.pedido-vacio { margin:0; padding:1.5rem; }
+.pedido-detalle dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.3rem 1rem; overflow-wrap:anywhere; }
+.pedido-detalle dt { font-weight:600; }.pedido-detalle dd { margin:0; }
+.pedido-detalle .grupo { padding:.8rem; margin:.75rem 0; border:1px solid var(--borde); border-radius:var(--radio); }
+.pedido-detalle .grupo p { margin:.25rem 0; }
+@media(max-width:600px){.pedidos-filtros .campo {flex-basis:100%;}.pedido-detalle dl {grid-template-columns:1fr;}.pedido-detalle dd {margin-bottom:.5rem;}}

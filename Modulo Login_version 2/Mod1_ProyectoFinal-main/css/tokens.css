@@ -1,0 +1,29 @@
+:root {
+  --verde-900: #14361f;
+  --verde-800: #1d4d2c;
+  --verde-700: #256a3a;   /* sobre blanco: 6.6:1 */
+  --verde-100: #e4f1e6;
+  --verde-50: #f3f9f4;
+  --tinta: #1c2420;       /* 15:1 sobre blanco */
+  --tinta-suave: #4a5650; /* 7.4:1 */
+  --borde: #c5d0c8;
+  --fondo: #f6f8f5;
+  --blanco: #fff;
+  --error: #a4262c;       /* 7.2:1 */
+  --error-fondo: #fdecec;
+  --aviso: #6b4a00;
+  --aviso-fondo: #fff4d6;
+  --ok-fondo: #e3f4e8;
+  --foco: #0b57d0;
+
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --t-sm: .875rem;
+  --t-base: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.6rem;
+
+  --e1: .25rem; --e2: .5rem; --e3: .75rem; --e4: 1rem; --e5: 1.5rem; --e6: 2rem;
+  --radio: .6rem;
+  --sombra: 0 1px 3px rgba(20, 54, 31, .15), 0 4px 12px rgba(20, 54, 31, .08);
+  --objetivo: 2.75rem; /* 44px */
+}
