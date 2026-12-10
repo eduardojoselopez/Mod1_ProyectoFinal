@@ -24,9 +24,11 @@ export function validar({ nombre, contacto, modalidad }) {
   return { valido: Object.keys(errores).length === 0, errores, datos };
 }
 
+export const ENVIO_CENT = 1500;
+export const costoEnvio = modalidad => modalidad === 'envio' ? ENVIO_CENT : 0;
+
 export function generarCodigo(fecha = new Date()) {
-  let sufijo = '';
-  while (sufijo.length < 4) sufijo += Math.floor(Math.random() * 36).toString(36);
+  const sufijo = globalThis.crypto?.randomUUID?.().replaceAll('-', '').slice(0, 12) ?? Math.random().toString(36).slice(2) + fecha.getTime().toString(36);
   return `RES-${fecha.getFullYear()}-${sufijo.toUpperCase()}`;
 }
 
@@ -36,11 +38,13 @@ export function crearComprobante(datos, totales, fecha = new Date()) {
     fecha: fecha.toISOString(),
     cliente: datos,
     grupos: totales.grupos.map((g) => ({
-      vivero: { nombre: g.vivero?.nombre ?? '', zona: g.vivero?.zona ?? '', telefono: g.vivero?.telefono ?? '' },
-      lineas: g.lineas.map((l) => ({ nombre: l.planta.nombre_comun, cantidad: l.cantidad, precioCent: l.precioCent, subtotalCent: l.subtotalCent })),
+      vivero: { id: g.vivero?.vivero_id ?? '', nombre: g.vivero?.nombre ?? '', zona: g.vivero?.zona ?? '', telefono: g.vivero?.telefono ?? '' },
+      lineas: g.lineas.map((l) => ({ id: l.planta.planta_id, nombre: l.planta.nombre_comun, cantidad: l.cantidad, precioCent: l.precioCent, subtotalCent: l.subtotalCent })),
       subtotalCent: g.subtotalCent,
     })),
-    totalCent: totales.totalCent,
+    subtotalCent: totales.totalCent,
+    envioCent: costoEnvio(datos.modalidad),
+    totalCent: totales.totalCent + costoEnvio(datos.modalidad),
   };
 }
 
@@ -48,7 +52,7 @@ export function comprobanteATexto(c, formatear) {
   const l = [
     'BotaniMarket - Comprobante de reserva (simulado)',
     `Código: ${c.codigo}`,
-    `Fecha: ${new Date(c.fecha).toLocaleString('es-BO')}`,
+    `Fecha: ${new Date(c.fecha).toLocaleString('es-BO', {timeZone:'America/La_Paz'})}`,
     `Cliente: ${c.cliente.nombre}`,
     `Contacto: ${c.cliente.contacto}`,
     `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en vivero' : 'Envío a domicilio'}`,
@@ -59,6 +63,7 @@ export function comprobanteATexto(c, formatear) {
     for (const x of g.lineas) l.push(`  ${x.cantidad} x ${x.nombre} @ ${formatear(x.precioCent)} = ${formatear(x.subtotalCent)}`);
     l.push(`  Subtotal: ${formatear(g.subtotalCent)}`, '');
   }
+  l.push(`Productos: ${formatear(c.subtotalCent ?? c.totalCent)}`, `Envío: ${formatear(c.envioCent ?? 0)}`);
   l.push(`TOTAL: ${formatear(c.totalCent)}`, '', 'Reserva simulada: no se realizó ningún pago.');
   return l.join('\n');
 }

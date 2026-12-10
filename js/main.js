@@ -8,6 +8,11 @@ import * as UI from './ui.js';
 import * as Modal from './modal.js';
 import { anunciar } from './a11y.js';
 import * as Admin from './admin.js';
+import * as Orders from './orders.js';
+import * as OrdersUI from './orders-ui.js';
+import { iniciarAuth, esAdmin, usuarioActual } from './auth.js';
+let auth;
+let destinoAdmin = 'admin';
 
 const $ = (id) => document.getElementById(id);
 let base = { viveros: [], plantas: [] };
@@ -134,6 +139,7 @@ function ocultarCarrito() {
 
 // ---------- Modal genérico ----------
 function abrirModal(trigger) {
+  if (Modal.hayModalAbierto()) Modal.cerrar({restaurarFoco:false});
   $('modal-overlay').hidden = false;
   Modal.abrir({ dialogo: $('modal'), titulo: $('modal-titulo'), trigger, alCerrar: () => { $('modal-overlay').hidden = true; } });
 }
@@ -148,7 +154,7 @@ function totalesActuales() { return Cart.calcularTotales(state.carrito, state.pl
 function abrirCheckout() {
   if (!state.carrito.length) return;
   const trigger = escritorio.matches ? $('btn-checkout') : $('btn-carrito');
-  UI.renderCheckout($('modal-contenido'), totalesActuales(), { alEnviar: enviarCheckout });
+  UI.renderCheckout($('modal-contenido'), totalesActuales(), { alEnviar: enviarCheckout, usuario: usuarioActual() });
   abrirModal(trigger);
 }
 
@@ -156,15 +162,17 @@ function enviarCheckout(fd) {
   const v = Checkout.validar({ nombre: fd.get('c-nombre'), contacto: fd.get('c-contacto'), modalidad: fd.get('modalidad') });
   UI.mostrarErroresCheckout(v.errores);
   if (!v.valido) return;
-  const comp = Checkout.crearComprobante(v.datos, totalesActuales());
-  const r = guardar(CLAVES.reserva, comp);
+  const totales=totalesActuales();
+  if(!totales.grupos.length){$('checkout-persistencia').textContent='El carrito está vacío.';return;}
+  const comp = Checkout.crearComprobante(v.datos, totales);
+  const r = Orders.registrar(comp);
+  if(!r.ok){$('checkout-persistencia').textContent='No se pudo guardar la reserva. Tu carrito se conserva. Revisa el almacenamiento e inténtalo nuevamente.';return;}
   aplicarCarrito([]);
   UI.renderComprobante($('modal-contenido'), comp, {
     alDescargar: () => descargar(comp),
     alImprimir: () => window.print(),
     alCerrar: () => Modal.cerrar(),
   });
-  if (!r.ok) $('modal-contenido').prepend(UI.h('p', { class: 'aviso aviso--error', texto: 'No se pudo guardar el comprobante en este navegador.' }));
   abrirModal($('btn-carrito').offsetParent ? $('btn-carrito') : $('contenido'));
   anunciar(`Reserva registrada. Código ${comp.codigo}.`);
 }
@@ -201,20 +209,46 @@ function render() {
 }
 
 // ---------- Navegación ----------
+function refrescarPedidos() {
+  if(!esAdmin() || $('vista-pedidos').hidden) return;
+  OrdersUI.renderHistorial(Orders.historial(), {ver:verPedido,cancelar:cancelarPedido});
+}
+function verPedido(p,trigger) {
+  if(!esAdmin())return;
+  OrdersUI.renderDetalle($('modal-contenido'),p,{cerrar:()=>Modal.cerrar()});abrirModal(trigger);
+}
+function cancelarPedido(p,trigger) {
+  if(!esAdmin())return;
+  OrdersUI.renderCancelar($('modal-contenido'),p,{cerrar:()=>Modal.cerrar(),confirmar:motivo=>{
+    const r=Orders.cancelar(p.codigo,motivo);
+    if(!r.ok){$('cancel-error').textContent=r.error;$('cancel-motivo').focus();return;}
+    Modal.cerrar({restaurarFoco:false});refrescarPedidos();$('t-pedidos').setAttribute('tabindex','-1');$('t-pedidos').focus();anunciar(`Pedido ${p.codigo} cancelado. Se conservó en el historial.`);
+    $('pedidos-msg').textContent += ` · Pedido ${p.codigo} cancelado.`;
+  }});abrirModal(trigger);
+}
 function irA(vista) {
-  const adm = vista === 'admin';
-  $('vista-catalogo').hidden = adm;
-  $('vista-admin').hidden = !adm;
-  $('nav-catalogo').removeAttribute('aria-current');
-  $('nav-admin').removeAttribute('aria-current');
-  (adm ? $('nav-admin') : $('nav-catalogo')).setAttribute('aria-current', 'page');
+  const adm = vista !== 'catalogo';
+  if (adm && !esAdmin()) {
+    if (usuarioActual()) { const msg = 'Tu perfil de cliente no permite acceder a la administración. Cierra sesión para cambiar de perfil.'; anunciar(msg); UI.mostrarAviso($('avisos'), msg); return; }
+    destinoAdmin=vista;auth.abrir({admin:true,origen:$(vista==='pedidos'?'nav-pedidos':'nav-admin')});return;
+  }
+  for(const v of ['catalogo','admin','pedidos']){
+    $('vista-'+v).hidden=v!==vista;
+    $('nav-'+v).removeAttribute('aria-current');
+  }
+  $('nav-'+vista).setAttribute('aria-current','page');
+  document.querySelector('.app').classList.toggle('app--admin',adm);
+  $('carrito').hidden=adm;$('btn-carrito').hidden=adm;
+  if(vista==='pedidos')refrescarPedidos();
+  else {UI.vaciar($('pedidos-tabla'));UI.vaciar($('pedidos-indicadores'));}
   $('contenido').focus();
-  anunciar(adm ? 'Gestión de vivero, demostración' : 'Catálogo de plantas');
+  anunciar(vista==='pedidos'?'Historial de pedidos':adm?'Gestión de vivero, demostración':'Catálogo de plantas');
 }
 
 // ---------- Admin ----------
 function enviarAdmin(e) {
   e.preventDefault();
+  if (!esAdmin()) { irA('catalogo'); anunciar('Inicia sesión como administrador.'); return; }
   const form = e.currentTarget;
   const { planta, errores } = Admin.leerFormulario(form, state.viveros);
   Admin.mostrarErrores(errores);
@@ -240,6 +274,9 @@ function enviarAdmin(e) {
 // ---------- Arranque ----------
 function iniciar() {
   suscribir(render);
+  auth = iniciarAuth({ anunciar, alEntrarAdmin: () => irA(destinoAdmin), alCambiar: (user) => {
+    if (user?.rol !== 'admin' && (!$('vista-admin').hidden || !$('vista-pedidos').hidden)) {Modal.cerrar({restaurarFoco:false});irA('catalogo');}
+  } });
   $('filtros').addEventListener('submit', (e) => e.preventDefault());
   $('f-texto').addEventListener('input', leerFiltrosDebounced);
   for (const id of ['f-vivero', 'f-categoria', 'f-stock']) $(id).addEventListener('change', leerFiltros);
@@ -250,14 +287,21 @@ function iniciar() {
   $('modal-overlay').addEventListener('click', (e) => { if (e.target === $('modal-overlay')) Modal.cerrar(); });
   $('nav-catalogo').addEventListener('click', () => irA('catalogo'));
   $('nav-admin').addEventListener('click', () => irA('admin'));
+  $('nav-pedidos').addEventListener('click',()=>irA('pedidos'));
+  $('pedidos-filtros').addEventListener('submit',e=>e.preventDefault());
+  $('p-texto').addEventListener('input',refrescarPedidos);
+  for(const id of ['p-fecha','p-vivero','p-estado'])$(id).addEventListener('change',refrescarPedidos);
+  $('pedidos-filtros').addEventListener('reset',()=>setTimeout(refrescarPedidos,0));
   $('form-admin').addEventListener('submit', enviarAdmin);
   $('btn-borrar-custom').addEventListener('click', () => {
+    if (!esAdmin()) { irA('catalogo'); anunciar('Inicia sesión como administrador.'); return; }
     borrar(CLAVES.custom); reconstruirCatalogo(); $('admin-msg').textContent = 'Plantas de demostración eliminadas.';
   });
   escritorio.addEventListener('change', (e) => { if (e.matches && Modal.dialogoActivo() === $('carrito')) Modal.cerrar({ restaurarFoco: false }); });
 
   // RF-010 / ERR-04: sincronización entre pestañas
   window.addEventListener('storage', (e) => {
+    if(e.key===null||e.key===CLAVES.pedidos||e.key===CLAVES.reserva)refrescarPedidos();
     if (e.key !== null && e.key !== CLAVES.carrito && e.key !== CLAVES.custom) return;
     if (state.cargando || state.error) return;
     reconstruirCatalogo();

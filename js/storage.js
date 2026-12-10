@@ -3,6 +3,7 @@ export const CLAVES = {
   carrito: 'bm_carrito_v1',
   custom: 'bm_plantas_custom_v1',
   reserva: 'bm_reserva_ultima_v1',
+  pedidos: 'bm_pedidos_v1',
 };
 
 export function leer(clave, porDefecto) {

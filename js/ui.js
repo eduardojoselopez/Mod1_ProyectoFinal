@@ -1,5 +1,6 @@
 // Render del DOM. Nunca se usa innerHTML con datos (RNF-011): solo createElement/textContent.
 import { formatear } from './cart.js';
+import { costoEnvio } from './checkout.js';
 
 const PLACEHOLDER = 'assets/img/plant-placeholder.svg';
 
@@ -152,18 +153,29 @@ function campoTexto(id, etiqueta, attrs = {}) {
     h('p', { class: 'error', id: `${id}-err` }));
 }
 
-export function renderCheckout(cont, totales, { alEnviar }) {
+export function renderCheckout(cont, totales, { alEnviar, usuario }) {
   vaciar(cont);
   const form = h('form', { id: 'form-checkout', novalidate: true, onsubmit: (e) => { e.preventDefault(); alEnviar(new FormData(form)); } },
-    campoTexto('c-nombre', 'Nombre completo', { autocomplete: 'name', required: true }),
-    campoTexto('c-contacto', 'Teléfono o correo electrónico', { autocomplete: 'off', required: true }),
+    usuario ? h('p', {class:'nota', texto:`Cuenta de reserva: ${usuario.nombre} · ${usuario.email}`}) : null,
+    campoTexto('c-nombre', 'Nombre completo', { autocomplete: 'name', required: true, value: usuario?.nombre ?? '' }),
+    campoTexto('c-contacto', 'Teléfono o correo electrónico', { autocomplete: 'off', required: true, value: usuario?.email ?? '' }),
     h('fieldset', { 'aria-describedby': 'c-modalidad-err' },
       h('legend', { texto: 'Modalidad de entrega' }),
       h('label', { class: 'radio' }, h('input', { type: 'radio', name: 'modalidad', value: 'retiro' }), ' Retiro en vivero'),
       h('label', { class: 'radio' }, h('input', { type: 'radio', name: 'modalidad', value: 'envio' }), ' Envío a domicilio'),
       h('p', { class: 'error', id: 'c-modalidad-err' })),
-    h('p', { class: 'nota', texto: `Total a reservar: ${formatear(totales.totalCent)} (sin pago real).` }),
+    h('div', { class: 'checkout-importes', role: 'status', 'aria-live': 'polite' },
+      h('p', { class: 'subtotal' }, 'Productos', h('strong', {texto:formatear(totales.totalCent)})),
+      h('p', { class: 'subtotal' }, 'Envío', h('strong', {id:'checkout-envio',texto:formatear(0)})),
+      h('p', { class: 'total' }, 'Total a reservar', h('strong', {id:'checkout-total',texto:formatear(totales.totalCent)}))),
+    h('p', { class:'nota', texto:'Envío a domicilio: tarifa fija de Bs. 15 por reserva. Sin pago real.' }),
+    h('p', { id:'checkout-persistencia', class:'error', role:'alert' }),
     h('div', { class: 'acciones' }, h('button', { type: 'submit', class: 'btn btn--primario', texto: 'Confirmar reserva' })));
+  form.addEventListener('change', () => {
+    const envio = costoEnvio(new FormData(form).get('modalidad'));
+    form.querySelector('#checkout-envio').textContent = formatear(envio);
+    form.querySelector('#checkout-total').textContent = formatear(totales.totalCent + envio);
+  });
   cont.append(h('h2', { id: 'modal-titulo', tabindex: '-1', texto: 'Confirmar reserva' }), form);
 }
 
@@ -189,7 +201,7 @@ export function renderComprobante(cont, c, { alDescargar, alImprimir, alCerrar }
     h('div', { class: 'comprobante' },
       h('p', { texto: 'Código de reserva' }),
       h('p', { class: 'codigo', texto: c.codigo }),
-      h('p', { texto: `Fecha: ${new Date(c.fecha).toLocaleString('es-BO')}` }),
+      h('p', { texto: `Fecha: ${new Date(c.fecha).toLocaleString('es-BO', {timeZone:'America/La_Paz'})}` }),
       h('p', { texto: `Cliente: ${c.cliente.nombre}` }),
       h('p', { texto: `Contacto: ${c.cliente.contacto}` }),
       h('p', { texto: `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en vivero' : 'Envío a domicilio'}` }),
@@ -198,6 +210,8 @@ export function renderComprobante(cont, c, { alDescargar, alImprimir, alCerrar }
         h('p', { class: 'linea__det', texto: `Tel. ${g.vivero.telefono}` }),
         g.lineas.map((l) => h('div', { class: 'subtotal' }, h('span', { texto: `${l.cantidad} × ${l.nombre}` }), h('span', { texto: formatear(l.subtotalCent) }))),
         h('div', { class: 'subtotal' }, h('strong', { texto: 'Subtotal' }), h('strong', { texto: formatear(g.subtotalCent) })))),
+      h('div', { class: 'subtotal' }, 'Productos', h('strong', {texto:formatear(c.subtotalCent ?? c.totalCent)})),
+      h('div', { class: 'subtotal' }, 'Envío', h('strong', {texto:formatear(c.envioCent ?? 0)})),
       h('div', { class: 'total' }, h('span', { texto: 'Total' }), h('span', { texto: formatear(c.totalCent) })),
       h('p', { class: 'nota', texto: 'Reserva simulada: no se realizó ningún pago ni se descontó stock.' })),
     h('div', { class: 'acciones no-imprimir' },

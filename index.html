@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/orders.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -21,7 +23,9 @@
       <nav class="nav" aria-label="Secciones principales">
         <button type="button" class="nav__btn" id="nav-catalogo" aria-current="page">Catálogo</button>
         <button type="button" class="nav__btn" id="nav-admin">Gestión Vivero (Demo)</button>
+        <button type="button" class="nav__btn" id="nav-pedidos">Historial de pedidos</button>
       </nav>
+      <div class="cuenta"><span id="cuenta-estado" hidden></span><button class="btn" id="btn-login" type="button" aria-haspopup="dialog">Iniciar sesión</button><button class="btn" id="btn-logout" type="button" hidden>Cerrar sesión</button></div>
       <button type="button" class="btn btn--carrito" id="btn-carrito" aria-haspopup="dialog" aria-controls="carrito">
         <span aria-hidden="true">🛒</span> Carrito
         <span class="contador" id="contador-carrito" aria-label="0 unidades en el carrito">0</span>
@@ -82,6 +86,21 @@
         <h3>Plantas registradas localmente</h3>
         <ul id="lista-custom" class="lista-simple"></ul>
       </section>
+      <section id="vista-pedidos" aria-labelledby="t-pedidos" hidden>
+        <h2 id="t-pedidos">Historial de pedidos</h2>
+        <p class="nota">Administración de reservas de todos los clientes. Los datos son ficticios y se conservan únicamente en este navegador.</p>
+        <div id="pedidos-indicadores" class="pedidos-indicadores"></div>
+        <form id="pedidos-filtros" class="pedidos-filtros" role="search" aria-label="Filtrar pedidos">
+          <div class="campo"><label for="p-texto">Buscar pedido o cliente</label><input id="p-texto" type="search" placeholder="Código, nombre, correo o teléfono"></div>
+          <div class="campo"><label for="p-fecha">Fecha</label><input id="p-fecha" type="date"></div>
+          <div class="campo"><label for="p-vivero">Sucursal</label><select id="p-vivero"><option value="">Todas</option></select></div>
+          <div class="campo"><label for="p-estado">Estado</label><select id="p-estado"><option value="">Todos</option><option value="reservado">Reservado</option><option value="cancelado">Cancelado</option></select></div>
+          <button type="reset" class="btn">Limpiar filtros</button>
+        </form>
+        <p id="pedidos-msg" role="status" aria-live="polite" class="resumen"></p>
+        <p id="pedidos-error" role="alert" class="error"></p>
+        <div id="pedidos-tabla" class="pedidos-tabla" tabindex="0" role="region" aria-label="Tabla de pedidos, desplazable horizontalmente"></div>
+      </section>
     </main>
 
     <aside id="carrito" class="carrito" aria-labelledby="carrito-titulo">
@@ -108,6 +127,33 @@
     </div>
   </div>
 
+  <dialog id="login-dialog" class="login-dialog" aria-labelledby="login-titulo" aria-describedby="login-intro">
+    <div class="login-shell">
+      <div class="login-brand">
+        <p class="login-brand-name">🌿 BotaniMarket</p>
+        <p class="login-headline">Cultiva tu<br>mundo verde.</p>
+        <p>Descubre plantas y conecta con los viveros desde un solo lugar.</p>
+        <svg class="login-art" viewBox="0 0 240 220" fill="none" aria-hidden="true"><path d="M120 205C118 141 118 79 150 19M120 161C100 111 65 83 25 66M120 137C150 106 181 94 219 94M119 192C85 170 65 158 29 156" stroke="#d5eac6" stroke-width="3" stroke-linecap="round"/><path d="M148 24C110 31 104 78 126 98C159 81 173 49 148 24ZM28 67C24 113 62 133 100 123C92 84 62 62 28 67ZM215 94C176 77 141 99 137 131C173 149 208 129 215 94ZM30 156C38 190 78 197 104 183C85 151 54 144 30 156Z" fill="#84b38a" stroke="#d0e4c4" stroke-width="1.5"/></svg>
+        <p class="login-tag">TU ESPACIO NATURAL</p>
+      </div>
+      <div class="login-content">
+        <button type="button" id="login-cerrar" class="btn btn--icono login-close" aria-label="Cerrar inicio de sesión">✕</button>
+        <p class="login-kicker">MI CUENTA · MODO DEMOSTRACIÓN</p>
+        <h2 id="login-titulo">Bienvenido a BotaniMarket</h2>
+        <p id="login-intro" class="login-muted">Inicia sesión con una cuenta de prueba o explora como invitado.</p>
+        <p id="login-contexto" class="login-contexto" hidden></p>
+        <form id="login-form" class="login-form" novalidate>
+          <div class="campo"><label for="login-email">Correo electrónico</label><input id="login-email" name="email" type="email" autocomplete="username" maxlength="120" required aria-describedby="login-email-error" placeholder="nombre@ejemplo.test"><p id="login-email-error" class="error"></p></div>
+          <div class="campo"><label for="login-password">Contraseña</label><div class="login-password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required aria-describedby="login-password-error" placeholder="Clave de prueba"><button type="button" id="login-toggle" class="btn login-toggle" aria-controls="login-password" aria-pressed="false">Mostrar</button></div><p id="login-password-error" class="error"></p></div>
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primario login-submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="login-demo"><p><strong>Prueba los perfiles</strong><br><span class="login-muted">Selecciona una cuenta para completar el formulario.</span></p><div class="login-demo-buttons"><button type="button" class="btn" id="demo-marquina">Marquina</button><button type="button" class="btn" id="demo-elias">Elias Merida</button><button type="button" class="btn" id="demo-victor">Victor Hugo</button><button type="button" class="btn" id="demo-cliente">Cliente original</button><button type="button" class="btn demo-admin-btn" id="demo-admin">Administrador</button></div></div>
+        <button type="button" id="login-invitado" class="login-guest">Continuar sin iniciar sesión</button>
+        <p class="login-note">Simulación local. No utilices credenciales personales.</p>
+      </div>
+    </div>
+  </dialog>
   <div id="anuncios" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <noscript><p class="aviso-noscript">Esta aplicación necesita JavaScript habilitado.</p></noscript>
 </body>
