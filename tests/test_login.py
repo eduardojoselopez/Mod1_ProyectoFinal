@@ -24,10 +24,10 @@ with sync_playwright() as pw:
     page.locator('#demo-cliente').click();page.locator('#login-toggle').click();expect(page.locator('#login-password')).to_have_attribute('type','text');page.locator('#login-toggle').click()
     page.locator('.login-submit').click();expect(page.locator('#cuenta-estado')).to_have_text('Cliente demo');expect(page.locator('#login-dialog')).not_to_be_visible()
     page.reload();expect(page.locator('#cuenta-estado')).to_have_text('Cliente demo');expect(page.locator('.tarjeta').first).to_be_visible()
-    page.locator('#nav-admin').click();expect(page.locator('#avisos')).to_contain_text('no permite');expect(page.locator('#vista-admin')).not_to_be_visible()
+    expect(page.locator('#nav-admin')).to_be_hidden();expect(page.locator('#vista-admin')).not_to_be_visible()
     page.locator('#btn-logout').click();expect(page.locator('#btn-login')).to_be_visible();assert page.evaluate("sessionStorage.getItem('bm_sesion_demo_v1')") is None
-    page.locator('#nav-admin').click();expect(page.locator('#login-contexto')).to_be_visible();page.locator('#demo-cliente').click();page.locator('.login-submit').click();expect(page.locator('#login-error')).to_contain_text('no permite')
-    page.locator('#demo-admin').click();page.locator('.login-submit').click();expect(page.locator('#vista-admin')).to_be_visible();expect(page.locator('#cuenta-estado')).to_have_text('Administrador demo')
+    expect(page.locator('#nav-admin')).to_be_hidden();page.locator('#btn-login').click()
+    page.locator('#demo-admin').click();page.locator('.login-submit').click();page.locator('#nav-admin').click();expect(page.locator('#vista-admin')).to_be_visible();expect(page.locator('#cuenta-estado')).to_have_text('Administrador demo')
     page.locator('#btn-logout').click();expect(page.locator('#vista-catalogo')).to_be_visible();expect(page.locator('#vista-admin')).not_to_be_visible()
     page.locator('#btn-login').focus();page.keyboard.press('Enter');expect(page.locator('#login-email')).to_be_focused();page.keyboard.press('Tab');expect(page.locator('#login-password')).to_be_focused();page.keyboard.press('Escape');expect(page.locator('#btn-login')).to_be_focused();expect(page.locator('#login-dialog')).not_to_be_visible()
     page.locator('#btn-login').click();page.locator('#login-invitado').click();expect(page.locator('#vista-catalogo')).to_be_visible()

@@ -3,7 +3,10 @@
 const URL_VIVEROS = 'data/viveros.json';
 const URL_PLANTAS = 'data/plantas.json';
 
-export const CATEGORIAS = ['Interior', 'Exterior', 'Suculentas', 'Aromáticas', 'Frutales'];
+const CATEGORIAS_PLANTAS = ['Interior', 'Exterior', 'Suculentas', 'Aromáticas', 'Frutales'];
+export const CATEGORIAS = [...CATEGORIAS_PLANTAS, 'Adornos', 'Macetas', 'Herramientas', 'Fertilizantes', 'Sustratos'];
+export const esPlanta = (categoria) => CATEGORIAS_PLANTAS.includes(categoria);
+export const estadoStock = (stock) => stock === 0 ? 'agotado' : stock <= 4 ? 'bajo' : 'disponible';
 const RE_VIVERO = /^VIV-\d{3}$/;
 
 async function pedirJSON(url) {
@@ -18,7 +21,7 @@ const esTexto = (v) => typeof v === 'string' && v.trim() !== '';
 
 export function validarVivero(v) {
   return !!v && typeof v === 'object' && RE_VIVERO.test(v.vivero_id ?? '') && esTexto(v.nombre) &&
-    esTexto(v.zona) && esTexto(v.telefono) && typeof v.activo === 'boolean';
+    esTexto(v.municipio) && esTexto(v.direccion) && esTexto(v.region) && typeof v.activo === 'boolean';
 }
 
 /** Valida una planta contra el contrato (7.2-B). Devuelve el motivo del descarte o null. */
@@ -29,8 +32,8 @@ export function motivoInvalida(p, idsViveros) {
   if (!esTexto(p.nombre_comun)) return 'nombre_comun ausente';
   if (!CATEGORIAS.includes(p.categoria)) return 'categoría inválida';
   if (typeof p.precio !== 'number' || !Number.isFinite(p.precio) || p.precio <= 0) return 'precio inválido (RN-002)';
-  if (!Number.isInteger(p.stock) || p.stock < 0) return 'stock inválido';
-  if (!esTexto(p.luz) || !esTexto(p.riego)) return 'luz/riego ausentes';
+  if (!Number.isSafeInteger(p.stock) || p.stock < 0) return 'stock inválido';
+  if (esPlanta(p.categoria) && (!esTexto(p.luz) || !esTexto(p.riego))) return 'luz/riego ausentes';
   return null;
 }
 
@@ -41,7 +44,7 @@ export function construirCatalogo(viverosCrudos, plantasBase, plantasCustom = []
   const descartes = [];
   const vistos = new Set();
   const plantas = [];
-  const candidatas = [...plantasBase, ...(Array.isArray(plantasCustom) ? plantasCustom : [])];
+  const candidatas = [...plantasBase, ...adaptarProductosLocales(plantasCustom)];
   for (const p of candidatas) {
     const motivo = motivoInvalida(p, activos);
     if (motivo) { descartes.push({ id: p?.planta_id, motivo }); continue; }
@@ -51,6 +54,17 @@ export function construirCatalogo(viverosCrudos, plantasBase, plantasCustom = []
   }
   if (descartes.length) console.warn('[api] Registros descartados:', descartes);
   return { viveros, plantas, descartes };
+}
+
+// Las altas anteriores se adaptan en memoria. Los registros y sus IDs siguen guardados.
+const DESTINOS_ANTERIORES = new Map([
+  ['VIV-001', 'VIV-101'], ['VIV-002', 'VIV-103'], ['VIV-003', 'VIV-106'], ['VIV-004', 'VIV-105'],
+]);
+function adaptarProductosLocales(productos) {
+  if (!Array.isArray(productos)) return [];
+  return productos.map(p => DESTINOS_ANTERIORES.has(p?.vivero_id)
+    ? { ...p, vivero_id: DESTINOS_ANTERIORES.get(p.vivero_id) }
+    : p);
 }
 
 export async function cargarDatosBase() {

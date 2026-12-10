@@ -59,7 +59,7 @@ export function comprobanteATexto(c, formatear) {
     '',
   ];
   for (const g of c.grupos) {
-    l.push(`== ${g.vivero.nombre} (${g.vivero.zona}) Tel. ${g.vivero.telefono}`);
+    l.push(`== ${g.vivero.nombre} (${g.vivero.zona})${g.vivero.telefono ? ` Tel. ${g.vivero.telefono}` : ''}`);
     for (const x of g.lineas) l.push(`  ${x.cantidad} x ${x.nombre} @ ${formatear(x.precioCent)} = ${formatear(x.subtotalCent)}`);
     l.push(`  Subtotal: ${formatear(g.subtotalCent)}`, '');
   }

@@ -29,4 +29,6 @@
 .login-note { text-align:center; margin:0; font-size:.75rem; }
 .login-error,.login-contexto { margin:0; padding:.65rem; border-radius:.5rem; font-size:.875rem; background:var(--error-fondo); color:var(--error); }
 .login-contexto { background:var(--aviso-fondo); color:var(--aviso); }
+#registro-panel summary { cursor:pointer; font-weight:600; color:var(--verde-800); }
+#registro-exito { margin-top:.75rem; background:var(--ok-fondo); color:var(--verde-900); }
 @media(max-width:690px) { .login-shell { grid-template-columns:1fr; min-height:auto; } .login-brand { padding:1rem 1.2rem; display:block; } .login-brand-name { margin:0; } .login-brand p:not(.login-brand-name),.login-art { display:none; } .login-content { padding:2rem 1.15rem 1rem; } .login-kicker { font-size:.65rem; } }

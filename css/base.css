@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
 body {
   margin: 0; font-family: var(--fuente); font-size: var(--t-base); line-height: 1.5;
   color: var(--tinta); background: var(--fondo);

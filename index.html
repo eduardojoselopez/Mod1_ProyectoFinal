@@ -22,8 +22,8 @@
       <h1 class="marca">🌿 BotaniMarket <span class="marca__sub">Catálogo multitienda de plantas y viveros</span></h1>
       <nav class="nav" aria-label="Secciones principales">
         <button type="button" class="nav__btn" id="nav-catalogo" aria-current="page">Catálogo</button>
-        <button type="button" class="nav__btn" id="nav-admin">Gestión Vivero (Demo)</button>
-        <button type="button" class="nav__btn" id="nav-pedidos">Historial de pedidos</button>
+        <button type="button" class="nav__btn" id="nav-admin" hidden>Gestión Vivero (Demo)</button>
+        <button type="button" class="nav__btn" id="nav-pedidos" hidden>Historial de pedidos</button>
       </nav>
       <div class="cuenta"><span id="cuenta-estado" hidden></span><button class="btn" id="btn-login" type="button" aria-haspopup="dialog">Iniciar sesión</button><button class="btn" id="btn-logout" type="button" hidden>Cerrar sesión</button></div>
       <button type="button" class="btn btn--carrito" id="btn-carrito" aria-haspopup="dialog" aria-controls="carrito">
@@ -36,16 +36,16 @@
   <div class="app">
     <main id="contenido" tabindex="-1">
       <section id="vista-catalogo" aria-labelledby="t-catalogo">
-        <h2 id="t-catalogo">Catálogo de plantas</h2>
+        <h2 id="t-catalogo">Catálogo de productos</h2>
 
-        <form class="filtros" id="filtros" role="search" aria-label="Buscar y filtrar plantas" novalidate>
+        <form class="filtros" id="filtros" role="search" aria-label="Buscar y filtrar productos" novalidate>
           <div class="campo campo--buscar">
-            <label for="f-texto">Buscar por nombre o vivero</label>
-            <input type="search" id="f-texto" name="texto" autocomplete="off" placeholder="Ej.: orquidea, lavanda, Verde Altiplano">
+            <label for="f-texto">Buscar por nombre o sucursal</label>
+            <input type="search" id="f-texto" name="texto" autocomplete="off" placeholder="Ej.: orquídea, maceta, Tiquipaya">
           </div>
           <div class="campo">
-            <label for="f-vivero">Vivero</label>
-            <select id="f-vivero" name="vivero"><option value="">Todos los viveros</option></select>
+            <label for="f-vivero">Sucursal</label>
+            <select id="f-vivero" name="vivero"><option value="">Todas las sucursales</option></select>
           </div>
           <div class="campo">
             <label for="f-categoria">Categoría</label>
@@ -65,26 +65,59 @@
 
       <section id="vista-admin" aria-labelledby="t-admin" hidden>
         <h2 id="t-admin">Gestión de vivero (demostración)</h2>
-        <p class="nota">Las plantas que registres aquí se guardan solo en este navegador (<code>localStorage</code>) y se fusionan con el catálogo base. No modifican los archivos JSON.</p>
+        <p class="nota">Los productos nuevos y los ajustes de inventario se guardan en este navegador.</p>
+        <dl id="admin-indicadores" class="pedidos-indicadores"></dl>
+        <details class="gestion-panel" id="gestion-registro">
+        <summary>Registrar producto</summary>
         <form id="form-admin" class="formulario" novalidate>
-          <div class="campo"><label for="a-vivero">Vivero</label><select id="a-vivero" name="vivero_id" required></select><p class="error" id="a-vivero-err"></p></div>
-          <div class="campo"><label for="a-nombre">Nombre común</label><input id="a-nombre" name="nombre_comun" type="text" maxlength="80" required><p class="error" id="a-nombre-err"></p></div>
+          <div class="campo"><label for="a-vivero">Sucursal</label><select id="a-vivero" name="vivero_id" required></select><p id="a-direccion" class="nota"></p><p class="error" id="a-vivero-err"></p></div>
+          <div class="campo"><label for="a-nombre">Nombre del producto</label><input id="a-nombre" name="nombre_comun" type="text" maxlength="80" required><p class="error" id="a-nombre-err"></p></div>
           <div class="campo"><label for="a-cientifico">Nombre científico (opcional)</label><input id="a-cientifico" name="nombre_cientifico" type="text" maxlength="80"></div>
           <div class="campo"><label for="a-categoria">Categoría</label><select id="a-categoria" name="categoria" required></select><p class="error" id="a-categoria-err"></p></div>
           <div class="campo"><label for="a-precio">Precio (Bs.)</label><input id="a-precio" name="precio" type="number" step="0.01" min="0.01" inputmode="decimal" required><p class="error" id="a-precio-err"></p></div>
           <div class="campo"><label for="a-stock">Stock</label><input id="a-stock" name="stock" type="number" step="1" min="0" inputmode="numeric" required><p class="error" id="a-stock-err"></p></div>
           <div class="campo"><label for="a-luz">Luz</label><input id="a-luz" name="luz" type="text" maxlength="80" required><p class="error" id="a-luz-err"></p></div>
           <div class="campo"><label for="a-riego">Riego</label><input id="a-riego" name="riego" type="text" maxlength="80" required><p class="error" id="a-riego-err"></p></div>
+          <div class="campo campo--ancho">
+            <label for="a-imagen">Imagen del producto (JPG, PNG o WebP, hasta 10 MB)</label>
+            <input id="a-imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="a-imagen-err" required>
+            <div id="a-vista-imagen" class="gestion-imagen" hidden><img id="a-previa" alt="Vista previa de la imagen del producto"><button id="a-quitar-imagen" type="button" class="btn">Retirar imagen</button></div>
+            <p class="error" id="a-imagen-err" role="status"></p>
+          </div>
           <div class="campo campo--ancho"><label for="a-desc">Descripción</label><textarea id="a-desc" name="descripcion" rows="3" maxlength="300"></textarea></div>
-          <div class="campo campo--check"><input type="checkbox" id="a-pet" name="pet_friendly"><label for="a-pet">Apta para mascotas</label></div>
+          <div class="campo"><label for="a-pet">Seguridad para mascotas</label><select id="a-pet" name="pet_friendly"><option value="">Sin información</option><option value="apta">Apta</option><option value="no-apta">No apta</option></select></div>
           <div class="acciones campo--ancho">
-            <button type="submit" class="btn btn--primario">Registrar planta</button>
-            <button type="button" class="btn" id="btn-borrar-custom">Borrar plantas de demostración</button>
+            <button type="submit" class="btn btn--primario">Registrar producto</button>
+            <button type="button" class="btn" id="btn-borrar-custom">Borrar productos de demostración</button>
           </div>
         </form>
         <p id="admin-msg" class="resumen" role="status" aria-live="polite"></p>
-        <h3>Plantas registradas localmente</h3>
-        <ul id="lista-custom" class="lista-simple"></ul>
+        </details>
+        <details class="gestion-panel" id="gestion-inventario" open>
+          <summary>Control de inventario</summary>
+          <form id="form-stock" class="formulario" novalidate hidden>
+            <h3 id="stock-producto" class="campo--ancho" tabindex="-1"></h3>
+            <p id="stock-actual" class="campo--ancho"></p>
+            <div class="campo"><label for="stock-modo">Operación</label><select id="stock-modo"><option value="reponer">Agregar unidades</option><option value="ajustar">Ajustar stock total</option></select></div>
+            <div class="campo"><label id="stock-etiqueta" for="stock-cantidad">Unidades a reponer</label><input id="stock-cantidad" type="number" min="1" step="1" inputmode="numeric" required></div>
+            <p class="campo--ancho">Nuevo stock <output id="stock-resultado" for="stock-modo stock-cantidad" aria-live="polite">—</output></p>
+            <div class="acciones campo--ancho"><button type="submit" class="btn btn--primario">Actualizar stock</button></div>
+          </form>
+          <p id="stock-msg" role="status"></p>
+          <form id="inventario-filtros" class="filtros" role="search" aria-label="Filtrar inventario">
+            <div class="campo"><label for="i-texto">Buscar producto</label><input type="search" id="i-texto"></div>
+            <div class="campo"><label for="i-region">Región</label><select id="i-region"></select></div>
+            <div class="campo"><label for="i-vivero">Sucursal</label><select id="i-vivero"></select></div>
+            <div class="campo"><label for="i-categoria">Categoría</label><select id="i-categoria"></select></div>
+            <div class="campo"><label for="i-estado">Disponibilidad</label><select id="i-estado"><option value="">Todos los estados</option><option value="disponible">Disponible</option><option value="bajo">Stock bajo</option><option value="agotado">Agotado</option></select></div>
+          </form>
+          <p id="inventario-resumen" class="resumen" role="status"></p>
+          <div id="inventario-tabla" class="pedidos-tabla" tabindex="0" role="region" aria-label="Inventario por sucursal"></div>
+        </details>
+        <details class="gestion-panel" id="gestion-alertas">
+          <summary>Alertas de inventario <span id="alertas-cuenta"></span></summary>
+          <ul id="lista-stock" class="lista-simple"></ul>
+        </details>
       </section>
       <section id="vista-pedidos" aria-labelledby="t-pedidos" hidden>
         <h2 id="t-pedidos">Historial de pedidos</h2>
@@ -148,9 +181,22 @@
           <p id="login-error" class="login-error" role="alert" hidden></p>
           <button type="submit" class="btn btn--primario login-submit">Iniciar sesión <span aria-hidden="true">→</span></button>
         </form>
+        <details id="registro-panel" class="login-demo">
+          <summary>Crear cuenta de cliente</summary>
+          <form id="registro-form" class="login-form" novalidate>
+            <div class="campo"><label for="registro-nombre">Nombre completo</label><input id="registro-nombre" name="nombre" autocomplete="name" maxlength="80" required></div>
+            <div class="campo"><label for="registro-email">Correo electrónico</label><input id="registro-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+            <div class="campo"><label for="registro-clave">Contraseña (mínimo 8 caracteres)</label><input id="registro-clave" name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+            <div class="campo"><label for="registro-confirmacion">Confirmar contraseña</label><input id="registro-confirmacion" name="confirmacion" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+            <div class="campo campo--check"><input id="registro-visible" type="checkbox" aria-controls="registro-clave registro-confirmacion"><label for="registro-visible">Mostrar contraseñas</label></div>
+            <p id="registro-msg" class="error" role="alert"></p>
+            <button type="submit" class="btn btn--primario">Registrarme</button>
+          </form>
+        </details>
+        <p id="registro-exito" class="login-contexto" role="status" hidden></p>
         <div class="login-demo"><p><strong>Prueba los perfiles</strong><br><span class="login-muted">Selecciona una cuenta para completar el formulario.</span></p><div class="login-demo-buttons"><button type="button" class="btn" id="demo-marquina">Marquina</button><button type="button" class="btn" id="demo-elias">Elias Merida</button><button type="button" class="btn" id="demo-victor">Victor Hugo</button><button type="button" class="btn" id="demo-cliente">Cliente original</button><button type="button" class="btn demo-admin-btn" id="demo-admin">Administrador</button></div></div>
         <button type="button" id="login-invitado" class="login-guest">Continuar sin iniciar sesión</button>
-        <p class="login-note">Simulación local. No utilices credenciales personales.</p>
+        <p class="login-note">Autenticación académica local, sin seguridad de producción. Usa credenciales de prueba.</p>
       </div>
     </div>
   </dialog>
