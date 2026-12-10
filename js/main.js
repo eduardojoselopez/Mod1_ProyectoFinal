@@ -1,4 +1,5 @@
-import { cargarDatosBase, construirCatalogo, CATEGORIAS } from './api.js';
+import { cargarDatosBase, construirCatalogo, cargarSucursales, CATEGORIAS } from './api.js';
+import { iniciarMapa } from './mapa.js';
 import { CLAVES, leer, guardar, borrar } from './storage.js';
 import { state, setState, suscribir } from './state.js';
 import { filtrar, debounce } from './filters.js';
@@ -12,6 +13,7 @@ import * as Admin from './admin.js';
 const $ = (id) => document.getElementById(id);
 let base = { viveros: [], plantas: [] };
 let avisoPersistenciaMostrado = false;
+let sucursalesCargadas = false;
 const escritorio = window.matchMedia('(min-width: 1024px)');
 
 // ---------- Carga ----------
@@ -205,6 +207,7 @@ function irA(vista) {
   const adm = vista === 'admin';
   $('vista-catalogo').hidden = adm;
   $('vista-admin').hidden = !adm;
+  if (sucursalesCargadas) $('panel-mapa').hidden = adm;
   $('nav-catalogo').removeAttribute('aria-current');
   $('nav-admin').removeAttribute('aria-current');
   (adm ? $('nav-admin') : $('nav-catalogo')).setAttribute('aria-current', 'page');
@@ -265,6 +268,12 @@ function iniciar() {
   });
 
   cargar();
+  cargarSucursales().then((sucursales) => {
+    if (!sucursales.length) return;
+    iniciarMapa({ select: $('m-sucursal'), iframe: $('mapa-frame'), detalle: $('mapa-detalle'), sucursales });
+    sucursalesCargadas = true;
+    $('panel-mapa').hidden = !$('vista-admin').hidden;
+  });
 }
 
 iniciar();

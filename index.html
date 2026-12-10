@@ -84,6 +84,17 @@
       </section>
     </main>
 
+    <div class="lateral">
+    <section id="panel-mapa" class="mapa" aria-labelledby="t-mapa" hidden>
+      <h2 id="t-mapa">Sucursales en Cochabamba</h2>
+      <div class="campo">
+        <label for="m-sucursal">Ver sucursal</label>
+        <select id="m-sucursal" name="sucursal"></select>
+      </div>
+      <iframe id="mapa-frame" class="mapa__frame" title="Mapa de Google con la ubicación de la sucursal seleccionada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div id="mapa-detalle" class="mapa__detalle"></div>
+    </section>
+
     <aside id="carrito" class="carrito" aria-labelledby="carrito-titulo">
       <div class="carrito__cab">
         <h2 id="carrito-titulo" tabindex="-1">Tu reserva</h2>
@@ -92,11 +103,12 @@
       <div id="carrito-cuerpo" class="carrito__cuerpo"></div>
       <div id="carrito-pie" class="carrito__pie"></div>
     </aside>
+    </div>
   </div>
   <div id="backdrop" class="backdrop" hidden></div>
 
   <footer class="pie">
-    <p><strong>Privacidad:</strong> esta aplicación funciona solo en tu navegador. Tus datos de contacto y tu carrito se guardan en este equipo (<code>localStorage</code>) y nunca se envían a ningún servidor. Se trata de una reserva simulada, sin pago real.</p>
+    <p><strong>Privacidad:</strong> esta aplicación funciona solo en tu navegador. Tus datos de contacto y tu carrito se guardan en este equipo (<code>localStorage</code>) y nunca se envían a ningún servidor. El mapa de sucursales es un mapa incrustado de Google Maps: solo carga las coordenadas de la sucursal elegida, sin datos tuyos. Se trata de una reserva simulada, sin pago real.</p>
     <p>Proyecto académico · Módulo 1 · HTML5 + CSS3 + JavaScript ES6+</p>
   </footer>
 
