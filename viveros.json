@@ -1,0 +1,33 @@
+[
+  {
+    "vivero_id": "VIV-001",
+    "nombre": "Vivero Jardín del Valle",
+    "zona": "Achumani, La Paz",
+    "telefono": "+591 71234567",
+    "horario": "Lun-Sáb 08:30 - 18:30",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-002",
+    "nombre": "Verde Altiplano",
+    "zona": "Calacoto, La Paz",
+    "telefono": "+591 72345678",
+    "horario": "Lun-Vie 09:00 - 17:00",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-003",
+    "nombre": "Raíces del Sur",
+    "zona": "Obrajes, La Paz",
+    "telefono": "+591 73456789",
+    "activo": true
+  },
+  {
+    "vivero_id": "VIV-004",
+    "nombre": "Vivero Cerrado Temporal",
+    "zona": "Sopocachi, La Paz",
+    "telefono": "+591 74567890",
+    "horario": "Cerrado",
+    "activo": false
+  }
+]
