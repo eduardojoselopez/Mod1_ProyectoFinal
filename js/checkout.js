@@ -24,41 +24,53 @@ export function validar({ nombre, contacto, modalidad }) {
   return { valido: Object.keys(errores).length === 0, errores, datos };
 }
 
-export function generarCodigo(fecha = new Date()) {
-  let sufijo = '';
-  while (sufijo.length < 4) sufijo += Math.floor(Math.random() * 36).toString(36);
-  return `RES-${fecha.getFullYear()}-${sufijo.toUpperCase()}`;
+export const ENVIO_CENT = 1500;
+export const costoEnvio = modalidad => modalidad === 'envio' ? ENVIO_CENT : 0;
+export const PAGOS = Object.freeze({ efectivo: 'Efectivo', qr: 'QR', tarjeta: 'Tarjeta', transferencia: 'Transferencia bancaria' });
+export const esVenta = operacion => operacion.tipo === 'venta-local';
+export const NOTA_VENTA = 'Comprobante interno de una aplicación académica. No es una factura fiscal autorizada.';
+
+export function generarCodigo(fecha = new Date(), prefijo = 'RES') {
+  const sufijo = globalThis.crypto?.randomUUID?.().replaceAll('-', '').slice(0, 12) ?? Math.random().toString(36).slice(2) + fecha.getTime().toString(36);
+  const anio = prefijo === 'VTA' ? new Intl.DateTimeFormat('es-BO', { year: 'numeric', timeZone: 'America/La_Paz' }).format(fecha) : fecha.getFullYear();
+  return `${prefijo}-${anio}-${sufijo.toUpperCase()}`;
 }
 
-export function crearComprobante(datos, totales, fecha = new Date()) {
+export function crearComprobante(datos, totales, fecha = new Date(), codigo = generarCodigo(fecha)) {
   return {
-    codigo: generarCodigo(fecha),
+    codigo,
     fecha: fecha.toISOString(),
     cliente: datos,
     grupos: totales.grupos.map((g) => ({
-      vivero: { nombre: g.vivero?.nombre ?? '', zona: g.vivero?.zona ?? '', telefono: g.vivero?.telefono ?? '' },
-      lineas: g.lineas.map((l) => ({ nombre: l.planta.nombre_comun, cantidad: l.cantidad, precioCent: l.precioCent, subtotalCent: l.subtotalCent })),
+      vivero: { id: g.vivero?.vivero_id ?? '', nombre: g.vivero?.nombre ?? '', zona: g.vivero?.zona ?? '', telefono: g.vivero?.telefono ?? '' },
+      lineas: g.lineas.map((l) => ({ id: l.planta.planta_id, nombre: l.planta.nombre_comun, cantidad: l.cantidad, precioCent: l.precioCent, subtotalCent: l.subtotalCent })),
       subtotalCent: g.subtotalCent,
     })),
-    totalCent: totales.totalCent,
+    subtotalCent: totales.totalCent,
+    envioCent: costoEnvio(datos.modalidad),
+    totalCent: totales.totalCent + costoEnvio(datos.modalidad),
   };
 }
 
 export function comprobanteATexto(c, formatear) {
+  const venta = esVenta(c);
   const l = [
-    'BotaniMarket - Comprobante de reserva (simulado)',
+    venta ? 'BotaniMarket - Comprobante de venta' : 'BotaniMarket - Comprobante de reserva (simulado)',
     `Código: ${c.codigo}`,
-    `Fecha: ${new Date(c.fecha).toLocaleString('es-BO')}`,
+    `Fecha: ${new Date(c.fecha).toLocaleString('es-BO', {timeZone:'America/La_Paz'})}`,
     `Cliente: ${c.cliente.nombre}`,
-    `Contacto: ${c.cliente.contacto}`,
-    `Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en sucursal' : 'Envío a domicilio'}`,
+    ...(c.cliente.contacto || !venta ? [`Contacto: ${c.cliente.contacto}`] : []),
+    ...(venta ? [`Método de pago: ${PAGOS[c.pago]}`, `Estado: ${c.estado === 'anulada' ? 'Venta anulada' : 'Venta realizada'}`]
+      : [`Modalidad: ${c.cliente.modalidad === 'retiro' ? 'Retiro en vivero' : 'Envío a domicilio'}`]),
     '',
   ];
   for (const g of c.grupos) {
-    l.push(`== ${g.vivero.nombre} (${g.vivero.zona}) Tel. ${g.vivero.telefono}`);
+    l.push(`== ${g.vivero.nombre} (${g.vivero.zona})${g.vivero.telefono ? ` Tel. ${g.vivero.telefono}` : ''}`);
     for (const x of g.lineas) l.push(`  ${x.cantidad} x ${x.nombre} @ ${formatear(x.precioCent)} = ${formatear(x.subtotalCent)}`);
     l.push(`  Subtotal: ${formatear(g.subtotalCent)}`, '');
   }
-  l.push(`TOTAL: ${formatear(c.totalCent)}`, '', 'Reserva simulada: no se realizó ningún pago.');
+  l.push(`Productos: ${formatear(c.subtotalCent ?? c.totalCent)}`);
+  if (!venta) l.push(`Envío: ${formatear(c.envioCent ?? 0)}`);
+  l.push(`TOTAL: ${formatear(c.totalCent)}`, '', venta ? NOTA_VENTA : 'Reserva simulada: no se realizó ningún pago.');
   return l.join('\n');
 }

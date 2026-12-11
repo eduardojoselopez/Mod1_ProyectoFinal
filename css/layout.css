@@ -1,17 +1,19 @@
 /* Mobile-First: 360px base → 768 → 1024 → 1440 */
-.cabecera { background: var(--verde-800); color: #fff; position: sticky; top: 0; z-index: 50; }
+.cabecera { background: var(--verde-900); color: var(--blanco); border-bottom: 3px solid var(--verde-700); position: relative; z-index: 50; }
 .cabecera__fila {
   max-width: 90rem; margin: 0 auto; padding: var(--e3) var(--e4);
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3);
 }
-.marca { font-size: 1.2rem; margin: 0; flex: 1 1 100%; }
-.marca__sub { display: block; font-size: var(--t-sm); font-weight: 400; opacity: .95; }
+.marca { display: flex; align-items: center; gap: .75rem; font: 650 clamp(1.45rem, 3vw, 2.05rem)/1.04 Georgia, serif; letter-spacing: -.02em; margin: 0; flex: 1 1 100%; }
+.marca__icono { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; flex: none; background: var(--verde-700); color: var(--verde-50); border-radius: .85rem; }
+.marca__icono .ui-icon { width: 1.55rem; height: 1.55rem; }
+.marca__sub { display: block; font: 500 clamp(.76rem, 1.35vw, .96rem)/1.25 var(--fuente); letter-spacing: 0; color: var(--verde-100); margin-top: .27rem; }
 .nav { display: flex; gap: var(--e2); flex: 1 1 auto; flex-wrap: wrap; }
 
 .app { max-width: 90rem; margin: 0 auto; padding: var(--e4); }
 main { min-width: 0; }
 
-.grid-plantas { display: grid; grid-template-columns: 1fr; gap: var(--e4); }
+.grid-plantas { --columnas-catalogo: 1; display: grid; grid-template-columns: repeat(var(--columnas-catalogo), minmax(0, 1fr)); gap: var(--e4); }
 .filtros { display: grid; grid-template-columns: 1fr; gap: var(--e3); margin-bottom: var(--e4); }
 .formulario { display: grid; grid-template-columns: 1fr; gap: var(--e3); max-width: 50rem; }
 .pie { max-width: 90rem; margin: var(--e6) auto 0; padding: var(--e4); border-top: 1px solid var(--borde); color: var(--tinta-suave); font-size: var(--t-sm); }
@@ -24,10 +26,12 @@ main { min-width: 0; }
 .carrito.abierto { display: flex; }
 .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 80; }
 
+@media (min-width: 540px) {
+  .grid-plantas { --columnas-catalogo: 2; }
+}
 @media (min-width: 768px) {
   .marca { flex: 0 1 auto; }
   .nav { justify-content: center; }
-  .grid-plantas { grid-template-columns: repeat(2, 1fr); }
   .filtros { grid-template-columns: 1fr 1fr; }
   .campo--buscar { grid-column: 1 / -1; }
   .formulario { grid-template-columns: 1fr 1fr; }
@@ -35,21 +39,21 @@ main { min-width: 0; }
 }
 @media (min-width: 1024px) {
   .app { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--e5); align-items: start; }
-  .grid-plantas { grid-template-columns: repeat(3, 1fr); }
+  .grid-plantas { --columnas-catalogo: 3; }
   .filtros { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
   .campo--buscar { grid-column: auto; }
-  .lateral {
-    position: sticky; top: 6rem; max-height: calc(100vh - 7rem);
-    display: flex; flex-direction: column; gap: var(--e4); min-height: 0;
-  }
-  .lateral .mapa { flex: 0 0 auto; }
   .carrito, .carrito.abierto {
-    display: flex; position: static; width: auto; flex: 1 1 14rem; min-height: 14rem;
+    display: flex; position: sticky; top: 1rem; width: auto; max-height: calc(100vh - 2rem);
     border-radius: var(--radio); border: 1px solid var(--borde); z-index: 1;
   }
   #btn-carrito, #cerrar-carrito, .backdrop { display: none !important; }
 }
+@media (min-width: 1280px) {
+  .cabecera { position: sticky; top: 0; }
+  #t-catalogo { scroll-margin-top: 8rem; }
+  .carrito, .carrito.abierto { top: 7rem; max-height: calc(100vh - 8rem); }
+}
 @media (min-width: 1440px) {
-  .grid-plantas { grid-template-columns: repeat(4, 1fr); }
+  .grid-plantas { --columnas-catalogo: 4; }
   .app { grid-template-columns: minmax(0, 1fr) 24rem; }
 }

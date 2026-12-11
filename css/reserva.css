@@ -1,0 +1,64 @@
+/* Confirmación de reserva */
+.checkout-form { display: grid; gap: 1rem; }
+.checkout-form h3, .checkout-form legend { margin: 0 0 .6rem; color: var(--verde-900); font-size: 1rem; font-weight: 700; }
+.checkout-datos, .checkout-entrega, .checkout-importes { padding: .85rem; border: 1px solid var(--borde); border-radius: var(--radio); min-width: 0; margin: 0; }
+.checkout-campos, .checkout-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.checkout-cuenta { display: flex; align-items: center; gap: .4rem; margin-bottom: .65rem; color: var(--tinta-suave); font-size: var(--t-sm); overflow-wrap: anywhere; }
+.checkout-opcion {
+  display: flex; align-items: center; gap: .5rem; padding: .65rem;
+  border: 1px solid var(--borde); border-radius: var(--radio); cursor: pointer;
+}
+.checkout-opcion:has(:checked) { color: var(--verde-900); background: var(--verde-100); border-color: var(--verde-700); }
+.checkout-opcion input { margin: 0; width: 1rem; height: 1rem; flex: none; accent-color: var(--verde-700); }
+.checkout-opcion .ui-icon { color: var(--verde-700); }
+.checkout-opcion small { display: block; color: var(--tinta-suave); }
+.checkout-entrega .error:not(:empty) { margin-top: .55rem; }
+.checkout-importes { background: var(--verde-50); }
+.checkout-importes p { margin-bottom: .35rem; }
+.checkout-importes .total { border-top: 1px solid var(--borde); padding-top: .55rem; margin: .55rem 0 0; color: var(--verde-900); }
+.checkout-nota { margin: 0; font-size: var(--t-sm); }
+.checkout-submit { width: 100%; }
+
+/* Comprobante de reserva */
+#impresion-reserva { display: none; }
+.modal__caja:has(.comprobante) { width: min(100%, 53rem); padding-top: 3.5rem; }
+.comprobante {
+  color: var(--tinta); background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: .85rem; overflow: clip; overflow-wrap: anywhere;
+}
+.reserva-cabecera {
+  display: flex; align-items: flex-start; flex-wrap: wrap; gap: .85rem; justify-content: space-between;
+  padding: clamp(.8rem, 3vw, 1.35rem); background: var(--verde-50); border-bottom: 1px solid var(--borde);
+}
+.reserva-cabecera h2 { padding: 0; margin: 0; color: var(--verde-900); font: 600 clamp(1.4rem, 3.5vw, 2rem)/1.1 Georgia, serif; }
+.reserva-marca { display: flex; align-items: center; gap: .4rem; color: var(--verde-800); font-weight: 700; margin: 0 0 .4rem; }
+.reserva-cabecera .etiqueta { display: inline-flex; align-items: center; gap: .25rem; }
+.reserva-cabecera .etiqueta .ui-icon { width: .9rem; height: .9rem; }
+.reserva-meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem; }
+.reserva-cabecera .reserva-meta { flex-basis: 100%; }
+.reserva-meta dt { color: var(--tinta-suave); font-size: .8rem; }
+.reserva-meta dd { margin: .15rem 0 0; font-weight: 650; }
+.reserva-cliente, .reserva-sucursales, .reserva-total, .reserva-nota { margin: .95rem clamp(.6rem, 3vw, 1.35rem); }
+.reserva-cliente h3, .reserva-sucursal h3 { font-size: 1rem; margin: 0 0 .35rem; color: var(--verde-900); }
+.reserva-sucursal + .reserva-sucursal { margin-top: 1rem; }
+.reserva-sucursal-cab { margin-bottom: .55rem; }
+.reserva-sucursal .nota { font-size: var(--t-sm); margin: 0; }
+.reserva-tabla { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
+.reserva-tabla :is(th, td) { padding: .4rem .35rem; text-align: left; border-bottom: 1px solid var(--borde); }
+.reserva-tabla thead { background: var(--verde-50); color: var(--verde-900); }
+.reserva-tabla thead th:nth-child(n+2), .reserva-tabla td { text-align: right; font-variant-numeric: tabular-nums; }
+.reserva-tabla tbody th { font-weight: 550; }
+.reserva-tabla .reserva-subtotal { background: var(--verde-50); font-weight: 700; }
+.reserva-total { max-width: 23rem; margin-left: auto; padding: .75rem; border-radius: var(--radio); background: var(--verde-50); }
+.reserva-total div { display: flex; justify-content: space-between; gap: .6rem; }
+.reserva-total dd { margin: 0; text-align: right; font-weight: 650; }
+.reserva-total div:last-child { padding-top: .45rem; border-top: 1px solid var(--borde); margin-top: .45rem; font-weight: 750; color: var(--verde-900); }
+.reserva-nota { font-size: .8rem; }
+.reserva-acciones { margin-top: .85rem; }
+@media (max-width: 550px) {
+  .checkout-campos, .checkout-opciones { grid-template-columns: 1fr; }
+  .reserva-tabla { font-size: .73rem; }
+  .reserva-tabla :is(th, td) { padding-inline: .25rem; }
+  .reserva-total { margin-left: .6rem; }
+  .reserva-acciones .btn { flex: 1 1 auto; }
+}

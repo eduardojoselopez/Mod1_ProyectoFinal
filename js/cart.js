@@ -1,4 +1,5 @@
 // Lógica pura del carrito. Los importes se calculan en centavos enteros (RN-005).
+import { aceptaReservas } from './directorio.js';
 export const aCentavos = (precio) => Math.round(precio * 100);
 export const formatear = (cent) => `Bs. ${(cent / 100).toFixed(2)}`;
 
@@ -43,7 +44,7 @@ export function calcularTotales(items, plantasPorId, viverosPorId) {
 }
 
 /** RN-009: quita plantas inexistentes y ajusta cantidades al stock vigente. */
-export function reconciliar(items, plantasPorId) {
+export function reconciliar(items, plantasPorId, viverosPorId) {
   const avisos = [];
   const salida = [];
   for (const it of Array.isArray(items) ? items : []) {
@@ -51,6 +52,10 @@ export function reconciliar(items, plantasPorId) {
     const p = plantasPorId.get(it?.planta_id);
     if (!p) { avisos.push(`Se quitó del carrito un producto que ya no está disponible (${it?.planta_id ?? 'desconocido'}).`); continue; }
     if (cantidad <= 0) continue;
+    if (viverosPorId && !aceptaReservas(viverosPorId.get(p.vivero_id))) {
+      salida.push({ planta_id: p.planta_id, vivero_id: p.vivero_id, cantidad });
+      continue;
+    }
     if (p.stock <= 0) { avisos.push(`"${p.nombre_comun}" se agotó y se quitó del carrito.`); continue; }
     if (cantidad > p.stock) {
       avisos.push(`La cantidad de "${p.nombre_comun}" se ajustó a ${p.stock} por cambio de stock.`);
