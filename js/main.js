@@ -77,6 +77,13 @@ function reconstruirCatalogo() {
     if (!fichaActual || !state.viverosPorId.get(fichaActual.vivero_id)?.activo) Modal.cerrar();
     else renderFicha(fichaActual);
   }
+  const infoViveros = $('nosotros-viveros');
+  if (infoViveros) {
+    const activos = state.viveros.filter((v) => v.activo).length;
+    infoViveros.textContent = activos === 1
+      ? 'Actualmente conectamos 1 sucursal activa en nuestra red.'
+      : `Actualmente conectamos ${activos} sucursales activas en nuestra red.`;
+  }
   if (avisos.length) avisos.forEach((a) => UI.mostrarAviso($('avisos'), a));
   if (avisos.length || crudos.some((it, i) => it?.vivero_id !== items[i]?.vivero_id) || crudos.length !== items.length) persistirCarrito();
 }
@@ -143,6 +150,12 @@ function agregarAlCarrito(p) {
     return;
   }
   aplicarCarrito(r.items);
+  const cont = $('contador-carrito');
+  if (cont) {
+    cont.classList.remove('contador--brote');
+    void cont.offsetWidth;
+    cont.classList.add('contador--brote');
+  }
   anunciar(`${p.nombre_comun} agregada al carrito.`);
 }
 

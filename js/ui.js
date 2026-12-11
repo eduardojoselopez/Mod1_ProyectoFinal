@@ -5,6 +5,7 @@ import { formatear } from './cart.js';
 import { costoEnvio, esVenta, PAGOS, NOTA_VENTA } from './checkout.js';
 
 const PLACEHOLDER = 'assets/img/plant-placeholder.svg';
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 export function h(tag, attrs = {}, ...hijos) {
   const el = document.createElement(tag);
@@ -20,6 +21,82 @@ export function h(tag, attrs = {}, ...hijos) {
     el.append(hijo instanceof Node ? hijo : document.createTextNode(String(hijo)));
   }
   return el;
+}
+
+function svgEl(tag, attrs = {}, ...hijos) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    el.setAttribute(k, String(v));
+  }
+  for (const hijo of hijos.flat()) {
+    if (hijo) el.append(hijo);
+  }
+  return el;
+}
+
+/** Iconos vectoriales botánicos contextuales para botones (aria-hidden="true") */
+export function iconoPlanta(tipo) {
+  const base = {
+    class: 'icono-btn',
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '2',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  };
+  switch (tipo) {
+    case 'ver-hoja':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z' }),
+        svgEl('path', { d: 'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12' }));
+    case 'brote-mas':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M12 21v-8' }),
+        svgEl('path', { d: 'M12 13c-4 0-6.5-2.6-5.5-5.8 3.6.4 5.5 2.4 5.5 5.8Z' }),
+        svgEl('path', { d: 'M12 11c4 0 6.5-2.6 5.5-5.8-3.6.4-5.5 2.4-5.5 5.8Z' }),
+        svgEl('path', { d: 'M18 16v4M16 18h4' }));
+    case 'hoja-seca':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M4 4l16 16' }),
+        svgEl('path', { d: 'M11 20A7 7 0 0 1 6.5 9.5M14 5.3C16.2 4.7 17.5 3.8 19 2c1 2 2 4.18 2 8 0 2.3-.8 4.4-2.2 6.1' }));
+    case 'arbol-check':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M12 22v-7' }),
+        svgEl('path', { d: 'M12 15c-4.5 0-7.5-2.8-7.5-6.5 0-2.3 1.8-4.2 4.1-4.2 1.3 0 2.5.6 3.4 1.5.9-.9 2.1-1.5 3.4-1.5 2.3 0 4.1 1.9 4.1 4.2 0 3.7-3 6.5-7.5 6.5Z' }),
+        svgEl('path', { d: 'M8 22h8' }));
+    case 'podar':
+      return svgEl('svg', base,
+        svgEl('circle', { cx: '6', cy: '6', r: '3' }),
+        svgEl('circle', { cx: '6', cy: '18', r: '3' }),
+        svgEl('path', { d: 'M20 4 8.12 15.88' }),
+        svgEl('path', { d: 'M14.47 14.48 20 20' }),
+        svgEl('path', { d: 'M8.12 8.12 12 12' }));
+    case 'quitar-hoja':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z' }),
+        svgEl('path', { d: 'M9 12h6' }));
+    case 'regar':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z' }));
+    case 'descargar':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M12 3v12' }),
+        svgEl('path', { d: 'm7 10 5 5 5-5' }),
+        svgEl('path', { d: 'M5 20h14' }));
+    case 'imprimir':
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M6 9V2h12v7' }),
+        svgEl('path', { d: 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2' }),
+        svgEl('rect', { x: '6', y: '14', width: '12', height: '8' }));
+    default:
+      return svgEl('svg', base,
+        svgEl('path', { d: 'M12 22v-9' }),
+        svgEl('path', { d: 'M12 13c-4.5 0-7-3-6-6.5 4 .5 6 2.8 6 6.5Z' }));
+  }
 }
 
 export const vaciar = (el) => el.replaceChildren();
@@ -106,17 +183,52 @@ export function renderCatalogo(contenedor, plantas, viverosPorId, handlers) {
   contenedor.append(...plantas.map((p) => tarjeta(p, viverosPorId.get(p.vivero_id), handlers)));
 }
 
+/** Animación de carga: planta creciendo desde una maceta */
 export function renderCarga(el) {
   vaciar(el);
   el.className = 'estado';
-  el.append(h('div', { class: 'spinner', 'aria-hidden': 'true' }), h('p', { texto: 'Cargando catálogo…' }));
+  const plantaSvg = svgEl('svg', {
+    class: 'anim-planta-carga',
+    viewBox: '0 0 80 80',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  },
+    svgEl('ellipse', { cx: '40', cy: '71', rx: '20', ry: '4', fill: '#cde4d2' }),
+    svgEl('path', { d: 'M27 52h26l-3.5 18h-19L27 52Z', fill: '#9c5a25' }),
+    svgEl('rect', { x: '24', y: '48', width: '32', height: '5', rx: '2.5', fill: '#7c4a21' }),
+    svgEl('path', {
+      class: 'anim-planta-carga__tallo',
+      d: 'M40 48V18',
+      stroke: '#1d4d2c',
+      'stroke-width': '3.5',
+      'stroke-linecap': 'round',
+      fill: 'none',
+    }),
+    svgEl('path', {
+      class: 'anim-planta-carga__hoja-izq',
+      d: 'M40 37c-11 0-17-7-15-14 9 1 15 6 15 14Z',
+      fill: '#256a3a',
+    }),
+    svgEl('path', {
+      class: 'anim-planta-carga__hoja-der',
+      d: 'M40 30c11 0 17-7 15-14-9 1-15 6-15 14Z',
+      fill: '#2f8549',
+    }),
+    svgEl('path', {
+      class: 'anim-planta-carga__brote',
+      d: 'M40 19c-5-6-4-12 0-15 4 3 5 9 0 15Z',
+      fill: '#48a868',
+    }));
+  el.append(plantaSvg, h('p', { class: 'estado__texto', texto: 'Cultivando catálogo de viveros…' }));
 }
 
 export function renderError(el, mensaje, alReintentar) {
   vaciar(el);
   el.className = 'estado estado--error';
   el.setAttribute('role', 'alert');
-  el.append(h('p', { texto: mensaje }), h('button', { type: 'button', class: 'btn', onclick: alReintentar, texto: 'Reintentar' }));
+  el.append(
+    h('p', { class: 'estado__texto', texto: mensaje }),
+    h('button', { type: 'button', class: 'btn', onclick: alReintentar }, iconoPlanta('regar'), 'Reintentar'));
 }
 
 export function renderVacio(el, alLimpiar) {

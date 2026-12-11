@@ -1,22 +1,53 @@
 .btn {
-  min-height: var(--objetivo); min-width: var(--objetivo); padding: .4rem var(--e4);
+  min-height: var(--objetivo); min-width: var(--objetivo); padding: .45rem var(--e4);
   border: 2px solid var(--verde-700); border-radius: var(--radio); background: var(--blanco);
   color: var(--verde-800); font-weight: 600; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  transition: background-color .2s ease, transform .18s ease, box-shadow .2s ease;
 }
-.btn:hover:not(:disabled) { background: var(--verde-100); }
+.btn:hover:not(:disabled) {
+  background: var(--verde-100);
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) { transform: translateY(0); }
 .btn:disabled { opacity: .55; cursor: not-allowed; border-color: var(--borde); color: var(--tinta-suave); }
 .btn--primario { background: var(--verde-700); color: #fff; }
-.btn--primario:hover:not(:disabled) { background: var(--verde-800); }
+.btn--primario:hover:not(:disabled) { background: var(--verde-800); box-shadow: 0 3px 10px rgba(29, 77, 44, .22); }
 .btn--icono { padding: 0; border-color: var(--borde); }
 .btn--peligro { border-color: var(--error); color: var(--error); }
-.btn--carrito { border-color: #fff; background: transparent; color: #fff; }
-.btn--carrito:hover:not(:disabled) { background: rgba(255,255,255,.18); }
-.contador { background: #fff; color: var(--verde-900); border-radius: 999px; padding: 0 .55rem; min-width: 1.5rem; text-align: center; }
+.btn--peligro:hover:not(:disabled) { background: var(--error-fondo); }
+.btn--carrito { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .08); color: #fff; }
+.btn--carrito:hover:not(:disabled) { background: rgba(255, 255, 255, .2); }
+
+.icono-btn {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  transition: transform .25s ease;
+}
+.btn:hover:not(:disabled) .icono-btn,
+.nav__btn:hover .icono-btn {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.contador {
+  background: #fff; color: var(--verde-900); border-radius: 999px;
+  padding: 0 .55rem; min-width: 1.5rem; text-align: center; font-weight: 700;
+}
+.contador--brote {
+  animation: brotePulso .45s cubic-bezier(.22, 1.25, .36, 1);
+}
+@keyframes brotePulso {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38); background: var(--verde-100); }
+  100% { transform: scale(1); }
+}
 
 .nav__btn {
   min-height: var(--objetivo); padding: .4rem var(--e4); background: transparent; color: #fff;
   border: 2px solid transparent; border-radius: var(--radio); cursor: pointer; font-weight: 600;
+  display: inline-flex; align-items: center; gap: var(--e2); text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
 }
 .nav__btn:hover { background: rgba(255,255,255,.15); }
 .nav__btn[aria-current="page"] { border-color: var(--verde-100); background: var(--verde-700); }
@@ -97,16 +128,140 @@ legend { font-weight: 600; padding: 0 var(--e2); }
 .comunicado-cuerpo p { margin: .15rem 0; }
 .carrito-restriccion { color: var(--aviso); font-size: var(--t-sm); }
 
-.etiqueta { display: inline-block; font-size: var(--t-sm); font-weight: 700; padding: .1rem .55rem; border-radius: 999px; background: var(--verde-100); color: var(--verde-900); align-self: flex-start; }
+.etiqueta { display: inline-block; font-size: var(--t-sm); font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: var(--verde-100); color: var(--verde-900); align-self: flex-start; }
 .etiqueta--agotado { background: var(--error-fondo); color: var(--error); }
 .etiqueta--poco { background: var(--aviso-fondo); color: var(--aviso); }
 
-/* Estados */
+/* Estados y Animaciones Botánicas Contextuales */
 .estado { text-align: center; padding: var(--e5) var(--e4); }
 .estado:empty { display: none; }
 .estado--error { background: var(--error-fondo); border: 2px solid var(--error); border-radius: var(--radio); color: var(--error); }
-.spinner { width: 2.5rem; height: 2.5rem; margin: 0 auto var(--e3); border: 4px solid var(--verde-100); border-top-color: var(--verde-700); border-radius: 50%; animation: gira .8s linear infinite; }
-@keyframes gira { to { transform: rotate(360deg); } }
+.estado__texto { font-weight: 600; color: var(--verde-800); margin-top: var(--e2); }
+.estado--error .estado__texto { color: var(--error); }
+
+/* 1. Animación de carga: Planta creciendo desde maceta */
+.anim-planta-carga {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto var(--e2);
+  display: block;
+}
+.anim-planta-carga__tallo {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: talloCrecer 1.8s ease-in-out infinite;
+}
+.anim-planta-carga__hoja-izq {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: hojaBrotarIzq 1.8s ease-in-out infinite;
+}
+.anim-planta-carga__hoja-der {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: hojaBrotarDer 1.8s ease-in-out infinite;
+}
+.anim-planta-carga__brote {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: broteSuperior 1.8s ease-in-out infinite;
+}
+@keyframes talloCrecer {
+  0%, 10% { stroke-dashoffset: 34; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 34; }
+}
+@keyframes hojaBrotarIzq {
+  0%, 25% { transform: scale(0) rotate(18deg); opacity: 0; }
+  55%, 85% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(18deg); opacity: 0; }
+}
+@keyframes hojaBrotarDer {
+  0%, 38% { transform: scale(0) rotate(-18deg); opacity: 0; }
+  68%, 85% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(-18deg); opacity: 0; }
+}
+@keyframes broteSuperior {
+  0%, 50% { transform: scale(0); opacity: 0; }
+  78%, 88% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* 2. Animación de estado vacío: Hoja meciéndose suavemente */
+.anim-hoja-vacio {
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0 auto var(--e2);
+  display: block;
+  transform-origin: 50% 15%;
+  animation: hojaMecer 3s ease-in-out infinite;
+}
+@keyframes hojaMecer {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+
+/* 3. Animación de confirmación de reserva: Árbol creciendo y floreciendo */
+.confirmacion-arbol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--e3);
+}
+.anim-arbol-ok {
+  width: 5.5rem;
+  height: 5.5rem;
+  display: block;
+}
+.anim-arbol-ok__tronco {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: arbolTronco .65s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.anim-arbol-ok__copa-base {
+  transform-box: fill-box;
+  transform-origin: 50% 75%;
+  opacity: 0;
+  animation: arbolCopa .55s cubic-bezier(.22, 1.3, .36, 1) .35s forwards;
+}
+.anim-arbol-ok__copa-izq {
+  transform-box: fill-box;
+  transform-origin: 80% 70%;
+  opacity: 0;
+  animation: arbolCopa .5s cubic-bezier(.22, 1.3, .36, 1) .52s forwards;
+}
+.anim-arbol-ok__copa-der {
+  transform-box: fill-box;
+  transform-origin: 20% 70%;
+  opacity: 0;
+  animation: arbolCopa .5s cubic-bezier(.22, 1.3, .36, 1) .64s forwards;
+}
+.anim-arbol-ok__copa-cima {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  opacity: 0;
+  animation: arbolCopa .5s cubic-bezier(.22, 1.3, .36, 1) .76s forwards;
+}
+.anim-arbol-ok__destello {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: arbolFlor .6s ease-out .95s forwards;
+}
+@keyframes arbolTronco {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes arbolCopa {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes arbolFlor {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  65% { transform: scale(1.2) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
 .avisos { display: grid; gap: var(--e2); margin-bottom: var(--e3); }
 .aviso { background: var(--aviso-fondo); color: var(--aviso); border: 1px solid #e6c46a; border-radius: var(--radio); padding: var(--e2) var(--e3); display: flex; justify-content: space-between; gap: var(--e3); align-items: center; }
 .aviso--ok { background: var(--ok-fondo); color: var(--verde-900); border-color: var(--verde-700); }
@@ -135,7 +290,7 @@ legend { font-weight: 600; padding: 0 var(--e2); }
 .carrito__pie { padding: var(--e3) var(--e4); border-top: 1px solid var(--borde); background: var(--verde-50); }
 .carrito__vacio { color: var(--tinta-suave); text-align: center; padding: var(--e5) 0; }
 .grupo { margin-bottom: var(--e4); }
-.grupo__titulo { font-size: 1rem; margin: 0 0 var(--e2); color: var(--verde-800); }
+.grupo__titulo { font-size: 1.05rem; margin: 0 0 var(--e2); color: var(--verde-800); }
 .linea { display: grid; grid-template-columns: 1fr auto; gap: var(--e1) var(--e2); padding: var(--e2) 0; border-bottom: 1px dashed var(--borde); }
 .linea__nombre { font-weight: 600; }
 .linea__producto { display: flex; align-items: center; gap: var(--e2); min-width: 0; }

@@ -6,6 +6,9 @@
   <title>BotaniMarket · Catálogo multitienda de plantas y viveros</title>
   <meta name="description" content="Explora plantas de varios viveros, compara precios y arma una reserva multivivero.">
   <link rel="icon" href="assets/img/plant-placeholder.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -27,12 +30,19 @@
       <h1 class="marca"><span class="marca__icono"><svg class="ui-icon" aria-hidden="true"><use href="assets/img/ui-icons.svg#leaf"></use></svg></span><span>BotaniMarket<span class="marca__sub">Catálogo multitienda de plantas y viveros</span></span></h1>
       <nav class="nav" aria-label="Secciones principales">
         <button type="button" class="nav__btn" id="nav-catalogo" aria-current="page">Catálogo</button>
+        <a class="nav__btn" href="#nosotros" id="nav-nosotros">Nosotros</a>
         <button type="button" class="nav__btn" id="nav-admin" hidden>Gestión Vivero</button>
         <button type="button" class="nav__btn" id="nav-pedidos" hidden>Historial de pedidos y ventas</button>
       </nav>
       <div class="cuenta"><span id="cuenta-estado" hidden></span><button class="btn" id="btn-login" type="button" aria-haspopup="dialog">Iniciar sesión</button><button class="btn" id="btn-logout" type="button" hidden>Cerrar sesión</button></div>
       <button type="button" class="btn btn--carrito" id="btn-carrito" aria-haspopup="dialog" aria-controls="carrito">
-        <span aria-hidden="true">🛒</span> Carrito
+        <svg class="icono-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6 10h12l-1.5 10h-9L6 10Z"/>
+          <path d="M9 10V7a3 3 0 0 1 6 0v3"/>
+          <path d="M12 14v3"/>
+          <path d="M12 15c-2 0-3-1.3-2.5-3 1.8.3 2.5 1.3 2.5 3Z"/>
+        </svg>
+        Carrito
         <span class="contador" id="contador-carrito" aria-label="0 unidades en el carrito">0</span>
       </button>
     </div>
@@ -188,6 +198,71 @@
         <p id="pedidos-msg" role="status" aria-live="polite" class="resumen"></p>
         <p id="pedidos-error" role="alert" class="error"></p>
         <div id="pedidos-tabla" class="pedidos-tabla" tabindex="0" role="region" aria-label="Tabla de pedidos, desplazable horizontalmente"></div>
+      </section>
+
+      <section id="nosotros" class="nosotros" aria-labelledby="t-nosotros">
+        <svg class="nosotros__decoracion" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M60 112V48M60 82c-26 0-38-19-33-36 22 3 33 16 33 36zM60 66c26 0 38-19 33-36-22 3-33 16-33 36zM60 48c-16-14-18-32-4-42 12 12 12 28 4 42z"/>
+        </svg>
+
+        <div class="nosotros__encabezado">
+          <div class="nosotros__cabecera-titulo">
+            <span class="nosotros__emblema" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-9"/>
+                <path d="M12 13c-4.5 0-7-3-6-6.5 4 .5 6 2.8 6 6.5Z"/>
+                <path d="M12 11c4.5 0 7-3 6-6.5-4 .5-6 2.8-6 6.5Z"/>
+              </svg>
+            </span>
+            <h2 id="t-nosotros">Quiénes somos</h2>
+          </div>
+
+          <p class="nosotros__intro">
+            <strong>BotaniMarket</strong> es una vitrina digital colaborativa diseñada para centralizar en un mismo espacio la oferta botánica de múltiples viveros independientes, facilitando la búsqueda, comparación y reserva responsable de plantas.
+          </p>
+
+          <p class="nosotros__metrica" role="status" aria-live="polite">
+            <span class="nosotros__pulso" aria-hidden="true"></span>
+            <span id="nosotros-viveros">Conectando viveros locales verificados en una sola plataforma.</span>
+          </p>
+        </div>
+
+        <div class="nosotros__grid">
+          <article class="nosotros__card" aria-labelledby="t-mision">
+            <div class="nosotros__card-cab">
+              <span class="nosotros__card-icono" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 15h10l-1.2 6H8.2L7 15Z"/>
+                  <path d="M12 15V8"/>
+                  <path d="M12 10c-3.5 0-5.5-2.2-4.8-5 3.2.4 4.8 2.2 4.8 5Z"/>
+                  <path d="M12 9c3.5 0 5.5-2.2 4.8-5-3.2.4-4.8 2.2-4.8 5Z"/>
+                </svg>
+              </span>
+              <h3 id="t-mision">Misión</h3>
+            </div>
+            <p>Digitalizar y dar visibilidad a los viveros locales mediante una plataforma web accesible, transparente y multitienda que acerque el cuidado de las plantas a cada hogar.</p>
+            <svg class="nosotros__card-marca" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M32 58V24M32 42c-14 0-20-10-18-19 12 2 18 9 18 19zM32 34c14 0 20-10 18-19-12 2-18 9-18 19z"/>
+            </svg>
+          </article>
+
+          <article class="nosotros__card nosotros__card--vision" aria-labelledby="t-vision">
+            <div class="nosotros__card-cab">
+              <span class="nosotros__card-icono" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22v-8"/>
+                  <path d="M12 14c-5 0-8-3-8-7 0-2.5 2-4.5 4.5-4.5 1.4 0 2.7.6 3.5 1.6.8-1 2.1-1.6 3.5-1.6C18 2.5 20 4.5 20 7c0 4-3 7-8 7Z"/>
+                  <path d="M8 22h8"/>
+                </svg>
+              </span>
+              <h3 id="t-vision">Visión</h3>
+            </div>
+            <p>Consolidarnos como el ecosistema digital de referencia para la compra y reserva de especies vegetales en la región, impulsando el comercio sostenible y el crecimiento de productores locales.</p>
+            <svg class="nosotros__card-marca" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M32 58V22M32 26c-13 0-22-8-22-18 13 0 22 7 22 18zM32 26c13 0 22-8 22-18-13 0-22 7-22 18zM32 42c-11 0-17-7-15-14 9 1 15 6 15 14zM32 42c11 0 17-7 15-14-9 1-15 6-15 14z"/>
+            </svg>
+          </article>
+        </div>
       </section>
     </main>
 
