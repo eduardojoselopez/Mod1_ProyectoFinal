@@ -2,6 +2,7 @@
 // En la v2 basta con cambiar estas URLs por '/api/viveros' y '/api/plantas'.
 const URL_VIVEROS = 'data/viveros.json';
 const URL_PLANTAS = 'data/plantas.json';
+const URL_SUCURSALES = 'data/sucursales.json';
 
 export const CATEGORIAS = ['Interior', 'Exterior', 'Suculentas', 'Aromáticas', 'Frutales'];
 const RE_VIVERO = /^VIV-\d{3}$/;
@@ -56,4 +57,18 @@ export function construirCatalogo(viverosCrudos, plantasBase, plantasCustom = []
 export async function cargarDatosBase() {
   const [viveros, plantas] = await Promise.all([pedirJSON(URL_VIVEROS), pedirJSON(URL_PLANTAS)]);
   return { viveros, plantas };
+}
+
+const esCoord = (n, min, max) => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
+
+/** Sucursales (mapa). Es información secundaria: si falla no rompe el catálogo. */
+export async function cargarSucursales() {
+  try {
+    const datos = await pedirJSON(URL_SUCURSALES);
+    return datos.filter((s) => s && esTexto(s.sucursal_id) && esTexto(s.nombre) && esTexto(s.direccion) &&
+      esCoord(s.lat, -90, 90) && esCoord(s.lng, -180, 180));
+  } catch (err) {
+    console.error('[api] No se pudieron cargar las sucursales:', err);
+    return [];
+  }
 }

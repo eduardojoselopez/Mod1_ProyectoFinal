@@ -6,7 +6,7 @@ export function poblarSelects(viveros) {
   const sv = document.getElementById('a-vivero');
   const sc = document.getElementById('a-categoria');
   vaciar(sv); vaciar(sc);
-  sv.append(h('option', { value: '', texto: 'Selecciona un vivero' }), ...viveros.filter((v) => v.activo).map((v) => h('option', { value: v.vivero_id, texto: v.nombre })));
+  sv.append(h('option', { value: '', texto: 'Selecciona una sucursal' }), ...viveros.filter((v) => v.activo).map((v) => h('option', { value: v.vivero_id, texto: v.nombre })));
   sc.append(h('option', { value: '', texto: 'Selecciona una categoría' }), ...CATEGORIAS.map((c) => h('option', { value: c, texto: c })));
 }
 
@@ -31,7 +31,7 @@ export function leerFormulario(form, viveros) {
   };
   const activos = new Set(viveros.filter((v) => v.activo).map((v) => v.vivero_id));
   const errores = {};
-  if (!planta.vivero_id || !activos.has(planta.vivero_id)) errores.vivero = 'Selecciona un vivero.';
+  if (!planta.vivero_id || !activos.has(planta.vivero_id)) errores.vivero = 'Selecciona una sucursal.';
   if (!planta.nombre_comun) errores.nombre = 'El nombre es obligatorio.';
   if (!CATEGORIAS.includes(planta.categoria)) errores.categoria = 'Selecciona una categoría.';
   if (!(planta.precio > 0)) errores.precio = 'El precio debe ser mayor a 0.';

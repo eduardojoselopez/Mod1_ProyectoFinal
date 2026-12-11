@@ -38,8 +38,13 @@ main { min-width: 0; }
   .grid-plantas { grid-template-columns: repeat(3, 1fr); }
   .filtros { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
   .campo--buscar { grid-column: auto; }
+  .lateral {
+    position: sticky; top: 6rem; max-height: calc(100vh - 7rem);
+    display: flex; flex-direction: column; gap: var(--e4); min-height: 0;
+  }
+  .lateral .mapa { flex: 0 0 auto; }
   .carrito, .carrito.abierto {
-    display: flex; position: sticky; top: 6rem; width: auto; max-height: calc(100vh - 7rem);
+    display: flex; position: static; width: auto; flex: 1 1 14rem; min-height: 14rem;
     border-radius: var(--radio); border: 1px solid var(--borde); z-index: 1;
   }
   #btn-carrito, #cerrar-carrito, .backdrop { display: none !important; }

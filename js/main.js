@@ -1,4 +1,5 @@
-import { cargarDatosBase, construirCatalogo, CATEGORIAS } from './api.js';
+import { cargarDatosBase, construirCatalogo, cargarSucursales, CATEGORIAS } from './api.js';
+import { iniciarMapa } from './mapa.js';
 import { CLAVES, leer, guardar, borrar } from './storage.js';
 import { state, setState, suscribir } from './state.js';
 import { filtrar, debounce } from './filters.js';
@@ -12,6 +13,7 @@ import * as Admin from './admin.js';
 const $ = (id) => document.getElementById(id);
 let base = { viveros: [], plantas: [] };
 let avisoPersistenciaMostrado = false;
+let sucursalesCargadas = false;
 const escritorio = window.matchMedia('(min-width: 1024px)');
 
 // ---------- Carga ----------
@@ -54,7 +56,7 @@ function poblarFiltros() {
   const sv = $('f-vivero'), sc = $('f-categoria');
   const vv = sv.value, vc = sc.value;
   UI.vaciar(sv); UI.vaciar(sc);
-  sv.append(UI.h('option', { value: '', texto: 'Todos los viveros' }), ...state.viveros.filter((v) => v.activo).map((v) => UI.h('option', { value: v.vivero_id, texto: v.nombre })));
+  sv.append(UI.h('option', { value: '', texto: 'Todas las sucursales' }), ...state.viveros.filter((v) => v.activo).map((v) => UI.h('option', { value: v.vivero_id, texto: v.nombre })));
   sc.append(UI.h('option', { value: '', texto: 'Todas las categorías' }), ...CATEGORIAS.map((c) => UI.h('option', { value: c, texto: c })));
   sv.value = vv; sc.value = vc;
 }
@@ -205,11 +207,12 @@ function irA(vista) {
   const adm = vista === 'admin';
   $('vista-catalogo').hidden = adm;
   $('vista-admin').hidden = !adm;
+  if (sucursalesCargadas) $('panel-mapa').hidden = adm;
   $('nav-catalogo').removeAttribute('aria-current');
   $('nav-admin').removeAttribute('aria-current');
   (adm ? $('nav-admin') : $('nav-catalogo')).setAttribute('aria-current', 'page');
   $('contenido').focus();
-  anunciar(adm ? 'Gestión de vivero, demostración' : 'Catálogo de plantas');
+  anunciar(adm ? 'Gestión de sucursal, demostración' : 'Catálogo de plantas');
 }
 
 // ---------- Admin ----------
@@ -265,6 +268,12 @@ function iniciar() {
   });
 
   cargar();
+  cargarSucursales().then((sucursales) => {
+    if (!sucursales.length) return;
+    iniciarMapa({ select: $('m-sucursal'), iframe: $('mapa-frame'), detalle: $('mapa-detalle'), sucursales });
+    sucursalesCargadas = true;
+    $('panel-mapa').hidden = !$('vista-admin').hidden;
+  });
 }
 
 iniciar();
